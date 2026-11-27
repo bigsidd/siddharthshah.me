@@ -45,7 +45,10 @@ Follows the visitor's local time of day: light from 7 AM to 7 PM, dark otherwise
 
 ## Motion
 
-Motion marks an event; if nothing happened, nothing moves. One entrance on load (the card opens and its lines settle, under 600ms), a quiet fade on the time line when the LA minute changes, and a colour fade when the mode is toggled. All of it is skipped with `prefers-reduced-motion`. No idle animation, parallax, cursor effects, or decorative motion.
+Motion marks an event; if nothing happened, nothing moves. Everywhere: a colour fade when the mode is toggled, all motion skipped with `prefers-reduced-motion`, and no idle animation, parallax, cursor effects or decorative motion.
+
+- **Card (`/`):** one entrance on load (the card opens and its lines settle, under 600ms) and a quiet fade on the time line when the LA minute changes. Nothing else.
+- **Inner pages (`/projects/` and case studies):** these scroll, so motion may answer the reader. An image or row may settle once as it first enters view (under 400ms, opacity and at most 12px of travel), and a project row may show a preview of its hero image on hover or focus. Each plays once per page view, the page reads fully without it, and nothing moves while the reader is still.
 
 ## Ornament
 
