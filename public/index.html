@@ -58,7 +58,6 @@ h1{margin:0 0 16px;font-family:var(--display);font-weight:800;font-size:clamp(40
 
 .links{list-style:none;margin:12px 0 0;padding:8px 0 0;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;font-family:var(--mono);font-weight:500;font-size:15px}
 .links a{display:inline-flex;align-items:center;gap:7px;min-height:44px;text-decoration:none}
-.links a:hover .t{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
 .links .ar{color:var(--accent);transition:transform .2s ease}
 .links a .t{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;padding-bottom:3px;transition:background-size .25s ease}
 .links a:hover .t,.links a:focus-visible .t{background-size:100% 2px}
@@ -116,7 +115,7 @@ h1{margin:0 0 16px;font-family:var(--display);font-weight:800;font-size:clamp(40
   .when .tm i.roll{animation:roll .45s cubic-bezier(.2,.7,.2,1) both}
   @keyframes roll{from{opacity:0;transform:translateY(.7em)}to{opacity:1;transform:none}}
   /* golden hour: once, a band of warm light passes across the name */
-  h1.sweep{background:linear-gradient(100deg,var(--ink) 42%,var(--accent) 50%,var(--ink) 58%) 100% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 1.8s ease-in-out both}
+  h1.sweep{width:fit-content;background:linear-gradient(100deg,var(--ink) 42%,var(--accent) 50%,var(--ink) 58%) 100% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 1.8s ease-in-out both}
   @keyframes sweep{to{background-position:0 0}}
 }
 </style>
@@ -137,7 +136,7 @@ h1{margin:0 0 16px;font-family:var(--display);font-weight:800;font-size:clamp(40
 <p class="lede">I build products and the partnerships that make them&nbsp;pay.</p>
 <p>Eighteen years across customer success, partnerships and product, the last decade in adtech. I lead partner success and solutions engineering, from the technical sale through launch and&nbsp;growth.</p>
 <p>I make my own demos, tools and automations with AI agents. Through <a href="https://upwardvx.com">Upward Ventures</a> I also take on fractional work with small&nbsp;teams.</p>
-<p class="ask"><a id="mail" href="mailto:hello@siddharthshah.me">hello@siddharthshah.me</a><span class="ok" id="ok" aria-live="polite"></span></p>
+<p class="ask"><a id="mail" href="mailto:hello@siddharthshah.me" title="Click to copy the address">hello@siddharthshah.me</a><span class="ok" id="ok" aria-live="polite"></span></p>
 <ul class="links">
 <li><a class="first" href="/projects/"><span class="t">Projects</span><span class="ar" aria-hidden="true">→</span></a></li>
 <li><a href="/resume/"><span class="t">Resume</span><span class="ar" aria-hidden="true">→</span></a></li>
@@ -177,8 +176,8 @@ let mine=false,w=null,last='';const t0=Date.now();
 const set=(el,t)=>{if(el.textContent!==t)el.textContent=t};
 /* clock digits: when the LA minute changes, only the characters that changed roll up into place */
 let prevTm='',key='';
-const two=(a,b,roll)=>{if(key===a+b)return;key=a+b;when.innerHTML='';const x=document.createElement('span'),y=document.createElement('span');x.textContent=a;y.className='tm';y.setAttribute('aria-label',b);
-  [...b].forEach((ch,i)=>{const c=document.createElement('i');c.setAttribute('aria-hidden','true');c.textContent=ch===' '?' ':ch;if(roll&&prevTm.length===b.length&&prevTm[i]!==ch)c.className='roll';y.append(c)});prevTm=b;when.append(x,y)};
+const two=(a,b,roll)=>{if(key===a+b)return;key=a+b;when.innerHTML='';const x=document.createElement('span'),y=document.createElement('span');x.textContent=a;y.className='tm';const sr=document.createElement('span');sr.className='sr';sr.textContent=b;const vis=document.createElement('span');vis.setAttribute('aria-hidden','true');
+  [...b].forEach((ch,i)=>{const c=document.createElement('i');c.textContent=ch===' '?' ':ch;if(roll&&/\d/.test(ch)&&(prevTm.length!==b.length||prevTm[i]!==ch))c.className='roll';vis.append(c)});y.append(sr,vis);prevTm=b;when.append(x,y)};
 /* golden hour: the first time the page sees golden hour, a band of warm light passes once across the name */
 const name=document.querySelector('h1');let swept=false;
 const sweep=()=>{if(swept||RM.matches||document.hidden)return;swept=true;setTimeout(()=>{name.classList.add('sweep');setTimeout(()=>name.classList.remove('sweep'),1900)},body.classList.contains('enter')?1000:0)};
@@ -199,11 +198,11 @@ draw();setTimeout(()=>{draw(1);setInterval(()=>draw(1),60000)},60000-Date.now()%
 const lamp=document.getElementById('lamp'),FINE=matchMedia('(hover: hover) and (pointer: fine)');
 if(FINE.matches&&!RM.matches){let tx=0,ty=0,x=0,y=0,raf=0,seen=false;
   const step=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;lamp.style.setProperty('--x',x.toFixed(1)+'px');lamp.style.setProperty('--y',y.toFixed(1)+'px');raf=Math.abs(tx-x)+Math.abs(ty-y)>.5?requestAnimationFrame(step):0};
-  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;if(!seen){seen=true;x=tx;y=ty}lamp.classList.add('on');if(!raf)raf=requestAnimationFrame(step)},{passive:true});
-  document.documentElement.addEventListener('pointerleave',()=>lamp.classList.remove('on'))}
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||RM.matches)return;tx=e.clientX;ty=e.clientY;if(!seen){seen=true;x=tx;y=ty}lamp.classList.add('on');if(!raf)raf=requestAnimationFrame(step)},{passive:true});
+  const dim=()=>{lamp.classList.remove('on');seen=false};document.documentElement.addEventListener('pointerleave',dim);document.addEventListener('mouseout',e=>{if(!e.relatedTarget)dim()})}
 /* email: a tap copies the address and says so; without clipboard access it opens mail as before */
 const mail=document.getElementById('mail'),ok=document.getElementById('ok');let okT=0;
-mail.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||!navigator.clipboard)return;e.preventDefault();navigator.clipboard.writeText('hello@siddharthshah.me').then(()=>{ok.textContent='✓ copied';ok.classList.add('on');clearTimeout(okT);okT=setTimeout(()=>ok.classList.remove('on'),1800)},()=>{location.href=mail.href})});
+mail.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||!navigator.clipboard)return;e.preventDefault();navigator.clipboard.writeText('hello@siddharthshah.me').then(()=>{ok.textContent='✓ copied';ok.classList.add('on');clearTimeout(okT);okT=setTimeout(()=>{ok.classList.remove('on');setTimeout(()=>{ok.textContent=''},250)},1800)},()=>{location.href=mail.href})});
 if(window.fetch&&window.AbortController){const c=new AbortController();setTimeout(()=>c.abort(),3000);fetch('https://card-weather.bigsidd-75f.workers.dev/now.json',{signal:c.signal}).then(r=>r.ok?r.json():{}).then(d=>{if(typeof d.t==='number'&&d.at&&Date.now()-Date.parse(d.at)<72e5){w={t:d.t,c:typeof d.c==='string'?d.c:''};draw()}}).catch(()=>{})}
 }catch(e){}})();
 </script>
