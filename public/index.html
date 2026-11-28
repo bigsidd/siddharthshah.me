@@ -25,12 +25,12 @@
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&amp;family=Geist+Mono:wght@500&amp;display=swap">
 <script>(function(){var r=document.documentElement,m='auto';try{m=localStorage.getItem('mode')||'auto'}catch(e){}var h=new Date().getHours();r.dataset.mode=m;r.dataset.theme=(m==='dark'||(m!=='light'&&(h<7||h>=19)))?'dark':'light'})()</script>
 <style>
 /* Colours: light and dark sets. Auto mode picks by the visitor's local time (light 7 AM–7 PM); the toggle overrides and is remembered. */
 :root{--bg:#FFFFFF;--ink:#121316;--muted:#5A5D62;--accent:#8A5A00;--hair:rgba(18,19,22,.16);color-scheme:light;
-  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"IBM Plex Sans","Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+  --display:"Schibsted Grotesk",system-ui,sans-serif;--body:"Schibsted Grotesk","Segoe UI",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
 :root[data-theme="dark"]{--bg:#111214;--ink:#EDEDEB;--muted:#A3A5A8;--accent:#E5A24B;--hair:rgba(237,237,235,.18);color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg)}
@@ -59,7 +59,20 @@ h1{margin:0 0 16px;font-family:var(--display);font-weight:800;font-size:clamp(40
 .links{list-style:none;margin:12px 0 0;padding:8px 0 0;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;font-family:var(--mono);font-weight:500;font-size:15px}
 .links a{display:inline-flex;align-items:center;gap:7px;min-height:44px;text-decoration:none}
 .links a:hover .t{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
-.links .ar{color:var(--accent)}
+.links .ar{color:var(--accent);transition:transform .2s ease}
+.links a .t{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;padding-bottom:3px;transition:background-size .25s ease}
+.links a:hover .t,.links a:focus-visible .t{background-size:100% 2px}
+.links a:hover .ar,.links a:focus-visible .ar{transform:translateX(3px)}
+.ask .ok{margin-left:10px;font-family:var(--mono);font-weight:500;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);opacity:0;transition:opacity .2s ease}
+.ask .ok.on{opacity:1}
+.when .tm i{display:inline-block;font-style:normal}
+/* lamp: on a mouse, the paper's dot grain shows in a soft amber pool around the pointer, like the lamps behind the portrait */
+.lamp{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease;--x:50%;--y:40%}
+.lamp.on{opacity:1}
+.lamp::before,.lamp::after{content:"";position:absolute;inset:0}
+.lamp::before{background:radial-gradient(circle 280px at var(--x) var(--y),color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%)}
+.lamp::after{background-image:radial-gradient(circle,var(--accent) .9px,transparent 1.3px);background-size:16px 16px;opacity:.45;-webkit-mask-image:radial-gradient(circle 200px at var(--x) var(--y),#000,transparent 75%);mask-image:radial-gradient(circle 200px at var(--x) var(--y),#000,transparent 75%)}
+.page{position:relative;z-index:1}
 .links .first{font-weight:600}
 .links .sep{flex:1}
 .links .soc a{min-width:44px;justify-content:center}
@@ -100,8 +113,11 @@ h1{margin:0 0 16px;font-family:var(--display);font-weight:800;font-size:clamp(40
   .enter .label,.enter .rest>*{animation:settle .4s ease-out both}
   .enter .label{animation-delay:.25s}.enter .rest>:nth-child(1){animation-delay:.3s}.enter .rest>:nth-child(2){animation-delay:.36s}.enter .rest>:nth-child(3){animation-delay:.42s}.enter .rest>:nth-child(4){animation-delay:.48s}.enter .rest>:nth-child(5){animation-delay:.52s}.enter .rest>:nth-child(6){animation-delay:.56s}
   @keyframes settle{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .when.tick{animation:tick .5s ease-out both}
-  @keyframes tick{from{opacity:.3}to{opacity:1}}
+  .when .tm i.roll{animation:roll .45s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes roll{from{opacity:0;transform:translateY(.7em)}to{opacity:1;transform:none}}
+  /* golden hour: once, a band of warm light passes across the name */
+  h1.sweep{background:linear-gradient(100deg,var(--ink) 42%,var(--accent) 50%,var(--ink) 58%) 100% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 1.8s ease-in-out both}
+  @keyframes sweep{to{background-position:0 0}}
 }
 </style>
 <script type="application/ld+json">
@@ -109,6 +125,7 @@ h1{margin:0 0 16px;font-family:var(--display);font-weight:800;font-size:clamp(40
 </script>
 </head>
 <body>
+<div class="lamp" id="lamp" aria-hidden="true"></div>
 <main class="page">
 <div class="card">
 <button class="mode" id="mode" type="button" aria-label="Colour mode"><svg viewBox="0 0 16 16" aria-hidden="true"></svg></button>
@@ -120,7 +137,7 @@ h1{margin:0 0 16px;font-family:var(--display);font-weight:800;font-size:clamp(40
 <p class="lede">I build products and the partnerships that make them&nbsp;pay.</p>
 <p>Eighteen years across customer success, partnerships and product, the last decade in adtech. I lead partner success and solutions engineering, from the technical sale through launch and&nbsp;growth.</p>
 <p>I make my own demos, tools and automations with AI agents. Through <a href="https://upwardvx.com">Upward Ventures</a> I also take on fractional work with small&nbsp;teams.</p>
-<p class="ask"><a href="mailto:hello@siddharthshah.me">hello@siddharthshah.me</a></p>
+<p class="ask"><a id="mail" href="mailto:hello@siddharthshah.me">hello@siddharthshah.me</a><span class="ok" id="ok" aria-live="polite"></span></p>
 <ul class="links">
 <li><a class="first" href="/projects/"><span class="t">Projects</span><span class="ar" aria-hidden="true">→</span></a></li>
 <li><a href="/resume/"><span class="t">Resume</span><span class="ar" aria-hidden="true">→</span></a></li>
@@ -158,7 +175,13 @@ const gap=now=>{const d=-now.getTimezoneOffset()-off(LA,now);if(!d)return'same t
 const sun=t=>{const r=Math.PI/180,lat=33.77,lng=-118.19,jd=t/864e5+2440587.5,n0=Math.ceil(jd-2451545+.0008);for(let n=n0-1;n<=n0+1;n++){const j=n-lng/360,M=(357.5291+.98560028*j)%360,C=1.9148*Math.sin(M*r)+.02*Math.sin(2*M*r)+.0003*Math.sin(3*M*r),L=(M+C+282.9372)%360,jt=2451545+j+.0053*Math.sin(M*r)-.0069*Math.sin(2*L*r),d=Math.asin(Math.sin(L*r)*Math.sin(23.4397*r)),h=Math.acos((Math.sin(-.833*r)-Math.sin(lat*r)*Math.sin(d))/(Math.cos(lat*r)*Math.cos(d)))/r,s=(jt+h/360-2440587.5)*864e5;if(s-t>=0&&s-t<=36e5)return(s-t)/6e4}return -1};
 let mine=false,w=null,last='';const t0=Date.now();
 const set=(el,t)=>{if(el.textContent!==t)el.textContent=t};
-const two=(a,b)=>{if(when.textContent!==a+b){when.innerHTML='';const x=document.createElement('span'),y=document.createElement('span');x.textContent=a;y.className='tm';y.textContent=b;when.append(x,y)}};
+/* clock digits: when the LA minute changes, only the characters that changed roll up into place */
+let prevTm='',key='';
+const two=(a,b,roll)=>{if(key===a+b)return;key=a+b;when.innerHTML='';const x=document.createElement('span'),y=document.createElement('span');x.textContent=a;y.className='tm';y.setAttribute('aria-label',b);
+  [...b].forEach((ch,i)=>{const c=document.createElement('i');c.setAttribute('aria-hidden','true');c.textContent=ch===' '?' ':ch;if(roll&&prevTm.length===b.length&&prevTm[i]!==ch)c.className='roll';y.append(c)});prevTm=b;when.append(x,y)};
+/* golden hour: the first time the page sees golden hour, a band of warm light passes once across the name */
+const name=document.querySelector('h1');let swept=false;
+const sweep=()=>{if(swept||RM.matches||document.hidden)return;swept=true;setTimeout(()=>{name.classList.add('sweep');setTimeout(()=>name.classList.remove('sweep'),1900)},body.classList.contains('enter')?1000:0)};
 /* favicon: an LA-hour clock in the card's colours (day / golden / night), redrawn on the minute */
 const fc=document.createElement('canvas');fc.width=fc.height=32;const fx=fc.getContext&&fc.getContext('2d');let sig='',icon=null;
 const fav=(h,st)=>{const s=st+Math.round(h*12);if(!fx||s===sig)return;sig=s;const c=fx,n=st==='night',ink=n?'#EDEDEB':'#121316',ground=n?'#111214':'#FFFFFF',fg=st==='gold'?'#8A5A00':ink,a=h%12/6*Math.PI-Math.PI/2;
@@ -168,10 +191,19 @@ if(!icon){document.querySelectorAll('link[rel="icon"]').forEach(x=>x.remove());i
 const draw=re=>{const now=new Date(),h=+hr.format(now),g=sun(+now)>=0,nt=h>=22||h<7;
 fav((((Math.floor(now/6e4)+off(LA,now))%1440+1440)%1440)/60,g?'gold':nt?'night':'day');
 if(mine){two('Your time',me.format(now).replace(',',''));set(wx,gap(now));set(night,'');return}
-const tm=la.format(now).replace(',',''),t='Los Angeles Area · '+tm;if(re&&t!==last&&!RM.matches&&!document.hidden&&Date.now()-t0>6e4){when.classList.remove('tick');void when.offsetWidth;when.classList.add('tick')}last=t;two('Los Angeles Area',tm);
+const tm=la.format(now).replace(',',''),t='Los Angeles Area · '+tm;two('Los Angeles Area',tm,re&&t!==last&&!RM.matches&&!document.hidden&&Date.now()-t0>6e4);last=t;if(g)sweep();
 set(wx,nt?'':g?'golden hour':w?w.t+'°'+(w.c?' and '+w.c:'')+' in Long Beach':'');set(night,nt?'replies in the morning':'')};
 when.addEventListener('click',()=>{mine=!mine;when.title=mine?'Show Los Angeles time':'Show your local time';draw()});
 draw();setTimeout(()=>{draw(1);setInterval(()=>draw(1),60000)},60000-Date.now()%60000);
+/* lamp: only with a mouse and motion allowed. The glow eases toward the pointer and stops when it arrives, so nothing moves while the visitor is still. */
+const lamp=document.getElementById('lamp'),FINE=matchMedia('(hover: hover) and (pointer: fine)');
+if(FINE.matches&&!RM.matches){let tx=0,ty=0,x=0,y=0,raf=0,seen=false;
+  const step=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;lamp.style.setProperty('--x',x.toFixed(1)+'px');lamp.style.setProperty('--y',y.toFixed(1)+'px');raf=Math.abs(tx-x)+Math.abs(ty-y)>.5?requestAnimationFrame(step):0};
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;if(!seen){seen=true;x=tx;y=ty}lamp.classList.add('on');if(!raf)raf=requestAnimationFrame(step)},{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>lamp.classList.remove('on'))}
+/* email: a tap copies the address and says so; without clipboard access it opens mail as before */
+const mail=document.getElementById('mail'),ok=document.getElementById('ok');let okT=0;
+mail.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||!navigator.clipboard)return;e.preventDefault();navigator.clipboard.writeText('hello@siddharthshah.me').then(()=>{ok.textContent='✓ copied';ok.classList.add('on');clearTimeout(okT);okT=setTimeout(()=>ok.classList.remove('on'),1800)},()=>{location.href=mail.href})});
 if(window.fetch&&window.AbortController){const c=new AbortController();setTimeout(()=>c.abort(),3000);fetch('https://card-weather.bigsidd-75f.workers.dev/now.json',{signal:c.signal}).then(r=>r.ok?r.json():{}).then(d=>{if(typeof d.t==='number'&&d.at&&Date.now()-Date.parse(d.at)<72e5){w={t:d.t,c:typeof d.c==='string'?d.c:''};draw()}}).catch(()=>{})}
 }catch(e){}})();
 </script>

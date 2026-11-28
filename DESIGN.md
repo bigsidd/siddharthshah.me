@@ -17,7 +17,7 @@ Judgment: "I build products and the partnerships that make them pay." Every choi
 ## Brand boundary
 
 - This site owns the tokens below. upwardvx.com uses none of them and appears here only as a plain inline link. Project sites (High Leverage Research, later Midwatch) keep their own brands; none of theirs appears here.
-- The card shares Upward Ventures' fonts (Bricolage Grotesque and IBM Plex), so colour carries the separation. Never use UV's sand #F3EEE4, forest #1E3A2F or terracotta #A8431F, and keep the accent yellow-amber, not red-orange. Avoid High Leverage Research's Newsreader, Public Sans and navy #1F3A5F.
+- Fonts are this site's own (Schibsted Grotesk and Geist Mono, adopted 2026-11-28); never use UV's Bricolage Grotesque or IBM Plex. Never use UV's sand #F3EEE4, forest #1E3A2F or terracotta #A8431F, and keep the accent yellow-amber, not red-orange. Avoid High Leverage Research's Newsreader, Public Sans and navy #1F3A5F.
 
 ## Tokens (Paper & amber)
 
@@ -29,11 +29,11 @@ Judgment: "I build products and the partnerships that make them pay." Every choi
 | `--accent` | #8A5A00 | #E5A24B |
 | `--hair` | ink at 16% | ink at 18% |
 
-Paper base with one accent: the amber of the lights behind the portrait. Contrast on the background: ink 18.6:1 and 16.0:1, muted 6.6:1 and 7.6:1, accent 5.9:1 and 8.6:1. The accent appears in three places only: the time line, link underlines, and arrows. Keep the light background pure white; a warm tint drifts toward UV's sand.
+Paper base with one accent: the amber of the lights behind the portrait. Contrast on the background: ink 18.6:1 and 16.0:1, muted 6.6:1 and 7.6:1, accent 5.9:1 and 8.6:1. The accent appears only in the time line, link underlines, arrows, and the light the card's motion casts (lamp, sweep). Keep the light background pure white; a warm tint drifts toward UV's sand.
 
 ## Type
 
-Bricolage Grotesque 800 for the name (tracking -.03em); IBM Plex Sans 400/600 for the lede and body; IBM Plex Mono 500 uppercase for the time line, links row and small labels.
+Schibsted Grotesk 800 for the name (tracking -.03em) and 400/600 for the lede and body; Geist Mono 500 uppercase for the time line, links row and small labels.
 
 ## Light and dark
 
@@ -45,14 +45,21 @@ Follows the visitor's local time of day: light from 7 AM to 7 PM, dark otherwise
 
 ## Motion
 
-Motion marks an event; if nothing happened, nothing moves. Everywhere: a colour fade when the mode is toggled, all motion skipped with `prefers-reduced-motion`, and no idle animation, parallax, cursor effects or decorative motion.
+Motion answers something: the visitor (a pointer, a tap, a hover) or the LA clock. If neither did anything, nothing moves. No loops, idle animation, parallax or decorative backgrounds. All of it is skipped with `prefers-reduced-motion`, and every page reads fully without it.
 
-- **Card (`/`):** one entrance on load (the card opens and its lines settle, under 600ms) and a quiet fade on the time line when the LA minute changes. Nothing else.
-- **Inner pages (`/projects/` and case studies):** these scroll, so motion may answer the reader. An image or row may settle once as it first enters view (under 400ms, opacity and at most 12px of travel), and a project row may show a preview of its hero image on hover or focus. Each plays once per page view, the page reads fully without it, and nothing moves while the reader is still.
+- **Card (`/`):**
+  - One entrance on load: the card opens and its lines settle, under 600ms.
+  - Clock digits: when the LA minute changes, only the characters that changed roll up into place.
+  - Golden hour: the first time a visit sees golden hour, one band of warm light passes across the name.
+  - Lamp: with a mouse, a soft amber pool follows the pointer and shows the paper's dot grain inside it, like the lamps behind the portrait. It eases to the pointer and stops; it fades out when the pointer leaves. Not on touch.
+  - Links: underlines draw in from the left and arrows lift 3px on hover or focus.
+  - Email: a tap copies the address and shows "✓ copied" for under 2s; without clipboard access it opens mail.
+  - A colour fade when the mode is toggled.
+- **Inner pages (`/projects/` and case studies):** these scroll, so motion may answer the reader. An image or row may settle once as it first enters view (under 400ms, opacity and at most 12px of travel), and a project row may show a preview of its hero image on hover or focus. Each plays once per page view.
 
 ## Ornament
 
-The portrait keeps its frame: a 1px ink border with a second 1px ink outline 4px outside it. Otherwise none: no tilted pills, stamps or textures. Hairlines sit above and below the links row.
+The portrait keeps its frame: a 1px ink border with a second 1px ink outline 4px outside it. Otherwise none: no tilted pills, stamps or textures (the lamp's dot grain shows only under the pointer). Hairlines sit above and below the links row.
 
 ## Checks before shipping a page
 
