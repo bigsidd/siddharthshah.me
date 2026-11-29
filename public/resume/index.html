@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&amp;family=Geist+Mono:wght@500&amp;display=swap">
-<script>(function(){var r=document.documentElement,m='auto';try{m=localStorage.getItem('mode')||'auto'}catch(e){}var h=new Date().getHours();r.dataset.theme=(m==='dark'||(m!=='light'&&(h<7||h>=19)))?'dark':'light'})()</script>
+<script>(function(){var r=document.documentElement,m='auto';try{m=localStorage.getItem('mode')||'auto'}catch(e){}var h=new Date().getHours();r.dataset.theme=(m==='dark'||(m!=='light'&&(h<7||h>=19)))?'dark':'light';var c=document.querySelector('meta[name=theme-color]');if(c)c.content=r.dataset.theme==='dark'?'#111214':'#FFFFFF'})()</script>
 <style>
 :root{--paper:#FFFFFF;--ink:#121316;--muted:#5A5D62;--rule:#121316;--hair:rgba(18,19,22,.16);--accent:#8A5A00;color-scheme:light}
 :root[data-theme="dark"]{--paper:#111214;--ink:#EDEDEB;--muted:#A3A5A8;--rule:#EDEDEB;--hair:rgba(237,237,235,.18);--accent:#E5A24B;color-scheme:dark}
@@ -71,7 +71,7 @@ li strong{font-weight:600}
 footer .bar{margin-top:36px;padding:4px 0 40px;border-top:3px double var(--rule)}
 footer p{margin:0;font-family:"Schibsted Grotesk",sans-serif;font-size:15px;color:var(--muted)}
 @media print{
-  :root,:root[data-theme="dark"]{--paper:#fff;--ink:#121316;--muted:#5A5D62;--rule:#121316;--accent:#8A5A00}
+  :root,:root[data-theme="dark"]{--paper:#fff;--ink:#121316;--muted:#5A5D62;--rule:#121316;--hair:rgba(18,19,22,.16);--accent:#8A5A00}
   .top,footer{display:none}
   html,body{background:#fff}
   .wrap{max-width:none;padding:0}
