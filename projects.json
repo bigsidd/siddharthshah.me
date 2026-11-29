@@ -4,21 +4,33 @@
     "story": "My product calls lived in my head, so nobody could argue with them. I wrote them down as fourteen rules and test them like code against 56 real cases. The last run passed 118 of 168, and the weakest rules are the ones I fix next.",
     "status": "live",
     "year": 2026,
-    "href": "/os/"
+    "href": "/os/",
+    "polaroid": {
+      "img": "polaroids/os.jpg",
+      "alt": "The os page: How I make product calls, with the first test case below."
+    }
   },
   {
     "name": "High Leverage Research",
     "story": "AI research sounds just as sure of itself when it is wrong. So I set it up as an investment committee instead of a single voice, and nothing publishes until I sign it.",
     "status": "preview",
     "year": 2026,
-    "href": "https://research.siddharthshah.me/"
+    "href": "https://research.siddharthshah.me/",
+    "polaroid": {
+      "img": "polaroids/high-leverage-research.jpg",
+      "alt": "The High Leverage Research home page: AI investment research you can check, beside a drawn record board."
+    }
   },
   {
     "name": "Midwatch",
     "story": "Agents that write code will ship it too if nobody stops them. Instead of one agent doing everything, Midwatch runs like a small team: one plans, one builds and one reviews, each coming to the work fresh, so none of them grades its own work. The ship decision stays with me.",
     "status": "building",
     "year": 2026,
-    "href": "https://midwatch.siddharthshah.me/"
+    "href": "https://midwatch.siddharthshah.me/",
+    "polaroid": {
+      "img": "polaroids/midwatch.jpg",
+      "alt": "The Midwatch home page: an AI crew that helps me ship, drawn as a ship with a cabin for each agent."
+    }
   },
   {
     "name": "Scout",

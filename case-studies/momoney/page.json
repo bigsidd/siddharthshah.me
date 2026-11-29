@@ -26,6 +26,10 @@
     "alt": "Left, a level-cleared screen with three stars and Main Menu and Next Level buttons. Right, an offer sheet for a free bag of coffee from an invented brand, with Claim and No thanks buttons and Ad and Terms labels.",
     "caption": "The moment, then the unit: the shooter's level-cleared screen, and an offer sheet with an invented brand."
   },
+  "polaroid": {
+    "img": "polaroid.jpg",
+    "alt": "A brand offer card inside a game: a free bag of coffee with a claim button."
+  },
   "story": [
     "A cofounder started the product and a games engineer built both in-house games. I built the offer layer in the shooter, early features in the puzzle game, the hosted script, the dashboard work, the demos and the default contracts.",
     "Before selling it, I proposed putting the product in our own puzzle game."

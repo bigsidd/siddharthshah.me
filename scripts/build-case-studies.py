@@ -21,6 +21,9 @@ page.json fields:
   facts        exactly three [label, value] pairs, e.g. Role, Built with, Period
   outcome      one or two sentences: what happened because of it
   hero         {"img", "alt", "ratio": "16/10", "caption" (optional)}
+  polaroid     {"img", "alt"}: the project's photo on the /projects/ folder, never shown on this page.
+               A square JPEG, at least 600px, made for that small square (a fresh shot or a tight
+               crop composed for it), and not one of this page's own images
   story        list of short paragraphs
   calls        list of {"call": "short name", "why": "one or two sentences"}
   gallery      optional {"layout": "pair" | "rail", "images": [{"img", "alt", "ratio", "caption"}]}
@@ -41,6 +44,8 @@ import pathlib
 import re
 import shutil
 import struct
+
+from polaroid import check_polaroid
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "case-studies"
@@ -70,8 +75,10 @@ for folder in sorted(p for p in SRC.glob("*") if p.is_dir()):
     entry = projects.get(page["title"])
     assert entry, f"{slug}: no projects.json entry named {page['title']!r}"
     assert entry.get("href") == href, f"{slug}: its projects.json href should be {href}"
-    for field in ("headline", "summary", "description", "year", "updated", "facts", "outcome", "hero", "story", "calls"):
+    for field in ("headline", "summary", "description", "year", "updated", "facts", "outcome", "hero", "polaroid", "story", "calls"):
         assert page.get(field), f"{slug}: page.json needs {field}"
+    shown = [page["hero"]] + (page.get("gallery") or {}).get("images", [])
+    check_polaroid(folder, page["polaroid"], slug, [folder / b["img"] for b in shown if (folder / b["img"]).is_file()])
 
     out_dir = ROOT / "public" / "projects" / slug
     if out_dir.exists():

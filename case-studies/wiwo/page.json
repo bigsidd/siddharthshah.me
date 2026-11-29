@@ -26,6 +26,10 @@
     "alt": "Two phones. On the left, a lock screen with one push reading Welcome to Corner Market, We're glad you're here. On the right, the offer it opens: 20% off a first bag of beans from an invented coffee roaster, with a Claim offer button.",
     "caption": "The shopper's view, with invented data. The engineers built these screens."
   },
+  "polaroid": {
+    "img": "polaroid.jpg",
+    "alt": "A phone lock screen with a WiWo notification welcoming a shopper to a store."
+  },
   "story": [
     "The co-founder built the prototype, the mobile engineer built the app and the backend engineer built the developer platform.",
     "My strategy named who WiWo was not for: the retailer who wants to blast everyone who walks by, which is email marketing with a geofence."
