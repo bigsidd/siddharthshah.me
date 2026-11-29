@@ -82,7 +82,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(36px,6vw,56px);lin
 .hit:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
 .hit[hidden]{display:none}
 .bclip{position:absolute;z-index:9;left:0;top:0;overflow:visible;pointer-events:none;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35))}
-.fbar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin-top:8px}
+.fbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 24px;margin:-8px 0 0;min-height:44px}
 .fbar button{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:none;border:0;padding:0 6px;min-height:44px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
 .fbar button:hover{text-decoration-color:var(--ink)}
 .fbar button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -97,6 +97,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(36px,6vw,56px);lin
 <h1>Projects</h1>
 <p class="sub">What I noticed, what I decided, and what&nbsp;happened.</p>
 <div class="folder" id="folder" hidden>
+<div class="fbar"><button type="button" id="ftog" aria-controls="stage" hidden>Close the folder</button></div>
 <div class="stage" id="stage"><div class="rig"><div class="shell" id="shell">
 <div class="fback" aria-hidden="true"></div><div class="ftab" aria-hidden="true"></div><div class="fpaper" aria-hidden="true" style="left:10.00%;top:-1.75%;width:90.0%;height:95.5%;transform:rotate(-1.6deg)"></div><div class="fpaper" aria-hidden="true" style="left:9.20%;top:3.90%;width:94.0%;height:93.0%;transform:rotate(1.1deg)"></div><div class="fpaper ruled" aria-hidden="true" style="left:12.50%;top:5.60%;width:86.0%;height:96.0%;transform:rotate(-0.5deg)"></div>
 <div class="fcover" aria-hidden="true" style="left:7%;transform-origin:0 50%"><div class="fface"><div class="flabel"><div class="k">File · 2026</div><div class="t">Projects</div><div class="k">Siddharth Shah · 7 inside</div><div class="k cue"><span class="mouse">Click to open</span><span class="touch">Tap to open</span></div></div>
@@ -105,10 +106,9 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(36px,6vw,56px);lin
 <svg class="bclip" aria-hidden="true" viewBox="0 0 120 64"><defs><linearGradient id="bcw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f8f9"/><stop offset=".5" stop-color="#8b9a9f"/><stop offset="1" stop-color="#dfe9eb"/></linearGradient><linearGradient id="bcb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2c3134"/><stop offset=".35" stop-color="#0c0e0f"/><stop offset="1" stop-color="#1b1f21"/></linearGradient></defs><path d="M80 15C60 19 46 27 31 23.5a9 9 0 1 0 0 17C46 37 60 45 80 49" fill="none" stroke="url(#bcw)" stroke-width="2.6" stroke-linecap="round"/><path d="M76 5h30a5 5 0 0 1 5 5v44a5 5 0 0 1-5 5H76z" fill="url(#bcb)"/><path d="M76 5v54" stroke="#3b4246" stroke-width="1.4"/></svg>
 <button type="button" class="hit" id="fhit" aria-controls="stage" aria-expanded="false"><span class="sr">Open the folder of 7 projects</span></button>
 </div></div></div>
-<div class="fbar"><button type="button" id="ftog" aria-controls="stage" hidden>Close the folder</button></div>
 </div>
 <ul class="grid" id="grid">
-<li><a class="print" href="/os/"><span class="in"><img src="/projects/polaroids/os.jpg" alt="The os page: How I make product calls, with the first test case below." width="640" height="640" loading="lazy" decoding="async"><b>os</b><small>On my own · Live</small><span class="res">The last run passed 118 of 168 test&nbsp;cases.</span></span></a></li>
+<li><a class="print" href="/os/"><span class="in"><img src="/projects/polaroids/os.jpg" alt="The os page: How I make product calls, with the first test case below." width="640" height="640" loading="lazy" decoding="async"><b>os</b><small>On my own · Live</small><span class="res">118 of 168 runs passed across 56 test&nbsp;cases.</span></span></a></li>
 <li><a class="print" href="https://research.siddharthshah.me/"><span class="in"><img src="/projects/polaroids/high-leverage-research.jpg" alt="The High Leverage Research home page: AI investment research you can check, beside a drawn record board." width="640" height="640" loading="lazy" decoding="async"><b>High Leverage Research&nbsp;<span class="ar" aria-hidden="true">↗</span><span class="sr"> (opens its own site)</span></b><small>On my own · Preview</small><span class="res">Nothing publishes until I sign&nbsp;it.</span></span></a></li>
 <li><a class="print" href="https://midwatch.siddharthshah.me/"><span class="in"><img src="/projects/polaroids/midwatch.jpg" alt="The Midwatch home page: an AI crew that helps me ship, drawn as a ship with a cabin for each agent." width="640" height="640" loading="lazy" decoding="async"><b>Midwatch&nbsp;<span class="ar" aria-hidden="true">↗</span><span class="sr"> (opens its own site)</span></b><small>On my own · Building</small><span class="res">The ship decision stays with&nbsp;me.</span></span></a></li>
 <li><a class="print" href="/projects/scout/"><span class="in"><img src="/projects/polaroids/scout.jpg" alt="Scout&#x27;s reply in Slack to why revenue is down today, with what is driving it." width="640" height="640" loading="lazy" decoding="async"><b>Scout</b><small>At work · 2026</small><span class="res">Six colleagues asked it about 105&nbsp;questions.</span></span></a></li>
