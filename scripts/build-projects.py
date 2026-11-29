@@ -97,7 +97,8 @@ def polaroid(p):
 def target(p):
     if p.get("links"):
         return p["links"][0]["url"]
-    return p.get("href") or "#"
+    assert p.get("href"), f"{p['name']}: a project in the folder needs an href or links"
+    return p["href"]
 
 
 def folder(items):
@@ -111,7 +112,7 @@ def folder(items):
         src, alt = polaroid(p)
         sub = p.get("credit") or OWN_HEADING
         prints.append(f'<a class="print" href="{esc(target(p))}" tabindex="-1" aria-hidden="true"><div class="in">'
-                      f'<img src="{src}" alt="{esc(alt)}" width="640" height="640" decoding="async">'
+                      f'<img src="{src}" alt="{esc(alt)}" width="640" height="640" loading="lazy" decoding="async">'
                       f'<b>{esc(p["name"])}</b><small>{esc(sub)} · {p["year"]}</small></div></a>')
     return out, "\n".join(prints)
 
