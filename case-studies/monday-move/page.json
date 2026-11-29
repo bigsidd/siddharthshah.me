@@ -27,6 +27,10 @@
     "alt": "A Slack post headed with this week's move, followed by a high-impact and a medium-impact signal, each with a date, an angle and a source link, and a footer counting 2 verified and 4 discarded.",
     "caption": "The Monday post, rebuilt with invented companies."
   },
+  "polaroid": {
+    "img": "polaroid.jpg",
+    "alt": "The top of a Monday Move digest: this week's move, then the high and medium impact signals."
+  },
   "story": [
     "My team at work needed to know what seven competitors did each week. That news is messy: articles get republished, and some never say when the event happened.",
     "Each Monday at 8am the agent searched the past seven days and rated every finding. High meant it could threaten revenue or open a market; Medium, worth watching or enough to sway a deal or two; Low, noise that went to the Notion log and never the post."
