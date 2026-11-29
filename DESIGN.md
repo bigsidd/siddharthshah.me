@@ -65,8 +65,8 @@ The portrait keeps its frame: a 1px ink border with a second 1px ink outline 4px
 
 ## Line breaks and screen sizes
 
-- No line ends on one lone word: the case-study build joins the last two words of every paragraph, fact, call and caption with a no-break space, and headings and short labels use balanced wrapping. Phones matter most; desktop may run longer lines.
-- Running text stays under about 75 characters a line at every width, tablets included.
+- No line ends on one lone word: the case-study build joins the last two words of every summary, outcome, story paragraph, call explanation and caption with a no-break space. Headings, facts and call titles use balanced wrapping instead, since joining words in their narrow cells can overflow them. Phones matter most; desktop may run longer lines.
+- Running text stays near 75 characters a line at every width (about 80 at most), tablets included.
 - Pages scale up on big monitors (from 1600 wide) instead of shrinking into the screen; image rails swipe on phones and sit side by side from 1024 wide.
 
 ## Checks before shipping a page

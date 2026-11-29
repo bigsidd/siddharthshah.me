@@ -121,7 +121,7 @@ for folder in sorted(p for p in SRC.glob("*") if p.is_dir()):
         assert c.get("call") and c.get("why"), f"{slug}: each call needs call and why"
         count += words(c["call"], c["why"])
     calls_html = ('<h2>The calls</h2><dl class="calls">'
-                  + "".join(f"<div><dt>{tie(c['call'])}</dt><dd>{tie(c['why'])}</dd></div>" for c in page["calls"]) + "</dl>")
+                  + "".join(f"<div><dt>{esc(c['call'])}</dt><dd>{tie(c['why'])}</dd></div>" for c in page["calls"]) + "</dl>")
 
     gallery_html = ""
     if page.get("gallery"):
