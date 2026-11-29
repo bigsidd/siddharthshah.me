@@ -49,7 +49,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.6vw,44px);l
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px;padding:12px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .facts div{min-width:0}
 dt{font-size:11px;margin:0 0 3px}
-dd{margin:0;font-size:14.5px;line-height:1.35}
+dd{margin:0;font-size:14.5px;line-height:1.35;text-wrap:balance}
 .out{margin:0;font-size:16px;line-height:1.5;padding-left:14px;border-left:3px solid var(--accent);text-wrap:pretty}
 .out b{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
 
@@ -58,15 +58,15 @@ dd{margin:0;font-size:14.5px;line-height:1.35}
 .slot img{display:block;width:100%;height:100%;object-fit:contain;object-position:top center;background:#FFFFFF}
 :root[data-theme="dark"] .slot img{filter:brightness(.92)}
 figure{margin:0}
-figcaption{font-size:13px;line-height:1.45;color:var(--muted);margin-top:8px}
+figcaption{font-size:13px;line-height:1.45;color:var(--muted);margin-top:8px;text-wrap:pretty;max-width:72ch}
 
 /* the story and the calls */
 .body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:start;margin:44px 0 0}
 .story p{font-size:17.5px;line-height:1.65;margin:0 0 16px;text-wrap:pretty}
 h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:24px;line-height:1.1;margin:0 0 10px}
 .calls{margin:0;border-top:1px solid var(--hair)}
-.calls div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:16px;padding:9px 0;border-bottom:1px solid var(--hair)}
-.calls dt{font-family:var(--body);font-weight:600;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);margin:0;line-height:1.4}
+.calls div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:16px;padding:9px 0;border-bottom:1px solid var(--hair)}
+.calls dt{text-wrap:balance;font-family:var(--body);font-weight:600;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);margin:0;line-height:1.4}
 .calls dd{font-size:15px;line-height:1.45;color:var(--muted)}
 
 /* secondary images: a pair side by side, or a rail that scrolls sideways */
@@ -94,7 +94,14 @@ h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:24
   .pair figure{scroll-snap-align:start}
   .rail{grid-auto-columns:82%;gap:12px}
   figcaption{font-size:12.5px}
+  .sum,.out,.story p,.calls dd{max-width:60ch}
 }
+/* Desktop: secondary images sit side by side instead of a sideways rail that runs off the page. */
+@media (min-width:1024px){.rail{grid-auto-columns:minmax(0,1fr);overflow-x:visible}}
+/* Big monitors: the page scales up with the screen instead of shrinking into it. */
+@media (min-width:1600px){main{zoom:1.12}}
+@media (min-width:1900px){main{zoom:1.25}}
+@media (min-width:2400px){main{zoom:1.45}}
 </style>
 </head>
 <body>

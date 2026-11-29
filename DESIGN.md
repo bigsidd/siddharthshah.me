@@ -63,6 +63,12 @@ Motion answers something: the visitor (a pointer, a tap, a hover) or the LA cloc
 
 The portrait keeps its frame: a 1px ink border with a second 1px ink outline 4px outside it. The projects folder (paper, a paperclip, a binder clip) is the one prop. Otherwise none: no tilted pills, stamps or textures (the lamp's dot grain shows only under the pointer). Hairlines sit above and below the links row.
 
+## Line breaks and screen sizes
+
+- No line ends on one lone word: the case-study build joins the last two words of every paragraph, fact, call and caption with a no-break space, and headings and short labels use balanced wrapping. Phones matter most; desktop may run longer lines.
+- Running text stays under about 75 characters a line at every width, tablets included.
+- Pages scale up on big monitors (from 1600 wide) instead of shrinking into the screen; image rails swipe on phones and sit side by side from 1024 wide.
+
 ## Checks before shipping a page
 
 - One screen at the three sizes (home only), in light and dark.

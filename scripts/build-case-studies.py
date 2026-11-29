@@ -60,6 +60,13 @@ def png_size(path):
     return struct.unpack(">II", head[16:24])
 
 
+def tie(text):
+    """Escape text and join its last two words with a no-break space, so no line ends on one lone word."""
+    s = esc(text)
+    head, sep, last = s.rpartition(" ")
+    return f"{head}&nbsp;{last}" if sep and len(s.split()) >= 3 else s
+
+
 def words(*texts):
     return sum(len(t.split()) for t in texts if t)
 
@@ -94,7 +101,7 @@ for folder in sorted(p for p in SRC.glob("*") if p.is_dir()):
         w, h = png_size(img)
         shutil.copy2(img, out_dir / img.name)
         load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-        cap = f"<figcaption>{esc(b['caption'])}</figcaption>" if b.get("caption") else ""
+        cap = f"<figcaption>{tie(b['caption'])}</figcaption>" if b.get("caption") else ""
         return (f'<figure><a class="slot" href="{esc(img.name)}" target="_blank" rel="noopener" style="--r:{ratio}">'
                 f'<img src="{esc(img.name)}" alt="{esc(b["alt"])}" width="{w}" height="{h}" {load} decoding="async">'
                 f'<span class="sr"> (opens full size in a new tab)</span></a>{cap}</figure>')
@@ -104,17 +111,17 @@ for folder in sorted(p for p in SRC.glob("*") if p.is_dir()):
     facts = page["facts"]
     assert len(facts) == 3 and all(len(f) == 2 for f in facts), f"{slug}: facts needs three [label, value] pairs"
     count += words(*[x for f in facts for x in f])
-    facts_html = '<dl class="facts">' + "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in facts) + "</dl>"
-    outcome_html = f'<p class="out"><b>Outcome</b>{esc(page["outcome"])}</p>'
+    facts_html = '<dl class="facts">' + "".join(f"<div><dt>{esc(k)}</dt><dd>{tie(v)}</dd></div>" for k, v in facts) + "</dl>"
+    outcome_html = f'<p class="out"><b>Outcome</b>{tie(page["outcome"])}</p>'
 
     count += words(*page["story"])
-    story_html = "\n".join(f"<p>{esc(p)}</p>" for p in page["story"])
+    story_html = "\n".join(f"<p>{tie(p)}</p>" for p in page["story"])
 
     for c in page["calls"]:
         assert c.get("call") and c.get("why"), f"{slug}: each call needs call and why"
         count += words(c["call"], c["why"])
     calls_html = ('<h2>The calls</h2><dl class="calls">'
-                  + "".join(f"<div><dt>{esc(c['call'])}</dt><dd>{esc(c['why'])}</dd></div>" for c in page["calls"]) + "</dl>")
+                  + "".join(f"<div><dt>{tie(c['call'])}</dt><dd>{tie(c['why'])}</dd></div>" for c in page["calls"]) + "</dl>")
 
     gallery_html = ""
     if page.get("gallery"):
@@ -144,7 +151,7 @@ for folder in sorted(p for p in SRC.glob("*") if p.is_dir()):
 
     fill = {
         "SLUG": esc(slug), "TITLE": esc(page["title"]), "DESCRIPTION": esc(page["description"]), "META": meta,
-        "HEADLINE": esc(page["headline"]), "SUMMARY": esc(page["summary"]), "FACTS": facts_html,
+        "HEADLINE": esc(page["headline"]), "SUMMARY": tie(page["summary"]), "FACTS": facts_html,
         "OUTCOME": outcome_html, "HERO": image(page["hero"], eager=True), "STORY": story_html,
         "CALLS": calls_html, "GALLERY": gallery_html, "LINKS": links_html,
     }

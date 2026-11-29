@@ -49,7 +49,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.6vw,44px);l
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px;padding:12px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .facts div{min-width:0}
 dt{font-size:11px;margin:0 0 3px}
-dd{margin:0;font-size:14.5px;line-height:1.35}
+dd{margin:0;font-size:14.5px;line-height:1.35;text-wrap:balance}
 .out{margin:0;font-size:16px;line-height:1.5;padding-left:14px;border-left:3px solid var(--accent);text-wrap:pretty}
 .out b{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
 
@@ -58,15 +58,15 @@ dd{margin:0;font-size:14.5px;line-height:1.35}
 .slot img{display:block;width:100%;height:100%;object-fit:contain;object-position:top center;background:#FFFFFF}
 :root[data-theme="dark"] .slot img{filter:brightness(.92)}
 figure{margin:0}
-figcaption{font-size:13px;line-height:1.45;color:var(--muted);margin-top:8px}
+figcaption{font-size:13px;line-height:1.45;color:var(--muted);margin-top:8px;text-wrap:pretty;max-width:72ch}
 
 /* the story and the calls */
 .body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:start;margin:44px 0 0}
 .story p{font-size:17.5px;line-height:1.65;margin:0 0 16px;text-wrap:pretty}
 h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:24px;line-height:1.1;margin:0 0 10px}
 .calls{margin:0;border-top:1px solid var(--hair)}
-.calls div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:16px;padding:9px 0;border-bottom:1px solid var(--hair)}
-.calls dt{font-family:var(--body);font-weight:600;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);margin:0;line-height:1.4}
+.calls div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:16px;padding:9px 0;border-bottom:1px solid var(--hair)}
+.calls dt{text-wrap:balance;font-family:var(--body);font-weight:600;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);margin:0;line-height:1.4}
 .calls dd{font-size:15px;line-height:1.45;color:var(--muted)}
 
 /* secondary images: a pair side by side, or a rail that scrolls sideways */
@@ -94,7 +94,14 @@ h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:24
   .pair figure{scroll-snap-align:start}
   .rail{grid-auto-columns:82%;gap:12px}
   figcaption{font-size:12.5px}
+  .sum,.out,.story p,.calls dd{max-width:60ch}
 }
+/* Desktop: secondary images sit side by side instead of a sideways rail that runs off the page. */
+@media (min-width:1024px){.rail{grid-auto-columns:minmax(0,1fr);overflow-x:visible}}
+/* Big monitors: the page scales up with the screen instead of shrinking into it. */
+@media (min-width:1600px){main{zoom:1.12}}
+@media (min-width:1900px){main{zoom:1.25}}
+@media (min-width:2400px){main{zoom:1.45}}
 </style>
 </head>
 <body>
@@ -104,22 +111,22 @@ h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:24
 <div>
 <p class="meta"><span>Built at work</span><span>2026</span><span><a href="/resume/">Resume&nbsp;<span class="ar" aria-hidden="true">→</span></a></span></p>
 <h1>I led product on WiWo and decided how often it could buzz you</h1>
-<p class="sum">WiWo noticed when a phone walked into a store and, if there was an offer, sent a push.</p>
-<dl class="facts"><div><dt>Role</dt><dd>Product lead: strategy, specs, tools</dd></div><div><dt>Team</dt><dd>Co-founder, head of product, two engineers</dd></div><div><dt>Shipped</dt><dd>iOS and Android, by May 2026</dd></div></dl>
-<p class="out"><b>Outcome</b>The cooldown and delivery windows shipped in May, after a two-week baseline. My one success metric, offer saves per walk-in, couldn&#x27;t be measured then because saves lived elsewhere; the app was later changed to log them.</p>
+<p class="sum">WiWo noticed when a phone walked into a store and, if there was an offer, sent a&nbsp;push.</p>
+<dl class="facts"><div><dt>Role</dt><dd>Product lead: strategy, specs,&nbsp;tools</dd></div><div><dt>Team</dt><dd>Co-founder, head of product, two&nbsp;engineers</dd></div><div><dt>Shipped</dt><dd>iOS and Android, by May&nbsp;2026</dd></div></dl>
+<p class="out"><b>Outcome</b>The cooldown and delivery windows shipped in May, after a two-week baseline. My one success metric, offer saves per walk-in, couldn&#x27;t be measured then because saves lived elsewhere; the app was later changed to log&nbsp;them.</p>
 </div>
-<figure><a class="slot" href="moment.png" target="_blank" rel="noopener" style="--r:16/15"><img src="moment.png" alt="Two phones. On the left, a lock screen with one push reading Welcome to Corner Market, We&#x27;re glad you&#x27;re here. On the right, the offer it opens: 20% off a first bag of beans from an invented coffee roaster, with a Claim offer button." width="1100" height="1029" fetchpriority="high" decoding="async"><span class="sr"> (opens full size in a new tab)</span></a><figcaption>The shopper&#x27;s view, with invented data. The engineers built these screens.</figcaption></figure>
+<figure><a class="slot" href="moment.png" target="_blank" rel="noopener" style="--r:16/15"><img src="moment.png" alt="Two phones. On the left, a lock screen with one push reading Welcome to Corner Market, We&#x27;re glad you&#x27;re here. On the right, the offer it opens: 20% off a first bag of beans from an invented coffee roaster, with a Claim offer button." width="1100" height="1029" fetchpriority="high" decoding="async"><span class="sr"> (opens full size in a new tab)</span></a><figcaption>The shopper&#x27;s view, with invented data. The engineers built these&nbsp;screens.</figcaption></figure>
 </header>
 <section class="body">
 <div class="story">
-<p>The co-founder built the prototype, the mobile engineer built the app and the backend engineer built the developer platform.</p>
-<p>My strategy named who WiWo was not for: the retailer who wants to blast everyone who walks by, which is email marketing with a geofence.</p>
+<p>The co-founder built the prototype, the mobile engineer built the app and the backend engineer built the developer&nbsp;platform.</p>
+<p>My strategy named who WiWo was not for: the retailer who wants to blast everyone who walks by, which is email marketing with a&nbsp;geofence.</p>
 </div>
 <div>
-<h2>The calls</h2><dl class="calls"><div><dt>Three customers, in order</dt><dd>The developer who embeds it comes first and won&#x27;t ship what they&#x27;d regret. Then the retailer, who controls how often it fires. Then the shopper.</dd></div><div><dt>Limits before growth</dt><dd>A per-store cooldown, so one walk-in doesn&#x27;t buzz twice, and delivery windows each store sets by day and hour. The mobile engineer built both.</dd></div><div><dt>Measure first</dt><dd>A two-week baseline before the cooldown served as the control. It showed iPhones and Android phones behaving very differently, and overlapping outlines multiplying pushes.</dd></div><div><dt>Make failures visible</dt><dd>When someone got no offer, every part looked fine. My outcome debugger follows one phone through each step and names the first that came up empty.</dd></div></dl>
+<h2>The calls</h2><dl class="calls"><div><dt>Three customers, in&nbsp;order</dt><dd>The developer who embeds it comes first and won&#x27;t ship what they&#x27;d regret. Then the retailer, who controls how often it fires. Then the&nbsp;shopper.</dd></div><div><dt>Limits before&nbsp;growth</dt><dd>A per-store cooldown, so one walk-in doesn&#x27;t buzz twice, and delivery windows each store sets by day and hour. The mobile engineer built&nbsp;both.</dd></div><div><dt>Measure first</dt><dd>A two-week baseline before the cooldown served as the control. It showed iPhones and Android phones behaving very differently, and overlapping outlines multiplying&nbsp;pushes.</dd></div><div><dt>Make failures&nbsp;visible</dt><dd>When someone got no offer, every part looked fine. My outcome debugger follows one phone through each step and names the first that came up&nbsp;empty.</dd></div></dl>
 </div>
 </section>
-<div class="gallery rail"><figure><a class="slot" href="outlines.png" target="_blank" rel="noopener" style="--r:2/1"><img src="outlines.png" alt="Two map panels on an invented street. On the left, a store drawn by its building outline and a florist drawn as a circle, with two location reports inside counting as a walk-in. On the right, two stores whose circles overlap, so one person in one spot gets a push from each." width="2352" height="1200" loading="lazy" decoding="async"><span class="sr"> (opens full size in a new tab)</span></a><figcaption>Where two stores overlap, one walk-in set off two pushes.</figcaption></figure><figure><a class="slot" href="debugger.png" target="_blank" rel="noopener" style="--r:11/6"><img src="debugger.png" alt="An outcome debugger view for one invented phone. A banner says the offer service returned no inventory so no push was possible. Below, pings and the walk-in passed, the offer request returned no offer, and the push, delivery and open steps are greyed out, with delivery receipts marked unavailable." width="1988" height="1084" loading="lazy" decoding="async"><span class="sr"> (opens full size in a new tab)</span></a><figcaption>The outcome debugger, with invented data.</figcaption></figure><figure><a class="slot" href="limits.png" target="_blank" rel="noopener" style="--r:3/2"><img src="limits.png" alt="Two settings dialogs for an invented store: push windows set to weekdays 7 am to 8 pm and weekends 9 am to 6 pm, and a push cooldown field." width="2120" height="1400" loading="lazy" decoding="async"><span class="sr"> (opens full size in a new tab)</span></a><figcaption>How the limits look today, in the backend engineer&#x27;s dashboard.</figcaption></figure></div>
+<div class="gallery rail"><figure><a class="slot" href="outlines.png" target="_blank" rel="noopener" style="--r:2/1"><img src="outlines.png" alt="Two map panels on an invented street. On the left, a store drawn by its building outline and a florist drawn as a circle, with two location reports inside counting as a walk-in. On the right, two stores whose circles overlap, so one person in one spot gets a push from each." width="2352" height="1200" loading="lazy" decoding="async"><span class="sr"> (opens full size in a new tab)</span></a><figcaption>Where two stores overlap, one walk-in set off two&nbsp;pushes.</figcaption></figure><figure><a class="slot" href="debugger.png" target="_blank" rel="noopener" style="--r:11/6"><img src="debugger.png" alt="An outcome debugger view for one invented phone. A banner says the offer service returned no inventory so no push was possible. Below, pings and the walk-in passed, the offer request returned no offer, and the push, delivery and open steps are greyed out, with delivery receipts marked unavailable." width="1988" height="1084" loading="lazy" decoding="async"><span class="sr"> (opens full size in a new tab)</span></a><figcaption>The outcome debugger, with invented&nbsp;data.</figcaption></figure><figure><a class="slot" href="limits.png" target="_blank" rel="noopener" style="--r:3/2"><img src="limits.png" alt="Two settings dialogs for an invented store: push windows set to weekdays 7 am to 8 pm and weekends 9 am to 6 pm, and a push cooldown field." width="2120" height="1400" loading="lazy" decoding="async"><span class="sr"> (opens full size in a new tab)</span></a><figcaption>How the limits look today, in the backend engineer&#x27;s&nbsp;dashboard.</figcaption></figure></div>
 <p class="links"><a href="https://apps.apple.com/us/app/wiwo-walk-in-walk-out-moments/id6758921440" rel="noopener noreferrer">WiWo on the App Store&nbsp;<span class="ar" aria-hidden="true">↗</span></a><a href="https://play.google.com/store/apps/details?id=com.perkswallet.wiwo.android" rel="noopener noreferrer">WiWo on Google Play&nbsp;<span class="ar" aria-hidden="true">↗</span></a><a href="https://wiwomoments.com" rel="noopener noreferrer">The product site&nbsp;<span class="ar" aria-hidden="true">↗</span></a></p>
 <p class="foot"><a class="back" href="/projects/">← All projects</a></p>
 </main>
