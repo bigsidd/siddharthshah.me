@@ -8,7 +8,7 @@ Judgment: "I build products and the partnerships that make them pay." Every choi
 
 ## Structure
 
-- **Home (`/`)** is a card: one screen, no scroll, at 375×667, 390×844 and 1280×800. Portrait, time line, name, lede, two short paragraphs, email as text, one links row.
+- **Home (`/`)** is a card: one screen, no scroll, from 320×568 up to 2560×1440. On big monitors (1600 wide and up) the card scales up to 1.5× so it never shrinks into the screen. Portrait, time line, name, lede, two short paragraphs, email as text, one links row.
 - **Links row:** Projects →, Resume →, then LinkedIn, GitHub and X as icons (each with a screen-reader label). Projects comes first because only this site shows them; the resume is the standard document people look for, so its label stays "Resume".
 - **Projects (`/projects/`)** opens with one paper folder holding a polaroid per project, with every project from `projects.json` as a list folded under it ("All projects as a list"). Without JS the folder never appears and the list is open, so the page always reads fully. The card never lists projects, so it doesn't change as they grow.
 - **Polaroids:** every project has its own square photo for the folder (a JPEG, at least 600px, made for the square: a fresh shot or a crop composed for it, never one of its case study's images). It lives in the case study's `page.json`, or in `projects.json` until the project has one.
