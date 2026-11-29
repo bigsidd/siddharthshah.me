@@ -111,7 +111,7 @@ for folder in sorted(p for p in SRC.glob("*") if p.is_dir()):
     facts = page["facts"]
     assert len(facts) == 3 and all(len(f) == 2 for f in facts), f"{slug}: facts needs three [label, value] pairs"
     count += words(*[x for f in facts for x in f])
-    facts_html = '<dl class="facts">' + "".join(f"<div><dt>{esc(k)}</dt><dd>{tie(v)}</dd></div>" for k, v in facts) + "</dl>"
+    facts_html = '<dl class="facts">' + "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in facts) + "</dl>"
     outcome_html = f'<p class="out"><b>Outcome</b>{tie(page["outcome"])}</p>'
 
     count += words(*page["story"])
