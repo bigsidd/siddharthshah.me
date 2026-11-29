@@ -104,6 +104,22 @@ h1{margin:0 0 16px;font-family:var(--display);font-weight:800;font-size:clamp(40
   .links a{min-height:40px}
 }
 @media (min-width:641px){.rest{grid-column:2}}
+/* The time line opens your own time on a tap: give it a 44px hit area without moving the layout. */
+.when{padding:12px 0;margin:-12px 0}
+/* Smallest phones (320 wide): keep the card to one screen and the links row on one line. */
+@media (max-width:359px){
+  .page{padding:14px 14px}
+  .card{grid-template-columns:84px 1fr;gap:8px 12px}
+  h1{font-size:30px}
+  .rest .lede{font-size:16.5px}
+  .rest p{font-size:14.5px;line-height:1.42}
+  .links{gap:0 6px;font-size:12px}
+  .links .soc a{min-width:36px}
+}
+/* Big monitors: the card scales up with the screen instead of shrinking into it. */
+@media (min-width:1600px) and (min-height:820px){.card{zoom:1.15}}
+@media (min-width:1900px) and (min-height:1000px){.card{zoom:1.3}}
+@media (min-width:2400px) and (min-height:1300px){.card{zoom:1.5}}
 @media (prefers-reduced-motion:no-preference){
   .enter .card{animation:open .5s cubic-bezier(.6,0,.2,1) both}
   @keyframes open{from{clip-path:inset(-12px 50% -12px 50%)}to{clip-path:inset(-12px 0 -12px 0)}}
