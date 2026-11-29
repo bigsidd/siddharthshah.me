@@ -73,7 +73,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(36px,6vw,56px);lin
 .fface{position:absolute;inset:0;padding:14% 11% 9% 12%}
 .flabel{display:inline-block;background:var(--print);color:var(--print-ink);padding:.9em 1.1em;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.18)}
 .flabel .k{font-family:var(--mono);font-weight:500;font-size:var(--fs-k);letter-spacing:.1em;text-transform:uppercase;color:var(--print-muted)}
-.flabel .cue{margin-top:.6em;color:var(--folder-ink)}.flabel .cue .touch{display:none}
+.flabel .cue{margin-top:.6em;color:var(--print-muted)}.flabel .cue .touch{display:none}
 @media (hover:none),(pointer:coarse){.flabel .cue .mouse{display:none}.flabel .cue .touch{display:inline}}
 .flabel .t{font-family:var(--display);font-weight:800;font-size:var(--fs-t);letter-spacing:-.03em;line-height:1;margin:.25em 0 .2em}
 .fspine{position:absolute;z-index:4;left:0;top:0;bottom:0;border-radius:3px 0 0 3px;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,.04) 40%,rgba(255,255,255,.16) 55%,rgba(0,0,0,.08))}
@@ -198,7 +198,7 @@ function set(to){if(to===s.open)return;s.open=to;if(to){s.hover=0;if(s.L)stage.s
   kick()}
 shell.addEventListener('click',function(e){if(!s.open){e.preventDefault();set(true)}});
 tog.addEventListener('click',function(){set(false);hit.focus()});
-hit.addEventListener('click',function(){set(true);setTimeout(function(){if(prints[0])prints[0].focus({preventScroll:true})},RM?0:1400)});
+hit.addEventListener('click',function(){set(true);setTimeout(function(){if(s.open&&prints[0])prints[0].focus({preventScroll:true})},RM?0:1400)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&s.open){set(false);hit.focus()}});
 shell.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!RM){s.hover=s.open?0:1;kick()}});
 shell.addEventListener('pointerleave',function(){s.hover=0;kick()});

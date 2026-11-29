@@ -57,7 +57,7 @@ Motion answers something: the visitor (a pointer, a tap, a hover) or the LA cloc
   - Email: a tap copies the address and shows "✓ copied" for under 2s; without clipboard access it opens mail.
   - A colour fade when the mode is toggled.
 - **Projects folder:** a click or tap opens it: the binder clip comes off and lands beside it, the cover swings on its spine and settles, and the polaroids slide out one after another onto the page (springs, about two seconds). "Close the folder" (shown only while open) or Escape puts everything back. Hover lifts the prints inside a little. Nothing plays on load. In dark mode the folder turns a deeper brown; the polaroids and label stay paper-white.
-- **Inner pages (`/projects/` and case studies):** these scroll, so motion may answer the reader. An image or row may settle once as it first enters view (under 400ms, opacity and at most 12px of travel), and a project row may show a preview of its hero image on hover or focus. Each plays once per page view.
+- **Inner pages (`/projects/` and case studies):** these scroll, so motion may answer the reader. An image or row may settle once as it first enters view (under 400ms, opacity and at most 12px of travel). Each plays once per page view.
 
 ## Ornament
 
