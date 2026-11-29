@@ -14,6 +14,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 .github/scripts/check_site.py
+      - name: brand guard (employer name, Upward Ventures tokens)
+        run: python3 .github/scripts/check_brand.py
       - name: projects page matches projects.json
         run: |
           python3 scripts/build-projects.py
