@@ -37,32 +37,14 @@ main{max-width:760px;margin:0 auto;padding:40px 24px 64px}
 .back{font-size:13px;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .back:hover{color:var(--ink)}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(36px,6vw,56px);line-height:1;letter-spacing:-.03em;margin:8px 0 12px}
-.sub{color:var(--muted);font-size:17px;line-height:1.5;margin:0 0 28px;max-width:52ch}
-ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
-li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding:28px 0 24px;border-bottom:1px solid var(--hair)}
-.meta{margin:0;padding-top:9px;line-height:1.7}
-.meta span{display:block}
-h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:clamp(24px,3.6vw,30px);line-height:1.1;margin:0 0 10px}
-.gh{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin:0 0 6px}
-.gi{color:var(--muted);font-size:16px;line-height:1.5;margin:0 0 14px;max-width:52ch}
-.grp{margin:0 0 44px}
-.all>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 0 18px;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
-.all>summary::-webkit-details-marker{display:none}
-.all>summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.all[open]>summary .ar{transform:rotate(180deg)}
-.all>summary .ar{display:inline-block;transition:transform .2s}
-.story{margin:0;font-size:17px;line-height:1.6;max-width:60ch}
-.go{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:600;font-size:16px;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.sub{color:var(--muted);font-size:17px;line-height:1.5;margin:0 0 28px;max-width:52ch;text-wrap:pretty}
 .ar{color:var(--accent);font-family:var(--mono)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:640px){
-  main{padding:16px 18px 48px}
-  li{grid-template-columns:1fr;gap:4px;padding:22px 0 18px}
-  .meta{padding:0}
-  .meta span{display:inline}
-  .meta span+span::before{content:" · "}
-  .story{font-size:16.5px}
-}
+/* Without JS the polaroids sit in a plain grid, so the page reads fully. */
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px;--fs-name:17px;--fs-k:11px;--fs-res:14px}
+.grid .print .in{position:relative}
+@media (max-width:640px){main{padding:16px 18px 48px}.grid{gap:16px 12px}}
+@media (min-width:1600px){main{max-width:920px}h1{font-size:68px}.sub{font-size:19px}}
 /* The folder: projects as polaroids in one paper folder. Click opens it: the binder clip comes off, the cover swings on its spine, the prints slide out. Springs ported from the 21st.dev Frosted Folder Lookbook, without its glass, sheen or tilt. */
 :root{--folder:#E7DCC3;--folder-2:#D9CBAC;--folder-ink:#5D5340;--print:#FBFAF6;--print-ink:#121316;--print-muted:#5A5D62}
 :root[data-theme="dark"]{--folder:#4A4031;--folder-2:#3A3226;--folder-ink:#CDBF9F;--print:#ECE8DF}
@@ -75,26 +57,37 @@ h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:cl
 .ftab{position:absolute;z-index:1;left:100%;top:12%;width:5%;height:18%;margin-left:-1px;border-radius:0 8px 8px 0;background:var(--folder-2)}
 .fpaper{position:absolute;z-index:1;border-radius:2px;background:var(--print);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 6px 14px -8px rgba(0,0,0,.35)}
 .fpaper.ruled::after{content:"";position:absolute;inset:9% 11% 12%;background:repeating-linear-gradient(180deg,transparent 0 3.2%,rgba(30,40,50,.1) 3.2% 3.5%)}
-.print{position:absolute;left:0;top:0;z-index:2;display:block;text-decoration:none;color:var(--print-ink)}
-.print .in{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;padding:6% 6% 0;background:var(--print);border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 12px 24px -12px rgba(0,0,0,.5);transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s}
-.print img{display:block;flex:none;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#E6E2D8}
+.print{display:block;text-decoration:none;color:var(--print-ink)}
+.shell .print{position:absolute;left:0;top:0;z-index:2}
+.print .in{display:flex;flex-direction:column;gap:5px;padding:6% 6% 9%;background:var(--print);border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 12px 24px -12px rgba(0,0,0,.5);transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s}
+.shell .print .in{position:absolute;inset:0}
+.stage.measure .print{height:auto!important}.stage.measure .print .in{position:relative}
+.print img{margin-bottom:3px;display:block;flex:none;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#E6E2D8}
 .print b{font-family:var(--display);font-weight:800;font-size:var(--fs-name);letter-spacing:-.015em;line-height:1.1}
 .print .ar{color:#8A5A00}
-.print small{font-family:var(--mono);font-weight:500;font-size:var(--fs-k);letter-spacing:.06em;text-transform:uppercase;color:var(--print-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.print .res{font-size:var(--fs-res);line-height:1.35;color:var(--print-ink);text-wrap:pretty}
+.print small{font-family:var(--mono);font-weight:500;font-size:var(--fs-pk,var(--fs-k));letter-spacing:.06em;text-transform:uppercase;color:var(--print-muted);text-wrap:balance}
 .open .print:hover .in,.open .print:focus-visible .in{transform:translateY(-8px);box-shadow:0 0 0 1px rgba(0,0,0,.07),0 26px 40px -16px rgba(0,0,0,.55)}
 .print:focus-visible{outline:none}.print:focus-visible .in{outline:2px solid var(--accent);outline-offset:3px}
 .fcover{position:absolute;z-index:3;top:0;bottom:0;right:0;border-radius:2px 12px 12px 2px;background:var(--folder);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 .fface{position:absolute;inset:0;padding:14% 11% 9% 12%}
 .flabel{display:inline-block;background:var(--print);color:var(--print-ink);padding:.9em 1.1em;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.18)}
 .flabel .k{font-family:var(--mono);font-weight:500;font-size:var(--fs-k);letter-spacing:.1em;text-transform:uppercase;color:var(--print-muted)}
+.flabel .cue{margin-top:.6em;color:var(--print-muted)}.flabel .cue .touch{display:none}
+@media (hover:none),(pointer:coarse){.flabel .cue .mouse{display:none}.flabel .cue .touch{display:inline}}
 .flabel .t{font-family:var(--display);font-weight:800;font-size:var(--fs-t);letter-spacing:-.03em;line-height:1;margin:.25em 0 .2em}
 .fspine{position:absolute;z-index:4;left:0;top:0;bottom:0;border-radius:3px 0 0 3px;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,.04) 40%,rgba(255,255,255,.16) 55%,rgba(0,0,0,.08))}
 .pclip{position:absolute;left:9%;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3))}
+.hit{position:absolute;inset:0;z-index:10;background:none;border:0;padding:0;cursor:pointer;border-radius:3px 12px 12px 3px}
+.hit:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+.hit[hidden]{display:none}
 .bclip{position:absolute;z-index:9;left:0;top:0;overflow:visible;pointer-events:none;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35))}
-.fbar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin-top:8px}
+.fbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 24px;margin:-8px 0 0;min-height:44px}
 .fbar button{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:none;border:0;padding:0 6px;min-height:44px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
 .fbar button:hover{text-decoration-color:var(--ink)}
 .fbar button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.fbar button[hidden]{display:none}
+@media (min-width:1600px){.stage{width:min(1500px,calc(100vw - 64px))}}
 @media (prefers-reduced-motion:reduce){.print .in,.stage{transition:none}}
 </style>
 </head>
@@ -102,37 +95,27 @@ h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:cl
 <main>
 <a class="back" href="/">← Siddharth Shah</a>
 <h1>Projects</h1>
-<p class="sub">What I noticed, what I decided, and what happened.</p>
+<p class="sub">What I noticed, what I decided, and what&nbsp;happened.</p>
 <div class="folder" id="folder" hidden>
+<div class="fbar"><button type="button" id="ftog" aria-controls="stage" hidden>Close the folder</button></div>
 <div class="stage" id="stage"><div class="rig"><div class="shell" id="shell">
 <div class="fback" aria-hidden="true"></div><div class="ftab" aria-hidden="true"></div><div class="fpaper" aria-hidden="true" style="left:10.00%;top:-1.75%;width:90.0%;height:95.5%;transform:rotate(-1.6deg)"></div><div class="fpaper" aria-hidden="true" style="left:9.20%;top:3.90%;width:94.0%;height:93.0%;transform:rotate(1.1deg)"></div><div class="fpaper ruled" aria-hidden="true" style="left:12.50%;top:5.60%;width:86.0%;height:96.0%;transform:rotate(-0.5deg)"></div>
-<a class="print" href="/os/" tabindex="-1" aria-hidden="true"><div class="in"><img src="/projects/polaroids/os.jpg" alt="The os page: How I make product calls, with the first test case below." width="640" height="640" loading="lazy" decoding="async"><b>os</b><small>On my own · 2026</small></div></a>
-<a class="print" href="https://research.siddharthshah.me/" tabindex="-1" aria-hidden="true"><div class="in"><img src="/projects/polaroids/high-leverage-research.jpg" alt="The High Leverage Research home page: AI investment research you can check, beside a drawn record board." width="640" height="640" loading="lazy" decoding="async"><b>High Leverage Research&nbsp;<span class="ar" aria-hidden="true">↗</span><span class="sr"> (opens its own site)</span></b><small>On my own · 2026</small></div></a>
-<a class="print" href="https://midwatch.siddharthshah.me/" tabindex="-1" aria-hidden="true"><div class="in"><img src="/projects/polaroids/midwatch.jpg" alt="The Midwatch home page: an AI crew that helps me ship, drawn as a ship with a cabin for each agent." width="640" height="640" loading="lazy" decoding="async"><b>Midwatch&nbsp;<span class="ar" aria-hidden="true">↗</span><span class="sr"> (opens its own site)</span></b><small>On my own · 2026</small></div></a>
-<a class="print" href="/projects/scout/" tabindex="-1" aria-hidden="true"><div class="in"><img src="/projects/polaroids/scout.jpg" alt="Scout&#x27;s reply in Slack to why revenue is down today, with what is driving it." width="640" height="640" loading="lazy" decoding="async"><b>Scout</b><small>At work · 2026</small></div></a>
-<a class="print" href="/projects/monday-move/" tabindex="-1" aria-hidden="true"><div class="in"><img src="/projects/polaroids/monday-move.jpg" alt="The top of a Monday Move digest: this week&#x27;s move, then the high and medium impact signals." width="640" height="640" loading="lazy" decoding="async"><b>Monday Move</b><small>At work · 2026</small></div></a>
-<a class="print" href="/projects/momoney/" tabindex="-1" aria-hidden="true"><div class="in"><img src="/projects/polaroids/momoney.jpg" alt="A brand offer card inside a game: a free bag of coffee with a claim button." width="640" height="640" loading="lazy" decoding="async"><b>MoMoney</b><small>At work · 2026</small></div></a>
-<a class="print" href="/projects/wiwo/" tabindex="-1" aria-hidden="true"><div class="in"><img src="/projects/polaroids/wiwo.jpg" alt="A phone lock screen with a WiWo notification welcoming a shopper to a store." width="640" height="640" loading="lazy" decoding="async"><b>WiWo</b><small>At work · 2026</small></div></a>
-<div class="fcover" aria-hidden="true" style="left:7%;transform-origin:0 50%"><div class="fface"><div class="flabel"><div class="k">File · 2026</div><div class="t">Projects</div><div class="k">Siddharth Shah · 7 inside</div></div>
+<div class="fcover" aria-hidden="true" style="left:7%;transform-origin:0 50%"><div class="fface"><div class="flabel"><div class="k">File · 2026</div><div class="t">Projects</div><div class="k">Siddharth Shah · 7 inside</div><div class="k cue"><span class="mouse">Click to open</span><span class="touch">Tap to open</span></div></div>
 <svg class="pclip" viewBox="0 0 24 94"><defs><linearGradient id="pcg" x1="0" y1="0" x2="1" y2="0" gradientTransform="rotate(18 .5 .5)"><stop offset="0" stop-color="#7d868a"/><stop offset=".35" stop-color="#d9dfe1"/><stop offset=".6" stop-color="#8a9397"/><stop offset="1" stop-color="#6b7377"/></linearGradient></defs><path d="M9 26V72a4.5 4.5 0 0 0 9 0V12a8 8 0 0 0-16 0V80a10 10 0 0 0 20 0V30" fill="none" stroke="url(#pcg)" stroke-width="2.1" stroke-linecap="round"/></svg></div></div>
 <div class="fspine" aria-hidden="true" style="width:7%"></div>
 <svg class="bclip" aria-hidden="true" viewBox="0 0 120 64"><defs><linearGradient id="bcw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f8f9"/><stop offset=".5" stop-color="#8b9a9f"/><stop offset="1" stop-color="#dfe9eb"/></linearGradient><linearGradient id="bcb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2c3134"/><stop offset=".35" stop-color="#0c0e0f"/><stop offset="1" stop-color="#1b1f21"/></linearGradient></defs><path d="M80 15C60 19 46 27 31 23.5a9 9 0 1 0 0 17C46 37 60 45 80 49" fill="none" stroke="url(#bcw)" stroke-width="2.6" stroke-linecap="round"/><path d="M76 5h30a5 5 0 0 1 5 5v44a5 5 0 0 1-5 5H76z" fill="url(#bcb)"/><path d="M76 5v54" stroke="#3b4246" stroke-width="1.4"/></svg>
+<button type="button" class="hit" id="fhit" aria-controls="stage" aria-expanded="false"><span class="sr">Open the folder of 7 projects</span></button>
 </div></div></div>
-<div class="fbar"><button type="button" id="ftog" aria-controls="stage">Open the folder</button></div>
 </div>
-<details class="all" id="all" open><summary>All projects as a list <span class="ar" aria-hidden="true">↓</span></summary>
-<section class="grp"><h2 class="gh">Built at work</h2><p class="gi">Built inside a team at work. Ask me and I&#x27;ll walk you through any of them.</p><ol>
-<li><p class="meta"><span>2026</span></p><div><h3>Scout</h3><p class="story">A revenue team asking data questions in Slack needed answers that said how sure they were. Every answer from this AI analyst carried a confidence line and ended on one next step.</p><a class="go" href="/projects/scout/">Read the page&nbsp;<span class="ar" aria-hidden="true">→</span></a></div></li>
-<li><p class="meta"><span>2026</span></p><div><h3>Monday Move</h3><p class="story">Competitor news piles up faster than anyone can act on it. A weekly agent that turned it into one move for the team, with a source and a confirmed date behind every signal.</p><a class="go" href="/projects/monday-move/">Read the page&nbsp;<span class="ar" aria-hidden="true">→</span></a></div></li>
-<li><p class="meta"><span>2026</span></p><div><h3>MoMoney</h3><p class="story">Studios won&#x27;t hand-integrate an API just to try in-game brand offers. So I built a hosted script they paste in instead, took over the dashboard, made playable demos and drafted the default contracts. An engineer built the two in-house games; I built the offer layer in the shooter.</p><a class="go" href="/projects/momoney/">Read the page&nbsp;<span class="ar" aria-hidden="true">→</span></a></div></li>
-<li><p class="meta"><span>2026</span></p><div><h3>WiWo</h3><p class="story">Offers that reach shoppers as they walk into a store come with a trust cost every time one buzzes a phone. I led product, specified the limits and measured before changing them.</p><a class="go" href="/projects/wiwo/">Read the page&nbsp;<span class="ar" aria-hidden="true">→</span></a></div></li>
-</ol></section>
-<section class="grp"><h2 class="gh">Built on my own</h2><ol>
-<li><p class="meta"><span>2026</span><span>Live</span></p><div><h3>os</h3><p class="story">My product calls lived in my head, so nobody could argue with them. I wrote them down as fourteen rules and test them like code against 56 real cases. The last run passed 118 of 168, and the weakest rules are the ones I fix next.</p><a class="go" href="/os/">Read the page&nbsp;<span class="ar" aria-hidden="true">→</span></a></div></li>
-<li><p class="meta"><span>2026</span><span>Preview</span></p><div><h3>High Leverage Research</h3><p class="story">AI research sounds just as sure of itself when it is wrong. So I set it up as an investment committee instead of a single voice, and nothing publishes until I sign it.</p><a class="go" href="https://research.siddharthshah.me/">research.siddharthshah.me&nbsp;<span class="ar" aria-hidden="true">↗</span><span class="sr"> (opens its own site)</span></a></div></li>
-<li><p class="meta"><span>2026</span><span>Building</span></p><div><h3>Midwatch</h3><p class="story">Agents that write code will ship it too if nobody stops them. Instead of one agent doing everything, Midwatch runs like a small team: one plans, one builds and one reviews, each coming to the work fresh, so none of them grades its own work. The ship decision stays with me.</p><a class="go" href="https://midwatch.siddharthshah.me/">midwatch.siddharthshah.me&nbsp;<span class="ar" aria-hidden="true">↗</span><span class="sr"> (opens its own site)</span></a></div></li>
-</ol></section>
-</details>
+<ul class="grid" id="grid">
+<li><a class="print" href="/os/"><span class="in"><img src="/projects/polaroids/os.jpg" alt="The os page: How I make product calls, with the first test case below." width="640" height="640" loading="lazy" decoding="async"><b>os</b><small>On my own · Live</small><span class="res">118 of 168 runs passed across 56 test&nbsp;cases.</span></span></a></li>
+<li><a class="print" href="https://research.siddharthshah.me/"><span class="in"><img src="/projects/polaroids/high-leverage-research.jpg" alt="The High Leverage Research home page: AI investment research you can check, beside a drawn record board." width="640" height="640" loading="lazy" decoding="async"><b>High Leverage Research&nbsp;<span class="ar" aria-hidden="true">↗</span><span class="sr"> (opens its own site)</span></b><small>On my own · Preview</small><span class="res">Nothing publishes until I sign&nbsp;it.</span></span></a></li>
+<li><a class="print" href="https://midwatch.siddharthshah.me/"><span class="in"><img src="/projects/polaroids/midwatch.jpg" alt="The Midwatch home page: an AI crew that helps me ship, drawn as a ship with a cabin for each agent." width="640" height="640" loading="lazy" decoding="async"><b>Midwatch&nbsp;<span class="ar" aria-hidden="true">↗</span><span class="sr"> (opens its own site)</span></b><small>On my own · Building</small><span class="res">The ship decision stays with&nbsp;me.</span></span></a></li>
+<li><a class="print" href="/projects/scout/"><span class="in"><img src="/projects/polaroids/scout.jpg" alt="Scout&#x27;s reply in Slack to why revenue is down today, with what is driving it." width="640" height="640" loading="lazy" decoding="async"><b>Scout</b><small>At work · 2026</small><span class="res">Six colleagues asked it about 105&nbsp;questions.</span></span></a></li>
+<li><a class="print" href="/projects/monday-move/"><span class="in"><img src="/projects/polaroids/monday-move.jpg" alt="The top of a Monday Move digest: this week&#x27;s move, then the high and medium impact signals." width="640" height="640" loading="lazy" decoding="async"><b>Monday Move</b><small>At work · 2026</small><span class="res">Nine digests led with a verified&nbsp;move.</span></span></a></li>
+<li><a class="print" href="/projects/momoney/"><span class="in"><img src="/projects/polaroids/momoney.jpg" alt="A brand offer card inside a game: a free bag of coffee with a claim button." width="640" height="640" loading="lazy" decoding="async"><b>MoMoney</b><small>At work · 2026</small><span class="res">My offer units shipped in an Android game on Google&nbsp;Play.</span></span></a></li>
+<li><a class="print" href="/projects/wiwo/"><span class="in"><img src="/projects/polaroids/wiwo.jpg" alt="A phone lock screen with a WiWo notification welcoming a shopper to a store." width="640" height="640" loading="lazy" decoding="async"><b>WiWo</b><small>At work · 2026</small><span class="res">The cooldown and delivery windows shipped in&nbsp;May.</span></span></a></li>
+</ul>
 </main>
 <script>
 /* The folder (see the CSS note). Clicks drive every move; nothing plays on its own; reduced motion jumps to the end. */
@@ -140,19 +123,23 @@ h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:cl
 var stage=document.getElementById('stage'),shell=document.getElementById('shell');
 if(!stage||!window.requestAnimationFrame||!window.ResizeObserver)return;
 document.getElementById('folder').hidden=false;
-var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,tog=document.getElementById('ftog');document.getElementById('all').open=false;
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,tog=document.getElementById('ftog'),hit=document.getElementById('fhit'),grid=document.getElementById('grid');
 var cover=shell.querySelector('.fcover'),face=shell.querySelector('.fface'),pclip=shell.querySelector('.pclip'),bclip=shell.querySelector('.bclip');
-var prints=[].slice.call(shell.querySelectorAll('.print')),n=prints.length;
+var prints=[].slice.call(grid.querySelectorAll('.print')),n=prints.length;
+prints.forEach(function(e){shell.insertBefore(e,cover);e.tabIndex=-1;e.setAttribute('aria-hidden','true')});grid.hidden=true;
 var ASPECT=.75,SPINE=.07,RATIO=1.38,STACK=[{dx:-.02,r:-2.2},{dx:.025,r:1.4},{dx:-.01,r:-.8},{dx:.015,r:.6}],SPREAD=[-3,1.6,-1.4,2.8];
 function c01(v){return v<0?0:v>1?1:v}
-function layout(W,H){
+function layout(W,H,measure){
   var compact=W<700,g=compact?12:W<1100?40:56,vp=compact?18:28,cy=(H-vp)/2,areaH=cy*2-vp*2;
   var fh=Math.max(120,Math.round(compact?Math.min(areaH/1.14,(W-g*2)/1.1/ASPECT):Math.min(areaH/1.3,H*.66,(W/2-g)/1.23/ASPECT)));
   var fw=Math.round(fh*ASPECT),closed={x:W/2-fw/2,y:cy-fh/2};
   var cols=Math.min(n,compact?2:4),rows=Math.ceil(n/cols),gap=Math.max(12,Math.round(fw*.06));
   var turn=Math.sin((compact?1.5:3)*Math.PI/180)*(RATIO/2);
   var pw=Math.floor(Math.min((W-g*2-gap*(cols-1))/(cols+turn*2),compact?1e9:fw*.66,compact?1e9:(H-vp*2-gap*(rows-1))/rows/RATIO));
-  var ph=Math.round(pw*RATIO),gridH=rows*ph+(rows-1)*gap,needH=compact?Math.max(H,gridH+vp*2+16):H,top=compact?vp+8:cy-gridH/2,cards=[];
+  var ph=measure(pw);
+  /* captions make polaroids taller than square: shrink until they fit the folder and, on wide screens, the stage */
+  for(var k=0;k<8&&pw>90&&(ph>fh*.95||(!compact&&rows*ph+(rows-1)*gap>H-vp*2));k++){pw=Math.floor(pw*.93);ph=measure(pw)}
+  var gridH=rows*ph+(rows-1)*gap,needH=compact?Math.max(H,gridH+vp*2+16):H,top=compact?vp+8:cy-gridH/2,cards=[];
   for(var i=0;i<n;i++){var c=i%cols,r=Math.floor(i/cols),inRow=Math.min(cols,n-r*cols);cards.push({x:W/2+(c-(inRow-1)/2)*(pw+gap),y:top+ph/2+r*(ph+gap),r:(compact?.5:1)*SPREAD[i%4]})}
   var bcW=fw*(compact?.24:.27),jaw={x:closed.x+fw-bcW*8/120,y:closed.y+fh*.415};
   var rest=compact?{x:W/2+fw*.3,y:Math.min(H-24,closed.y+fh+(H-vp-closed.y-fh)*.52),r:-16}:{x:jaw.x+fw*.43+bcW*.92,y:closed.y+fh*.97,r:18};
@@ -193,13 +180,16 @@ function paint(){
   var u=Math.max(0,Math.min(1.02,S.clip)),jx=(1-u)*(1-u)*L.jaw.x+2*(1-u)*u*L.via.x+u*u*L.rest.x,jy=(1-u)*(1-u)*L.jaw.y+2*(1-u)*u*L.via.y+u*u*L.rest.y;
   bclip.style.transform='translate3d('+(jx-L.jaw.x-(bx-L.closed.x)).toFixed(2)+'px,'+(jy-L.jaw.y).toFixed(2)+'px,0) rotate('+(L.rest.r*u).toFixed(2)+'deg)';
 }
+function fonts(pw){stage.style.setProperty('--fs-name',Math.max(13,Math.min(18,pw*.075))+'px');stage.style.setProperty('--fs-res',Math.max(12,Math.min(15,pw*.066))+'px');stage.style.setProperty('--fs-pk',Math.max(9,Math.min(11.5,pw*.05))+'px')}
+function measure(pw){fonts(pw);stage.classList.add('measure');var h=0;prints.forEach(function(e){e.style.width=pw+'px';h=Math.max(h,e.offsetHeight)});stage.classList.remove('measure');return Math.ceil(h)}
 function size(){
-  var W=stage.clientWidth;s.base=Math.max(440,Math.min(700,innerHeight-(W<700?150:200)));var L=s.L=layout(W,s.base);
+  var W=stage.clientWidth;s.base=Math.max(440,Math.min(innerWidth>=1600?900:700,innerHeight-(W<700?150:200)));var L=s.L=layout(W,s.base,measure);
+  fonts(L.pw);
   stage.style.height=(s.open?L.needH:s.base)+'px';shell.style.width=L.fw+'px';shell.style.height=L.fh+'px';
   prints.forEach(function(e){e.style.width=L.pw+'px';e.style.height=L.ph+'px'});
   var pc=L.fh*.17;pclip.setAttribute('width',pc*24/94);pclip.setAttribute('height',pc);pclip.style.top=(-pc*.13)+'px';
   bclip.setAttribute('width',L.bcW);bclip.setAttribute('height',L.bcW*64/120);bclip.style.marginLeft=(L.fw-L.bcW*104/120)+'px';bclip.style.marginTop=(L.fh*.415-L.bcW*32/120)+'px';bclip.style.transformOrigin='80% 50%';
-  stage.style.setProperty('--fs-t',Math.max(22,Math.min(40,L.fw*.1))+'px');stage.style.setProperty('--fs-k',Math.max(9,Math.min(11.5,L.fw*.03))+'px');stage.style.setProperty('--fs-name',Math.max(13,Math.min(18,L.pw*.075))+'px');
+  stage.style.setProperty('--fs-t',Math.max(22,Math.min(40,L.fw*.1))+'px');stage.style.setProperty('--fs-k',Math.max(9,Math.min(11.5,L.fw*.03))+'px');
   paint();
 }
 function kick(){if(s.raf)return;s.last=0;var tick=function(){var now=performance.now(),dt=s.last?Math.min(100,now-s.last):16,still=true;s.last=now;
@@ -209,15 +199,15 @@ function kick(){if(s.raf)return;s.last=0;var tick=function(){var now=performance
     if(still){s.raf=0;if(!s.open&&s.L)stage.style.height=s.base+'px';}else s.raf=requestAnimationFrame(tick)};
   s.raf=requestAnimationFrame(tick)}
 function set(to){if(to===s.open)return;s.open=to;if(to){s.hover=0;if(s.L)stage.style.height=s.L.needH+'px'}
-  stage.classList.toggle('open',to);tog.setAttribute('aria-expanded',to);
+  stage.classList.toggle('open',to);hit.setAttribute('aria-expanded',to);hit.hidden=to;tog.hidden=!to;
   prints.forEach(function(e){e.tabIndex=to?0:-1;e.setAttribute('aria-hidden',!to)});
-  tog.textContent=to?'Close the folder':'Open the folder';kick()}
+  kick()}
 shell.addEventListener('click',function(e){if(!s.open){e.preventDefault();set(true)}});
-tog.addEventListener('click',function(){set(!s.open)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&s.open){set(false);tog.focus()}});
+tog.addEventListener('click',function(){set(false);hit.focus()});
+hit.addEventListener('click',function(){set(true);setTimeout(function(){var a=document.activeElement;if(s.open&&prints[0]&&(!a||a===document.body||a===hit))prints[0].focus({preventScroll:true})},RM?0:1400)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&s.open){set(false);hit.focus()}});
 shell.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!RM){s.hover=s.open?0:1;kick()}});
 shell.addEventListener('pointerleave',function(){s.hover=0;kick()});
-tog.setAttribute('aria-expanded','false');
 var lastW=0;new ResizeObserver(function(){var w=stage.clientWidth;if(w>10&&w!==lastW){lastW=w;requestAnimationFrame(size)}}).observe(stage);
 })();
 </script>
