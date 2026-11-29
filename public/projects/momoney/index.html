@@ -49,7 +49,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.6vw,44px);l
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px;padding:12px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .facts div{min-width:0}
 dt{font-size:11px;margin:0 0 3px}
-dd{margin:0;font-size:14.5px;line-height:1.35}
+dd{margin:0;font-size:14.5px;line-height:1.35;text-wrap:balance}
 .out{margin:0;font-size:16px;line-height:1.5;padding-left:14px;border-left:3px solid var(--accent);text-wrap:pretty}
 .out b{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
 
@@ -58,7 +58,7 @@ dd{margin:0;font-size:14.5px;line-height:1.35}
 .slot img{display:block;width:100%;height:100%;object-fit:contain;object-position:top center;background:#FFFFFF}
 :root[data-theme="dark"] .slot img{filter:brightness(.92)}
 figure{margin:0}
-figcaption{font-size:13px;line-height:1.45;color:var(--muted);margin-top:8px}
+figcaption{font-size:13px;line-height:1.45;color:var(--muted);margin-top:8px;text-wrap:pretty;max-width:72ch}
 
 /* the story and the calls */
 .body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:start;margin:44px 0 0}
@@ -66,7 +66,7 @@ figcaption{font-size:13px;line-height:1.45;color:var(--muted);margin-top:8px}
 h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:24px;line-height:1.1;margin:0 0 10px}
 .calls{margin:0;border-top:1px solid var(--hair)}
 .calls div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:16px;padding:9px 0;border-bottom:1px solid var(--hair)}
-.calls dt{font-family:var(--body);font-weight:600;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);margin:0;line-height:1.4}
+.calls dt{text-wrap:balance;font-family:var(--body);font-weight:600;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);margin:0;line-height:1.4}
 .calls dd{font-size:15px;line-height:1.45;color:var(--muted)}
 
 /* secondary images: a pair side by side, or a rail that scrolls sideways */
@@ -94,7 +94,14 @@ h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:24
   .pair figure{scroll-snap-align:start}
   .rail{grid-auto-columns:82%;gap:12px}
   figcaption{font-size:12.5px}
+  .sum,.out,.story p,.calls dd{max-width:60ch}
 }
+/* Desktop: secondary images sit side by side instead of a sideways rail that runs off the page. */
+@media (min-width:1024px){.rail{grid-auto-columns:minmax(0,1fr);overflow-x:visible}}
+/* Big monitors: the page scales up with the screen instead of shrinking into it. */
+@media (min-width:1600px){main{zoom:1.12}}
+@media (min-width:1900px){main{zoom:1.25}}
+@media (min-width:2400px){main{zoom:1.45}}
 </style>
 </head>
 <body>
@@ -104,19 +111,19 @@ h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:24
 <div>
 <p class="meta"><span>Built at work</span><span>2026</span><span><a href="/resume/">Resume&nbsp;<span class="ar" aria-hidden="true">→</span></a></span></p>
 <h1>I built the script and dashboard that put brand offers inside mobile games</h1>
-<p class="sum">MoMoney lets a game studio add a small offers unit at a natural break, like a cleared level, where players see a few brand perks to claim or save.</p>
+<p class="sum">MoMoney lets a game studio add a small offers unit at a natural break, like a cleared level, where players see a few brand perks to claim or&nbsp;save.</p>
 <dl class="facts"><div><dt>Role</dt><dd>Hosted script, dashboard, demos, contracts</dd></div><div><dt>Built with</dt><dd>Claude Code</dd></div><div><dt>Formats</dt><dd>Sheet, card, embed, interstitial</dd></div></dl>
-<p class="out"><b>Outcome</b>My offer units shipped in an Android game on Google Play.</p>
+<p class="out"><b>Outcome</b>My offer units shipped in an Android game on Google&nbsp;Play.</p>
 </div>
-<figure><a class="slot" href="moment.png" target="_blank" rel="noopener" style="--r:8/5"><img src="moment.png" alt="Left, a level-cleared screen with three stars and Main Menu and Next Level buttons. Right, an offer sheet for a free bag of coffee from an invented brand, with Claim and No thanks buttons and Ad and Terms labels." width="1200" height="750" fetchpriority="high" decoding="async"><span class="sr"> (opens full size in a new tab)</span></a><figcaption>The moment, then the unit: the shooter&#x27;s level-cleared screen, and an offer sheet with an invented brand.</figcaption></figure>
+<figure><a class="slot" href="moment.png" target="_blank" rel="noopener" style="--r:8/5"><img src="moment.png" alt="Left, a level-cleared screen with three stars and Main Menu and Next Level buttons. Right, an offer sheet for a free bag of coffee from an invented brand, with Claim and No thanks buttons and Ad and Terms labels." width="1200" height="750" fetchpriority="high" decoding="async"><span class="sr"> (opens full size in a new tab)</span></a><figcaption>The moment, then the unit: the shooter&#x27;s level-cleared screen, and an offer sheet with an invented&nbsp;brand.</figcaption></figure>
 </header>
 <section class="body">
 <div class="story">
-<p>A cofounder started the product and a games engineer built both in-house games. I built the offer layer in the shooter, early features in the puzzle game, the hosted script, the dashboard work, the demos and the default contracts.</p>
-<p>Before selling it, I proposed putting the product in our own puzzle game.</p>
+<p>A cofounder started the product and a games engineer built both in-house games. I built the offer layer in the shooter, early features in the puzzle game, the hosted script, the dashboard work, the demos and the default&nbsp;contracts.</p>
+<p>Before selling it, I proposed putting the product in our own puzzle&nbsp;game.</p>
 </div>
 <div>
-<h2>The calls</h2><dl class="calls"><div><dt>A script, not an API</dt><dd>Studios wouldn&#x27;t hand-integrate an API just to try a format. So I built one script they paste in. It handles several formats and reports no-fill and error reasons back to the game.</dd></div><div><dt>The advertiser leads</dt><dd>I closed my own change that added a sponsored tag and a terms line. The advertiser&#x27;s logo and name should lead each unit.</dd></div><div><dt>Respect the player</dt><dd>In the unit rebuild I started in November, close shows from the first frame, save never leaves the game, and an offer that won&#x27;t fit is skipped, not truncated.</dd></div><div><dt>Paper that fits</dt><dd>I drafted the default publisher agreement and insertion order, then negotiated changes for the first studio that signed.</dd></div></dl>
+<h2>The calls</h2><dl class="calls"><div><dt>A script, not an API</dt><dd>Studios wouldn&#x27;t hand-integrate an API just to try a format. So I built one script they paste in. It handles several formats and reports no-fill and error reasons back to the&nbsp;game.</dd></div><div><dt>The advertiser leads</dt><dd>I closed my own change that added a sponsored tag and a terms line. The advertiser&#x27;s logo and name should lead each&nbsp;unit.</dd></div><div><dt>Respect the player</dt><dd>In the unit rebuild I started in November, close shows from the first frame, save never leaves the game, and an offer that won&#x27;t fit is skipped, not&nbsp;truncated.</dd></div><div><dt>Paper that fits</dt><dd>I drafted the default publisher agreement and insertion order, then negotiated changes for the first studio that&nbsp;signed.</dd></div></dl>
 </div>
 </section>
 

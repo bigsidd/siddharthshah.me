@@ -49,7 +49,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.6vw,44px);l
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px;padding:12px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .facts div{min-width:0}
 dt{font-size:11px;margin:0 0 3px}
-dd{margin:0;font-size:14.5px;line-height:1.35}
+dd{margin:0;font-size:14.5px;line-height:1.35;text-wrap:balance}
 .out{margin:0;font-size:16px;line-height:1.5;padding-left:14px;border-left:3px solid var(--accent);text-wrap:pretty}
 .out b{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
 
@@ -58,7 +58,7 @@ dd{margin:0;font-size:14.5px;line-height:1.35}
 .slot img{display:block;width:100%;height:100%;object-fit:contain;object-position:top center;background:#FFFFFF}
 :root[data-theme="dark"] .slot img{filter:brightness(.92)}
 figure{margin:0}
-figcaption{font-size:13px;line-height:1.45;color:var(--muted);margin-top:8px}
+figcaption{font-size:13px;line-height:1.45;color:var(--muted);margin-top:8px;text-wrap:pretty;max-width:72ch}
 
 /* the story and the calls */
 .body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:start;margin:44px 0 0}
@@ -66,7 +66,7 @@ figcaption{font-size:13px;line-height:1.45;color:var(--muted);margin-top:8px}
 h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:24px;line-height:1.1;margin:0 0 10px}
 .calls{margin:0;border-top:1px solid var(--hair)}
 .calls div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:16px;padding:9px 0;border-bottom:1px solid var(--hair)}
-.calls dt{font-family:var(--body);font-weight:600;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);margin:0;line-height:1.4}
+.calls dt{text-wrap:balance;font-family:var(--body);font-weight:600;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);margin:0;line-height:1.4}
 .calls dd{font-size:15px;line-height:1.45;color:var(--muted)}
 
 /* secondary images: a pair side by side, or a rail that scrolls sideways */
@@ -94,7 +94,14 @@ h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:24
   .pair figure{scroll-snap-align:start}
   .rail{grid-auto-columns:82%;gap:12px}
   figcaption{font-size:12.5px}
+  .sum,.out,.story p,.calls dd{max-width:60ch}
 }
+/* Desktop: secondary images sit side by side instead of a sideways rail that runs off the page. */
+@media (min-width:1024px){.rail{grid-auto-columns:minmax(0,1fr);overflow-x:visible}}
+/* Big monitors: the page scales up with the screen instead of shrinking into it. */
+@media (min-width:1600px){main{zoom:1.12}}
+@media (min-width:1900px){main{zoom:1.25}}
+@media (min-width:2400px){main{zoom:1.45}}
 </style>
 </head>
 <body>
@@ -104,22 +111,22 @@ h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:24
 <div>
 <p class="meta"><span>Built at work</span><span>2026</span><span><a href="/resume/">Resume&nbsp;<span class="ar" aria-hidden="true">→</span></a></span></p>
 <h1>I built an agent that posted only the competitor news it could prove</h1>
-<p class="sum">A Claude Code scheduled task that read a week of news on seven competitors every Monday and turned it into one move for the team, with a source behind every signal.</p>
+<p class="sum">A Claude Code scheduled task that read a week of news on seven competitors every Monday and turned it into one move for the team, with a source behind every&nbsp;signal.</p>
 <dl class="facts"><div><dt>Role</dt><dd>Builder: wrote the prompt and ran it</dd></div><div><dt>Built with</dt><dd>Claude Code, web search, Slack, Notion</dd></div><div><dt>Cadence</dt><dd>Mondays 8am, about 15–20 searches a run</dd></div></dl>
-<p class="out"><b>Outcome</b>Nine digests led with a verified move, and quiet weeks said &quot;no verified signals&quot; instead of filling the slot.</p>
+<p class="out"><b>Outcome</b>Nine digests led with a verified move, and quiet weeks said &quot;no verified signals&quot; instead of filling the&nbsp;slot.</p>
 </div>
-<figure><a class="slot" href="digest.png" target="_blank" rel="noopener" style="--r:7/5"><img src="digest.png" alt="A Slack post headed with this week&#x27;s move, followed by a high-impact and a medium-impact signal, each with a date, an angle and a source link, and a footer counting 2 verified and 4 discarded." width="1256" height="896" fetchpriority="high" decoding="async"><span class="sr"> (opens full size in a new tab)</span></a><figcaption>The Monday post, rebuilt with invented companies.</figcaption></figure>
+<figure><a class="slot" href="digest.png" target="_blank" rel="noopener" style="--r:7/5"><img src="digest.png" alt="A Slack post headed with this week&#x27;s move, followed by a high-impact and a medium-impact signal, each with a date, an angle and a source link, and a footer counting 2 verified and 4 discarded." width="1256" height="896" fetchpriority="high" decoding="async"><span class="sr"> (opens full size in a new tab)</span></a><figcaption>The Monday post, rebuilt with invented&nbsp;companies.</figcaption></figure>
 </header>
 <section class="body">
 <div class="story">
-<p>My team at work needed to know what seven competitors did each week. That news is messy: articles get republished, and some never say when the event happened.</p>
-<p>Each Monday at 8am the agent searched the past seven days and rated every finding. High meant it could threaten revenue or open a market; Medium, worth watching or enough to sway a deal or two; Low, noise that went to the Notion log and never the post.</p>
+<p>My team at work needed to know what seven competitors did each week. That news is messy: articles get republished, and some never say when the event&nbsp;happened.</p>
+<p>Each Monday at 8am the agent searched the past seven days and rated every finding. High meant it could threaten revenue or open a market; Medium, worth watching or enough to sway a deal or two; Low, noise that went to the Notion log and never the&nbsp;post.</p>
 </div>
 <div>
-<h2>The calls</h2><dl class="calls"><div><dt>Fewer, verified signals</dt><dd>Three verified signals made a good run, and eight unverified ones a failed run. Eight looks busier, so the prompt ranked it lower.</dd></div><div><dt>Verify or discard</dt><dd>Before searching, the agent wrote out the seven-day window. Each item then needed a source and a confirmed event date inside it, or it was dropped, never swapped for a weaker one.</dd></div><div><dt>Background is not news</dt><dd>What the prompt told it about each competitor could never come back as a finding.</dd></div><div><dt>One move on top</dt><dd>Each post opened with the single most actionable signal, verb-first, so the team had one thing to do.</dd></div></dl>
+<h2>The calls</h2><dl class="calls"><div><dt>Fewer, verified signals</dt><dd>Three verified signals made a good run, and eight unverified ones a failed run. Eight looks busier, so the prompt ranked it&nbsp;lower.</dd></div><div><dt>Verify or discard</dt><dd>Before searching, the agent wrote out the seven-day window. Each item then needed a source and a confirmed event date inside it, or it was dropped, never swapped for a weaker&nbsp;one.</dd></div><div><dt>Background is not news</dt><dd>What the prompt told it about each competitor could never come back as a&nbsp;finding.</dd></div><div><dt>One move on top</dt><dd>Each post opened with the single most actionable signal, verb-first, so the team had one thing to&nbsp;do.</dd></div></dl>
 </div>
 </section>
-<div class="gallery pair"><figure><a class="slot" href="log.png" target="_blank" rel="noopener" style="--r:4/3"><img src="log.png" alt="A signal log with three verified rows, each with a competitor, type, date, impact and source, above four checked and discarded candidates with the reason each was dropped." width="1744" height="979" loading="lazy" decoding="async"><span class="sr"> (opens full size in a new tab)</span></a><figcaption>Verified signals went to a log; each run also listed what it dropped and why.</figcaption></figure><figure><a class="slot" href="canvas.png" target="_blank" rel="noopener" style="--r:4/3"><img src="canvas.png" alt="A living page headed This Week&#x27;s Move, with high- and medium-impact signals and a table of competitors by threat level." width="1480" height="1549" loading="lazy" decoding="async"><span class="sr"> (opens full size in a new tab)</span></a><figcaption>A living page held the move and the competitor landscape between posts.</figcaption></figure></div>
+<div class="gallery pair"><figure><a class="slot" href="log.png" target="_blank" rel="noopener" style="--r:4/3"><img src="log.png" alt="A signal log with three verified rows, each with a competitor, type, date, impact and source, above four checked and discarded candidates with the reason each was dropped." width="1744" height="979" loading="lazy" decoding="async"><span class="sr"> (opens full size in a new tab)</span></a><figcaption>Verified signals went to a log; each run also listed what it dropped and&nbsp;why.</figcaption></figure><figure><a class="slot" href="canvas.png" target="_blank" rel="noopener" style="--r:4/3"><img src="canvas.png" alt="A living page headed This Week&#x27;s Move, with high- and medium-impact signals and a table of competitors by threat level." width="1480" height="1549" loading="lazy" decoding="async"><span class="sr"> (opens full size in a new tab)</span></a><figcaption>A living page held the move and the competitor landscape between&nbsp;posts.</figcaption></figure></div>
 
 <p class="foot"><a class="back" href="/projects/">← All projects</a></p>
 </main>
