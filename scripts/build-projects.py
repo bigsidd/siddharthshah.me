@@ -110,10 +110,15 @@ def folder(items):
     prints = []
     for p in items:
         src, alt = polaroid(p)
-        sub = p.get("credit") or OWN_HEADING
-        prints.append(f'<a class="print" href="{esc(target(p))}" tabindex="-1" aria-hidden="true"><div class="in">'
+        # The label drops "Built" so it fits the smallest polaroid: "At work · 2026", "On my own · 2026".
+        sub = re.sub(r"^Built ", "", p.get("credit") or OWN_HEADING)
+        sub = sub[:1].upper() + sub[1:]
+        href = target(p)
+        out_link = href.startswith("http")
+        arrow = '&nbsp;<span class="ar" aria-hidden="true">↗</span><span class="sr"> (opens its own site)</span>' if out_link else ""
+        prints.append(f'<a class="print" href="{esc(href)}" tabindex="-1" aria-hidden="true"><div class="in">'
                       f'<img src="{src}" alt="{esc(alt)}" width="640" height="640" loading="lazy" decoding="async">'
-                      f'<b>{esc(p["name"])}</b><small>{esc(sub)} · {p["year"]}</small></div></a>')
+                      f'<b>{esc(p["name"])}{arrow}</b><small>{esc(sub)} · {p["year"]}</small></div></a>')
     return out, "\n".join(prints)
 
 
