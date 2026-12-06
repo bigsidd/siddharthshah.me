@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Brand guard for siddharthshah.me.
 
-Fails when a page, template or data file outside /resume/:
+Fails when a page, template, data file, Worker or root doc outside /resume/:
   - names the employer (checked by hash, so this public repo never spells the name), or
   - uses Upward Ventures' fonts or colours (outside /os/, which is moving to its own site).
 
@@ -12,6 +12,7 @@ pair of neighbouring words is hashed and compared with BLOCKED. A link Sidd chos
 Add a name:  python3 -c "import hashlib;print(hashlib.sha256('word'.encode()).hexdigest()[:16])"
 """
 import hashlib
+import html
 import pathlib
 import re
 import sys
@@ -29,7 +30,11 @@ UV_TOKENS = [
     re.compile(r"#a8431f\b", re.I),
 ]
 
-TEXT_SUFFIXES = {".html", ".json", ".xml", ".txt", ".svg", ".css", ".js", ".md", ".webmanifest"}
+TEXT_SUFFIXES = {".html", ".json", ".xml", ".txt", ".svg", ".css", ".js", ".md", ".webmanifest",
+                 ".vcf", ".py", ".yaml", ".yml"}
+ROOT_FILES = ("projects.json", "README.md", "CLAUDE.md", "DESIGN.md", "render.yaml")
+# Rule docs name UV's tokens on purpose (to ban them); they still get the employer check.
+UV_EXEMPT = {"CLAUDE.md", "DESIGN.md", "README.md", "scripts/os.template.html", "scripts/build-os.py"}
 
 
 def h(s):
@@ -37,11 +42,13 @@ def h(s):
 
 
 def files():
-    for base in ("public", "scripts", "case-studies"):
+    for base in ("public", "scripts", "case-studies", "worker"):
         for p in (ROOT / base).rglob("*"):
             if p.is_file():
                 yield p
-    yield ROOT / "projects.json"
+    for name in ROOT_FILES:
+        if (ROOT / name).is_file():
+            yield ROOT / name
 
 
 def rel(p):
@@ -51,6 +58,7 @@ def rel(p):
 def employer_hits(text):
     text = re.sub(r'href="([^"]+)"', lambda m: "" if h(m.group(1)) in ALLOWED_HREFS else m.group(0), text)
     text = re.sub(r'"(https?://[^"]+)"', lambda m: '""' if h(m.group(1)) in ALLOWED_HREFS else m.group(0), text)
+    text = html.unescape(text).replace("\u00ad", "")  # entities and soft hyphens can't hide it
     words = [w for w in re.split(r"[^a-z0-9]+", text.lower()) if w]
     hits = 0
     for i, w in enumerate(words):
@@ -73,7 +81,7 @@ def main():
         n = employer_hits(text)
         if n:
             problems.append(f"{r}: names the employer {n} time(s) outside /resume/")
-        if r.startswith("public/os/") or r == "scripts/os.template.html" or r == "scripts/build-os.py":
+        if r.startswith("public/os/") or r in UV_EXEMPT:
             continue
         for pat in UV_TOKENS:
             if pat.search(text):
