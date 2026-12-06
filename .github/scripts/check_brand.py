@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Brand guard for siddharthshah.me.
 
-Fails when a page, template, data file, Worker or root doc outside /resume/:
-  - names the employer (checked by hash, so this public repo never spells the name), or
-  - uses Upward Ventures' fonts or colours (outside /os/, which is moving to its own site).
+Fails when a page, template, data file, Worker or root doc:
+  - names the employer outside /resume/ (checked by hash, so this public repo never spells the name), or
+  - uses Upward Ventures' fonts or colours outside /os/ (which is moving to its own site); /resume/ is checked too.
 
 Words are lowercased and split on anything that isn't a letter or digit; each word and each
 pair of neighbouring words is hashed and compared with BLOCKED. A link Sidd chose to keep
@@ -24,7 +24,7 @@ ALLOWED_HREFS = {"4bc05155b1b340ec"}  # MoMoney case study's Play link (kept, Si
 
 UV_TOKENS = [
     re.compile(r"bricolage", re.I),
-    re.compile(r"ibm[\s+]plex", re.I),
+    re.compile(r"ibm[\s+]+plex", re.I),
     re.compile(r"#f3eee4\b", re.I),
     re.compile(r"#1e3a2f\b", re.I),
     re.compile(r"#a8431f\b", re.I),
@@ -56,7 +56,7 @@ def rel(p):
 
 
 def employer_hits(text):
-    text = re.sub(r'href="([^"]+)"', lambda m: "" if h(m.group(1)) in ALLOWED_HREFS else m.group(0), text)
+    text = re.sub(r'''href=(?:"([^"]+)"|'([^']+)')''', lambda m: "" if h(m.group(1) or m.group(2)) in ALLOWED_HREFS else m.group(0), text)
     text = re.sub(r'"(https?://[^"]+)"', lambda m: '""' if h(m.group(1)) in ALLOWED_HREFS else m.group(0), text)
     text = html.unescape(text).replace("\u00ad", "")  # entities and soft hyphens can't hide it
     words = [w for w in re.split(r"[^a-z0-9]+", text.lower()) if w]
@@ -71,14 +71,13 @@ def main():
     problems = []
     for p in files():
         r = rel(p)
-        if r.startswith("public/resume/"):
-            continue
-        if employer_hits(r):
+        in_resume = r.startswith("public/resume/")  # may name the employer, but not use UV's tokens
+        if not in_resume and employer_hits(r):
             problems.append(f"{r}: the file name names the employer")
         if p.suffix.lower() not in TEXT_SUFFIXES:
             continue
         text = p.read_text(errors="ignore")
-        n = employer_hits(text)
+        n = 0 if in_resume else employer_hits(text)
         if n:
             problems.append(f"{r}: names the employer {n} time(s) outside /resume/")
         if r.startswith("public/os/") or r in UV_EXEMPT:
