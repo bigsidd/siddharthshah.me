@@ -42,15 +42,15 @@ Follows the visitor's local time of day: light from 7 AM to 7 PM, dark otherwise
 
 ## Time line
 
-"Los Angeles Area" and the live LA time in the accent, then at most one extra in muted text: "replies in the morning" from 10 PM to 7 AM in LA, otherwise "golden hour" in the hour before the Long Beach sunset, otherwise the weather in plain words, followed by how far this clock is from the visitor's ("3h behind you", left out when they match). The city follows Sidd's phone and reads "In Austin" when away; golden hour shows only at home. Tapping it shows the visitor's own time and the gap to LA. Only a big city or a state name is ever shown (Sidd, 2026-12-26; replaces the 2026-11-14 rule against phone location). If the service doesn't answer, the card says Los Angeles.
+"Los Angeles Area" and the live time there in the accent, then at most one extra in muted text: "replies in the morning" from 10 PM to 7 AM by that clock, otherwise "golden hour" in the hour before the Long Beach sunset, otherwise the weather in plain words, followed by how far this clock is from the visitor's ("3h behind you", left out when they match). The city follows Sidd's phone and reads "In Austin" when away; golden hour, words and sweep, shows only at home. Tapping it shows the visitor's own time and the gap to Sidd's city. Only a big city or a state name is ever shown (Sidd, 2026-12-26; replaces the 2026-11-14 rule against phone location). If the service doesn't answer, the card says Los Angeles.
 
 ## Motion
 
-Motion answers something: the visitor (a pointer, a tap, a hover) or the LA clock. If neither did anything, nothing moves. No loops, idle animation, parallax or decorative backgrounds. All of it is skipped with `prefers-reduced-motion`, and every page reads fully without it.
+Motion answers something: the visitor (a pointer, a tap, a hover) or Sidd's clock. If neither did anything, nothing moves. No loops, idle animation, parallax or decorative backgrounds. All of it is skipped with `prefers-reduced-motion`, and every page reads fully without it.
 
 - **Card (`/`):**
   - One entrance on load: the card opens and its lines settle, under 600ms.
-  - Clock digits: when the LA minute changes, only the characters that changed roll up into place.
+  - Clock digits: when the minute changes, only the characters that changed roll up into place.
   - Golden hour: the first time a visit sees golden hour, one band of warm light passes across the name.
   - Lamp: with a mouse, a soft amber pool follows the pointer and shows the paper's dot grain inside it, like the lamps behind the portrait. It eases to the pointer and stops; it fades out when the pointer leaves. Not on touch.
   - Links: underlines draw in from the left and arrows lift 3px on hover or focus.
