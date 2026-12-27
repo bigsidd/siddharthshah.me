@@ -180,13 +180,15 @@ const apply=()=>{const m=cur(),d=m==='dark'||(m==='auto'&&byClock());if(root.dat
 btn.addEventListener('click',()=>{const n={auto:'light',light:'dark',dark:'auto'}[cur()];body.classList.add('fade');root.dataset.mode=n;try{n==='auto'?localStorage.removeItem('mode'):localStorage.setItem('mode',n)}catch(e){}apply();setTimeout(()=>body.classList.remove('fade'),500)});
 apply();setInterval(()=>{if(cur()==='auto')apply()},60000);
 
-/* time line: Los Angeles Area + live LA time; tap for yours. Then at most one extra: replies in the morning late at night, else golden hour, else the Long Beach weather. */
+/* time line: Los Angeles Area + live LA time; tap for yours. Then at most one extra: replies in the morning late at night, else golden hour, else the weather and how far this clock is from yours. The city comes from my phone (a big city only, never closer); without it, it's Los Angeles. */
 const label=document.getElementById('label'),when=document.createElement('button');when.type='button';when.className='when';when.title='Show your local time';
 const wx=document.createElement('span');wx.className='wx';const night=document.createElement('span');night.className='night';
 label.textContent='';label.append(when,wx,night);
-const LA='America/Los_Angeles',la=new Intl.DateTimeFormat('en-US',{timeZone:LA,weekday:'short',hour:'numeric',minute:'2-digit'}),hr=new Intl.DateTimeFormat('en-US',{timeZone:LA,hour:'numeric',hourCycle:'h23'}),me=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZoneName:'short'});
-const off=(tz,now)=>{const p={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(now))p[x.type]=+x.value;return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute)-now)/6e4)};
-const gap=now=>{const d=-now.getTimezoneOffset()-off(LA,now);if(!d)return'same time as LA';const a=Math.abs(d),h=Math.floor(a/60),m=a%60;return(h?h+'h':'')+(h&&m?' ':'')+(m?m+'m':'')+(d>0?' ahead of LA':' behind LA')};
+let LA,la,hr,town='Los Angeles Area',near='LA',home=true;
+const zone=z=>{la=new Intl.DateTimeFormat('en-US',{timeZone:z,weekday:'short',hour:'numeric',minute:'2-digit'});hr=new Intl.DateTimeFormat('en-US',{timeZone:z,hour:'numeric',hourCycle:'h23'});LA=z};zone('America/Los_Angeles');
+const me=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+const off=(tz,now)=>{const p={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(now))p[x.type]=+x.value;return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute)-Math.floor(now/6e4)*6e4)/6e4)};
+const gap=(now,you)=>{const d=(-now.getTimezoneOffset()-off(LA,now))*(you?-1:1);if(Math.abs(d)<15)return you?'':'same time as '+near;const a=Math.abs(d),h=Math.floor(a/60),m=a%60;return((h?h+'h':'')+(h&&m?' ':'')+(m?m+'m':'')+(d>0?' ahead of ':' behind ')+(you?'you':near)).replace(you?/ /g:/$^/,'\u00a0')};
 const sun=t=>{const r=Math.PI/180,lat=33.77,lng=-118.19,jd=t/864e5+2440587.5,n0=Math.ceil(jd-2451545+.0008);for(let n=n0-1;n<=n0+1;n++){const j=n-lng/360,M=(357.5291+.98560028*j)%360,C=1.9148*Math.sin(M*r)+.02*Math.sin(2*M*r)+.0003*Math.sin(3*M*r),L=(M+C+282.9372)%360,jt=2451545+j+.0053*Math.sin(M*r)-.0069*Math.sin(2*L*r),d=Math.asin(Math.sin(L*r)*Math.sin(23.4397*r)),h=Math.acos((Math.sin(-.833*r)-Math.sin(lat*r)*Math.sin(d))/(Math.cos(lat*r)*Math.cos(d)))/r,s=(jt+h/360-2440587.5)*864e5;if(s-t>=0&&s-t<=36e5)return(s-t)/6e4}return -1};
 let mine=false,w=null,last='';const t0=Date.now();
 const set=(el,t)=>{if(el.textContent!==t)el.textContent=t};
@@ -203,12 +205,12 @@ const fav=(h,st)=>{const s=st+Math.round(h*12);if(!fx||s===sig)return;sig=s;cons
 c.clearRect(0,0,32,32);c.beginPath();c.arc(16,16,15.5,0,7);c.fillStyle=ground;c.fill();c.strokeStyle=fg;c.lineWidth=2.4;c.beginPath();c.arc(16,16,14,0,7);c.stroke();
 c.lineCap='square';c.lineWidth=3;c.beginPath();c.moveTo(16,16);c.lineTo(16+Math.cos(a)*8.2,16+Math.sin(a)*8.2);c.stroke();c.beginPath();c.arc(16,16,2.1,0,7);c.fillStyle=fg;c.fill();
 if(!icon){document.querySelectorAll('link[rel="icon"]').forEach(x=>x.remove());icon=document.createElement('link');icon.rel='icon';icon.type='image/png';icon.setAttribute('sizes','32x32');document.head.append(icon)}icon.href=fc.toDataURL('image/png')};
-const draw=re=>{const now=new Date(),h=+hr.format(now),g=sun(+now)>=0,nt=h>=22||h<7;
+const draw=re=>{const now=new Date(),h=+hr.format(now),g=home&&sun(+now)>=0,nt=h>=22||h<7;
 fav((((Math.floor(now/6e4)+off(LA,now))%1440+1440)%1440)/60,g?'gold':nt?'night':'day');
 if(mine){two('Your time',me.format(now).replace(',',''));set(wx,gap(now));set(night,'');return}
-const tm=la.format(now).replace(',',''),t='Los Angeles Area · '+tm;two('Los Angeles Area',tm,re&&t!==last&&!RM.matches&&!document.hidden&&Date.now()-t0>6e4);last=t;if(g)sweep();
-set(wx,nt?'':g?'golden hour':w?w.t+'°'+(w.c?' and '+w.c:'')+' in Long Beach':'');set(night,nt?'replies in the morning':'')};
-when.addEventListener('click',()=>{mine=!mine;when.title=mine?'Show Los Angeles time':'Show your local time';draw()});
+const tm=la.format(now).replace(',',''),t=town+' · '+tm;two(town,tm,re&&t!==last&&!RM.matches&&!document.hidden&&Date.now()-t0>6e4);last=t;if(g)sweep();
+set(wx,[nt?'':g?'golden hour':w?w.t+'°'+(w.c?' and '+w.c:''):'',gap(now,1)].filter(Boolean).join(' · '));set(night,nt?'replies in the morning':'')};
+when.addEventListener('click',()=>{mine=!mine;when.title=mine?'Show '+near+' time':'Show your local time';draw()});
 draw();setTimeout(()=>{draw(1);setInterval(()=>draw(1),60000)},60000-Date.now()%60000);
 /* lamp: only with a mouse and motion allowed. The glow eases toward the pointer and stops when it arrives, so nothing moves while the visitor is still. */
 const lamp=document.getElementById('lamp'),FINE=matchMedia('(hover: hover) and (pointer: fine)');
@@ -219,7 +221,7 @@ if(FINE.matches&&!RM.matches){let tx=0,ty=0,x=0,y=0,raf=0,seen=false;
 /* email: a tap copies the address and says so; without clipboard access it opens mail as before */
 const mail=document.getElementById('mail'),ok=document.getElementById('ok');let okT=0;
 mail.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||!navigator.clipboard)return;e.preventDefault();navigator.clipboard.writeText('hello@siddharthshah.me').then(()=>{ok.textContent='✓ copied';ok.classList.add('on');clearTimeout(okT);okT=setTimeout(()=>{ok.classList.remove('on');setTimeout(()=>{ok.textContent=''},250)},1800)},()=>{location.href=mail.href})});
-if(window.fetch&&window.AbortController){const c=new AbortController();setTimeout(()=>c.abort(),3000);fetch('https://card-weather.bigsidd-75f.workers.dev/now.json',{signal:c.signal}).then(r=>r.ok?r.json():{}).then(d=>{if(typeof d.t==='number'&&d.at&&Date.now()-Date.parse(d.at)<72e5){w={t:d.t,c:typeof d.c==='string'?d.c:''};draw()}}).catch(()=>{})}
+if(window.fetch&&window.AbortController){const c=new AbortController();setTimeout(()=>c.abort(),3000);fetch('https://where.bigsidd-75f.workers.dev/now.json',{signal:c.signal}).then(r=>r.ok?r.json():{}).then(d=>{if(d.tz&&d.city&&!d.home){try{zone(d.tz);town='In '+d.city;near=d.city;home=false}catch(e){return}}if(typeof d.f==='number'&&d.at&&Date.now()-Date.parse(d.at)<72e5)w={t:d.f,c:typeof d.c==='string'?d.c:''};draw()}).catch(()=>{})}
 }catch(e){}})();
 </script>
 </body>

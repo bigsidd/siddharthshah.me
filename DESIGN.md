@@ -42,7 +42,7 @@ Follows the visitor's local time of day: light from 7 AM to 7 PM, dark otherwise
 
 ## Time line
 
-"Los Angeles Area" and the live LA time in the accent, then at most one extra in muted text: "replies in the morning" from 10 PM to 7 AM in LA, otherwise "golden hour" in the hour before the Long Beach sunset, otherwise the Long Beach weather in plain words. One extra at a time keeps it to two short rows on a phone. Tapping it shows the visitor's own time and the gap to LA. Never live, travel or phone location.
+"Los Angeles Area" and the live LA time in the accent, then at most one extra in muted text: "replies in the morning" from 10 PM to 7 AM in LA, otherwise "golden hour" in the hour before the Long Beach sunset, otherwise the weather in plain words, followed by how far this clock is from the visitor's ("3h behind you", left out when they match). The city follows Sidd's phone and reads "In Austin" when away; golden hour shows only at home. Tapping it shows the visitor's own time and the gap to LA. Only a big city or a state name is ever shown (Sidd, 2026-12-26; replaces the 2026-11-14 rule against phone location). If the service doesn't answer, the card says Los Angeles.
 
 ## Motion
 
