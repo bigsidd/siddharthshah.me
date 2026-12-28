@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Siddharth Shah – Resume</title>
-<meta name="description" content="Resume of Siddharth Shah: customer and partner success leader and former product manager.">
+<meta name="description" content="Resume of Siddharth Shah: partner success and solutions engineering leader.">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Siddharth Shah – Resume">
@@ -13,135 +13,374 @@
 <meta property="og:image" content="https://siddharthshah.me/brand/og.png?v=6">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFFFF" id="tc">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&amp;family=Geist+Mono:wght@500&amp;display=swap">
-<script>(function(){var r=document.documentElement,m='auto';try{m=localStorage.getItem('mode')||'auto'}catch(e){}var h=new Date().getHours();r.dataset.theme=(m==='dark'||(m!=='light'&&(h<7||h>=19)))?'dark':'light';var c=document.querySelector('meta[name=theme-color]');if(c)c.content=r.dataset.theme==='dark'?'#111214':'#FFFFFF'})()</script>
+<script>(function(){var r=document.documentElement,m='auto';try{m=localStorage.getItem('mode')||'auto'}catch(e){}var h=new Date().getHours();r.classList.add('js');r.dataset.mode=m;r.dataset.theme=(m==='dark'||(m!=='light'&&(h<7||h>=19)))?'dark':'light'})()</script>
 <style>
-:root{--paper:#FFFFFF;--ink:#121316;--muted:#5A5D62;--rule:#121316;--hair:rgba(18,19,22,.16);--accent:#8A5A00;color-scheme:light}
-:root[data-theme="dark"]{--paper:#111214;--ink:#EDEDEB;--muted:#A3A5A8;--rule:#EDEDEB;--hair:rgba(237,237,235,.18);--accent:#E5A24B;color-scheme:dark}
+/* The homepage card, carried on: same grid (184px portrait, 44px gap), type and colours. Rules are in DESIGN.md. */
+:root{--bg:#FFFFFF;--ink:#121316;--muted:#5A5D62;--accent:#8A5A00;--hair:rgba(18,19,22,.16);color-scheme:light;
+  --body:"Schibsted Grotesk","Segoe UI",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+:root[data-theme="dark"]{--bg:#111214;--ink:#EDEDEB;--muted:#A3A5A8;--accent:#E5A24B;--hair:rgba(237,237,235,.18);color-scheme:dark}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--paper)}
-body{font-family:"Schibsted Grotesk","Segoe UI",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-kerning:normal;font-feature-settings:"kern" 1,"liga" 1;text-rendering:optimizeLegibility}
-h1{text-wrap:balance} p,li{text-wrap:pretty}
+html{background:var(--bg);scroll-padding-top:32px}
+body{margin:0;padding:0 24px 72px;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2{font-weight:800;text-wrap:balance}p,li{text-wrap:pretty}
 a{color:inherit}
-a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.wrap{max-width:680px;margin:0 auto;padding:0 24px}
-.top{padding-top:28px}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;font-family:"Geist Mono",ui-monospace,monospace;font-size:15px;font-weight:500}
-.top .bar{padding-bottom:4px;border-bottom:3px double var(--rule)}
-.bar a{display:inline-block;padding:12px 0;text-decoration:none}
-.dl{display:flex;gap:0 24px}
-.dl a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
-.bar span{color:var(--accent)}
-main{padding-bottom:8px}
-h1{margin:32px 0 6px;font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:800;font-size:clamp(36px,6vw,52px);line-height:1;letter-spacing:-0.03em}
-.title{margin:0;font-weight:600;font-size:18px;color:var(--accent)}
-.contact{margin:6px 0 0;font-size:15px;line-height:1.6;color:var(--muted)}
-.contact span{white-space:nowrap}
-.contact{display:flex;flex-wrap:wrap;gap:0 18px}
-.contact a,li a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
-.headline{margin:28px 0 4px;font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:800;font-size:clamp(22px,3.4vw,28px);line-height:1.2}
-.proof{margin:0;font-size:17px;line-height:1.55}
-h2{margin:52px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule);font-size:14px;font-weight:600;color:var(--accent)}
-.role{margin:36px 0 0;font-size:17px;line-height:1.45;font-weight:400;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 20px}
-.who{flex:1 1 0;min-width:0}
-@media (max-width:599px){.role{flex-wrap:wrap}.who{flex-basis:100%}}
-@media (min-width:600px){.role{flex-wrap:nowrap}}
-.role strong{font-weight:600;font-size:19px}
-h3.role:not(:first-of-type){padding-top:28px;border-top:1px solid var(--hair)}
-.who{text-wrap:balance}
-h2+h3.role{margin-top:20px;padding-top:0;border-top:0}
-.title-r::before{content:" · "}
-.dates{white-space:nowrap;font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
-.acq{color:var(--muted);white-space:nowrap}
-@media (max-width:399px){.acq{white-space:normal}}
-@media (min-width:1600px){.wrap{zoom:1.15}}
-@media (min-width:1900px){.wrap{zoom:1.3}}
-@media (min-width:2400px){.wrap{zoom:1.45}}
-.acq::before{content:" · "}
-.note{margin:6px 0 0;font-size:16px;line-height:1.5;color:var(--muted)}
-ul{margin:6px 0 0;padding-left:20px}
-li{margin-top:10px;font-size:17px;line-height:1.55}
-@media (max-width:599px){.proof,.note,li{font-size:16px}.role{font-size:16px}.role strong{font-size:17px}}
-li strong{font-weight:600}
-footer .bar{margin-top:36px;padding:4px 0 40px;border-top:3px double var(--rule)}
-footer p{margin:0;font-family:"Schibsted Grotesk",sans-serif;font-size:15px;color:var(--muted)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.fade,.fade *{transition:background-color .45s ease,color .45s ease,border-color .45s ease}
+.page{max-width:800px;margin:0 auto}
+.u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.m{display:inline-flex;align-items:center;gap:7px;min-height:44px;font:500 15px var(--mono);text-decoration:none}
+.m i{font-style:normal;color:var(--accent);transition:transform .2s ease}
+.m span{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;padding-bottom:3px;transition:background-size .25s ease}
+.m:hover span,.m:focus-visible span,.m[aria-current] span{background-size:100% 2px}
+.m:hover i{transform:translateY(2px)}
+
+.bar{display:flex;align-items:center;gap:0 24px;min-height:44px;padding-top:28px}
+.bar a:first-child{margin-right:auto}
+.mode{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin:0 -8px 0 -10px;padding:0;background:none;border:0;color:var(--muted);cursor:pointer}
+.js .mode{display:inline-flex}
+.mode:hover{color:var(--ink)}
+.mode svg{width:28px;height:28px;padding:5.5px;border:1px solid var(--hair);border-radius:99px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+
+main{display:grid;grid-template-columns:184px minmax(0,1fr);gap:0 44px;align-items:start;padding-top:52px}
+.side{position:sticky;top:36px;padding-top:5px}
+.photo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;transition:filter .6s ease}
+:root[data-theme="dark"] .photo{filter:brightness(.9) contrast(1.04) saturate(.9)}
+.jobs{position:relative;margin-top:26px}
+.jobs a{display:block;padding:7px 0 7px 16px;border-left:1px solid var(--hair);font-size:15.5px;line-height:1.3;color:var(--muted);text-decoration:none;transition:color .25s ease}
+.jobs a:hover,.jobs a.on{color:var(--ink)}
+.jobs a.on{font-weight:600}
+.jobs b{position:absolute;left:0;top:0;width:3px;height:0;margin-left:-1px;background:var(--accent);transition:transform .35s cubic-bezier(.2,.7,.2,1),height .35s ease}
+
+.label{font:500 13px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+h1{margin:12px 0 16px;font-size:clamp(34px,6vw,64px);line-height:1;letter-spacing:-.03em}
+.lede{margin-bottom:8px;font-weight:600;font-size:21px;line-height:1.4}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:6px;font-size:16px;color:var(--muted)}
+.contact a{display:inline-block;padding:10px 0;color:var(--ink)}
+.dl{display:flex;gap:0 24px;padding-bottom:44px}
+
+.job{padding:34px 0 38px;border-top:1px solid var(--hair)}
+.job header{display:flex;justify-content:space-between;align-items:baseline;gap:4px 20px}
+.job h2{font-size:32px;line-height:1.1;letter-spacing:-.025em}
+.dates{font:500 13px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
+.role{margin-top:4px;font-weight:600}
+.acq{display:block;font-weight:400;color:var(--muted)}.acq::first-letter{text-transform:uppercase}
+.note{margin-top:10px;color:var(--muted)}
+.job li{margin-top:18px}
+strong{font-weight:600}
+.lead{display:block;font-size:19px;line-height:1.35}
+.rest{display:block}.rest::first-letter{text-transform:uppercase}
+.c{display:none}
+.early{padding:14px 0;border-top:1px solid var(--hair)}
+.early summary{display:flex;align-items:center;gap:0 16px;min-height:44px;cursor:pointer;list-style:none;color:var(--muted)}
+.early summary::-webkit-details-marker{display:none}
+.early summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.early h2{font-weight:600;font-size:19px;line-height:1.4;color:var(--ink)}
+.early .n{font-size:15.5px}
+.early i{width:24px;margin-left:auto;text-align:center;font:500 24px/1 var(--mono);color:var(--accent);transition:transform .25s ease}
+.early details[open] i{transform:rotate(45deg)}
+.early ul{padding:4px 0 14px}
+.early li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 20px}
+.early li+li{margin-top:14px}
+.early p{grid-column:1/-1;color:var(--muted)}
+.more{padding:26px 0;border-top:1px solid var(--hair)}
+.more h2{margin-bottom:6px;font-weight:600;font-size:19px;line-height:1.4}
+.more li+li{margin-top:8px}
+
+@media (max-width:760px){.job header{flex-direction:column}.early li{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  html{scroll-padding-top:64px}
+  body{padding:0 18px 48px;font-size:16px}
+  .bar{gap:0 16px;padding-top:12px}
+  .m{font-size:14px}
+  /* the wrappers step aside so the job list can sit under the intro and stay on screen */
+  main{grid-template-columns:104px minmax(0,1fr);gap:0 20px;padding-top:18px}
+  .side,.text,.intro{display:contents}
+  .text>*,.intro>*,.jobs{grid-column:1/-1;order:3}
+  .intro>*{order:1}
+  .photo{grid-column:1;grid-row:1;width:100px;margin:4px 0 18px 4px;outline-offset:3px}
+  .intro .label{grid-column:2;grid-row:1;align-self:center;font-size:12px}
+  h1{margin:0 0 10px}
+  .lede{font-size:18.5px}
+  .contact{margin-top:12px}.contact>span:first-child{flex-basis:100%}
+  .dl{padding-bottom:12px}
+  .jobs{order:2;position:sticky;top:0;z-index:1;display:flex;gap:0 20px;margin:0 -18px;padding:0 18px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--hair)}
+  .jobs::-webkit-scrollbar{display:none}
+  .jobs a{flex:none;padding:13px 0 11px;border:0;border-bottom:2px solid transparent;font-weight:600;white-space:nowrap}
+  .jobs a:focus-visible{outline-offset:-3px}
+  .jobs a.on{border-color:var(--accent)}
+  .jobs b{display:none}
+  .jobs::after{content:"";position:sticky;right:-18px;flex:none;width:44px;margin-left:-64px;background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;transition:opacity .2s ease}
+  .jobs:has(a:last-of-type.on)::after{opacity:0}
+  .job{padding:26px 0 30px}
+  .job h2{font-size:28px}
+  .first{border-top:0}
+  .job li{margin-top:14px}
+  .lead{font-size:17.5px}
+}
+/* Short windows: the portrait and job list scroll away with the page, since they'd run off the bottom if they stayed. */
+@media (min-width:641px) and (max-height:600px){.side{position:static}}
+@media (min-width:1600px){.page{zoom:1.15}}
+@media (min-width:1900px){.page{zoom:1.3}}
+@media (min-width:2400px){.page{zoom:1.45}}
+@media screen and (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .photo,.intro>*{animation:settle .4s ease-out both}
+  @keyframes settle{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
-  :root,:root[data-theme="dark"]{--paper:#fff;--ink:#121316;--muted:#5A5D62;--rule:#121316;--hair:rgba(18,19,22,.16);--accent:#8A5A00}
-  .top,footer{display:none}
-  html,body{background:#fff}
-  .wrap{max-width:none;padding:0}
-  @page{size:Letter;margin:0.4in 0.55in}
-  h1{margin:0 0 2pt;font-size:22pt}
-  .contact,.proof,li,.note,.role{font-size:10pt}
+  :root,:root[data-theme="dark"]{--bg:#fff;--ink:#121316;--muted:#5A5D62;--accent:#8A5A00;--hair:rgba(18,19,22,.3);color-scheme:light}
+  @page{size:Letter;margin:.4in .55in}
+  .bar,.side,.dl{display:none}
+  body{padding:0;font-size:9.25pt;line-height:1.3}
+  .page{max-width:none;zoom:1}
+  main{display:block;padding:0}
+  .label{font-size:8.5pt}
+  h1{margin:2pt 0 3pt;font-size:22pt}
+  .lede{margin-bottom:2pt;font-size:12pt}
+  .contact{margin-top:2pt;font-size:9.5pt}.contact a{padding:0}
+  .job,.more,.early{padding:4pt 0;break-inside:avoid}
+  .intro{padding-bottom:4pt}
+  .early summary{min-height:0}.early summary .n,.early i{display:none}
+  .early ul{padding:0}.early p{display:none}.early li,.early li+li{grid-template-columns:minmax(0,1fr) auto;margin-top:1pt}
+  .early details::details-content{display:block;height:auto;content-visibility:visible}
+  .job h2,.more h2,.early h2{margin:0;font-size:11pt;letter-spacing:0}
   .dates{font-size:8.5pt}
-  .role{gap:0 12pt}
-  .contact,.proof,li,.note,.role{font-size:9.5pt;line-height:1.35}
-  .note{margin-top:2pt}
-  ul{margin-top:2pt}
-  .headline{font-size:12.5pt;margin-top:8pt}
-  h2{margin-top:9pt;margin-bottom:2pt;padding-bottom:2pt;font-size:10pt}
-  .role{margin-top:5pt;break-after:avoid;padding-top:0;border-top:0}
-  .role strong{font-size:inherit}
-  li{margin-top:1pt}
-  ul,.role{break-inside:avoid}
-  h2{break-after:avoid}
+  .role,.note{margin-top:0}
+  .acq{display:inline}.acq::before{content:" · "}.acq::first-letter{text-transform:none}
+  .job li,.more li+li{margin-top:1pt}
+  .lead,.rest{display:inline;font-size:inherit}
+  .rest::first-letter{text-transform:none}
+  .c{display:inline}.s{display:none}
 }
 </style>
+<style>
+/* home to projects or resume and back: the whole page slides, and each card keeps still inside it */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  html[data-slide] * { view-transition-name: none !important; }
+  html[data-slide='left'] { --sx: -100vw; --sy: 0vh; }
+  html[data-slide='right'] { --sx: 100vw; --sy: 0vh; }
+  html[data-slide='up'] { --sx: 0vw; --sy: -100vh; }
+  html[data-slide='down'] { --sx: 0vw; --sy: 100vh; }
+  html[data-slide]::view-transition { background: var(--bg); }
+  html[data-slide]::view-transition-old(root),
+  html[data-slide]::view-transition-new(root) { animation: slide-out 0.65s cubic-bezier(0.65, 0, 0.2, 1) both; mix-blend-mode: normal; }
+  html[data-slide]::view-transition-new(root) { animation-name: slide-in; }
+  @keyframes slide-out { to { transform: translate(var(--sx), var(--sy)); } }
+  @keyframes slide-in { from { transform: translate(calc(var(--sx) * -1), calc(var(--sy) * -1)); } }
+}
+</style>
+<script>
+/* picking Projects or Resume on the homepage slides the page left, right, up or down, at random; going back slides it the other way */
+(() => {
+  const root = document.documentElement,
+    still = matchMedia('(prefers-reduced-motion: reduce)').matches,
+    home = location.pathname === '/',
+    inside = ['/projects/', '/resume/'],
+    back = { left: 'right', right: 'left', up: 'down', down: 'up' },
+    get = (k) => {
+      try {
+        return sessionStorage.getItem(k);
+      } catch (e) {
+        return null;
+      }
+    },
+    put = (k, v) => {
+      try {
+        v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k);
+      } catch (e) {}
+    },
+    path = (entry) => (entry && entry.url ? new URL(entry.url).pathname : '');
+  if (still) return;
+  if (home)
+    document.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || !inside.includes(e.target.closest('a')?.getAttribute('href'))) return;
+      const ways = Object.keys(back).filter((d) => d !== get('slid'));
+      const way = ways[Math.floor(Math.random() * ways.length)];
+      put('slide', way);
+      put('slid', way);
+    });
+  let way = null;
+  if (inside.includes(location.pathname)) {
+    way = window.SLIDE = get('slide');
+    put('slide');
+  }
+  addEventListener('pageswap', (e) => {
+    if (e.viewTransition && inside.includes(location.pathname) && e.activation && path(e.activation.entry) === '/') root.dataset.slide = '';
+  });
+  addEventListener('pageshow', (e) => {
+    if (e.persisted && root.dataset.slide === '') delete root.dataset.slide;
+  });
+  addEventListener('pagereveal', (e) => {
+    let to = way;
+    way = null;
+    if (home && window.navigation && navigation.activation && inside.includes(path(navigation.activation.from))) to = back[get('slid')];
+    if (!e.viewTransition || !to) return;
+    root.dataset.slide = to;
+    e.viewTransition.finished.finally(() => delete root.dataset.slide);
+  });
+  /* browsers that can't slide between pages: the new page eases in from the same side */
+  if (way && !('onpagereveal' in window))
+    addEventListener('DOMContentLoaded', () => {
+      const x = { left: 48, right: -48 }[way] || 0,
+        y = { up: 48, down: -48 }[way] || 0;
+      document
+        .querySelector('main')
+        .animate([{ transform: `translate(${x}px,${y}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], {
+          duration: 450,
+          easing: 'cubic-bezier(.2,.8,.2,1)',
+        });
+    });
+})();
+</script>
 </head>
 <body>
-<header class="top wrap"><nav class="bar" aria-label="Resume"><a href="/"><span aria-hidden="true">&larr;</span> siddharthshah.me</a><div class="dl"><a href="Siddharth-Shah-Resume.pdf" download>PDF <span aria-hidden="true">&darr;</span></a><a href="Siddharth-Shah-Resume.docx" download>Word <span aria-hidden="true">&darr;</span></a></div></nav></header>
-<main class="wrap">
-<h1>Siddharth (Sidd) Shah</h1>
-<p class="title">Partner Success and Solutions Engineering Leader</p>
-<p class="contact"><span>Los Angeles area</span> <span><a href="mailto:hello@siddharthshah.me">hello@siddharthshah.me</a></span> <span><a href="https://linkedin.com/in/iamsiddharthshah">linkedin.com/in/iamsiddharthshah</a></span></p>
-<p class="headline">I win the technical sale, launch the partner, then grow it.</p>
-<p class="proof">18 years in customer relationships and P&amp;Ls; the last decade in adtech partner success, solutions engineering and product. I run a 13-account publisher book and build the demos myself.</p>
-<h2>Experience</h2>
-<h3 class="role"><span class="who"><strong>MomentScience</strong> <span class="title-r">Head of Partner&nbsp;Success</span></span><span class="dates">May 2025 – Present</span></h3>
-<p class="note">Run partner success, solutions engineering and two new product lines; one direct report.</p>
+<div class="page">
+<nav class="bar" aria-label="Site"><a class="m" href="/"><span>Siddharth Shah</span></a><a class="m" href="/projects/"><span>Projects</span></a><a class="m" href="/resume/" aria-current="page"><span>Resume</span></a><button class="mode" id="mode" type="button" aria-label="Colour mode"><svg viewBox="0 0 16 16" aria-hidden="true"></svg></button></nav>
+<main>
+<div class="side">
+<picture><source srcset="/brand/siddharth.webp" type="image/webp"><img class="photo" src="/brand/siddharth.jpg" width="512" height="512" alt="Siddharth Shah"></picture>
+<nav class="jobs" id="jobs" aria-label="On this page"><b aria-hidden="true"></b>
+<a href="#momentscience">MomentScience</a>
+<a href="#upward-ventures">Upward Ventures</a>
+<a href="#inmarket">InMarket</a>
+<a href="#ninthdecimal">NinthDecimal</a>
+<a href="#kiip">Kiip</a>
+<a href="#earlier">Earlier</a>
+<a href="#projects">Projects and skills</a>
+</nav>
+</div>
+<div class="text">
+<div class="intro">
+<p class="label">Partner Success and Solutions Engineering Leader</p>
+<h1>Siddharth Shah</h1>
+<p class="lede">I win the technical sale, launch the partner, then grow it.</p>
+<p>18 years in customer relationships and P&amp;Ls; the last decade in adtech partner success, solutions engineering and product. I run a 13-account publisher book and build the demos myself.</p>
+<p class="contact"><span>Los Angeles area</span> <span><a class="u" href="mailto:hello@siddharthshah.me">hello@siddharthshah.me</a></span> <span><a class="u" href="https://linkedin.com/in/iamsiddharthshah"><span class="s">LinkedIn</span><span class="c">linkedin.com/in/iamsiddharthshah</span></a></span></p>
+<div class="dl"><a class="m" href="Siddharth-Shah-Resume.pdf" download><span>PDF</span><i aria-hidden="true">↓</i></a><a class="m" href="Siddharth-Shah-Resume.docx" download><span>Word</span><i aria-hidden="true">↓</i></a></div>
+</div>
+<section class="job first" id="momentscience">
+<header><h2>MomentScience</h2><span class="dates">May 2025 – Present</span></header>
+<p class="role">Head of Partner Success</p>
+<p class="note">Run partner success and solutions engineering, and lead product and partnerships for two new product lines, MoMoney and WiWo; one direct report.</p>
 <ul>
-<li><strong>10× clicks, 4× revenue per visit</strong> at a national convenience chain by moving the offer above the fold; then <strong>8× in three weeks</strong> on its second fuel brand.</li>
-<li><strong>6 of 21 demoed prospects signed</strong>, now nearly half my book’s revenue. ~84 custom demos built with AI tools.</li>
-<li><strong>14 partner launches</strong> across retail, convenience, ticketing and marketplaces, including security and SSO lead on two Fortune 100 wireless deals.</li>
-<li><strong>0 to 3 signed publishers in six months</strong> for a new developer-monetization line.</li>
+<li><strong class="lead">10× clicks, 4× revenue per visit</strong> <span class="rest">at a national convenience chain by moving the offer above the fold; then <strong>8× in three weeks</strong> on its second fuel brand.</span></li>
+<li><strong class="lead">6 of 21 demoed prospects signed<span class="c">,</span></strong> <span class="rest">now nearly half my book’s revenue. ~84 custom demos built with AI tools.</span></li>
+<li><strong class="lead">14 partner launches</strong> <span class="rest">across retail, convenience, ticketing and marketplaces, including security and SSO lead on two Fortune 100 wireless deals.</span></li>
+<li><strong class="lead">0 to 3 signed publishers in six months</strong> <span class="rest">for a new developer-monetization line.</span></li>
 </ul>
-<h3 class="role"><span class="who"><strong>Upward&nbsp;Ventures</strong> <span class="title-r">Founder</span></span><span class="dates">Oct 2024 – Present</span></h3>
+</section>
+<section class="job" id="upward-ventures">
+<header><h2>Upward Ventures</h2><span class="dates">Oct 2024 – Present</span></header>
+<p class="role">Founder</p>
 <ul>
+<li><strong class="lead">5 to 25 product managers at a time</strong> <span class="rest">coached through resumes, interview prep and interview loops, as customer success manager for my first client, a career program that helps PMs land big tech jobs.</span></li>
 <li>Consulting and agent-built tools for small teams.</li>
 </ul>
-<h3 class="role"><span class="who"><strong>InMarket</strong> <span class="title-r">Senior Product&nbsp;Manager</span></span><span class="dates">Sep 2020 – Oct 2024</span></h3>
+</section>
+<section class="job" id="inmarket">
+<header><h2>InMarket</h2><span class="dates">Sep 2020 – Oct 2024</span></header>
+<p class="role">Senior Product Manager</p>
 <ul>
-<li><strong>$15M more revenue a year, 24% more profit</strong> on the SDK I owned (~70% of revenue).</li>
-<li><strong>$8M new revenue, 40% more enterprise clients</strong> leading product on the NinthDecimal merger, six months early.</li>
-<li>Monitoring dashboards that cut incidents 25% and resolution time 50%.</li>
+<li><strong class="lead">$15M more revenue a year, 24% more profit</strong> <span class="rest">on the SDK I owned (~70% of revenue).</span></li>
+<li><strong class="lead">$8M new revenue, 40% more enterprise clients</strong> <span class="rest">leading product on the NinthDecimal merger, six months early.</span></li>
+<li><strong class="lead">25% fewer incidents, 50% faster resolution</strong> <span class="rest">with new monitoring dashboards.</span></li>
 </ul>
-<h3 class="role"><span class="who"><strong>NinthDecimal</strong> <span class="title-r">Product&nbsp;Manager</span><span class="acq">acquired by InMarket</span></span><span class="dates">Sep 2019 – Aug 2020</span></h3>
+</section>
+<section class="job" id="ninthdecimal">
+<header><h2>NinthDecimal</h2><span class="dates">Sep 2019 – Aug 2020</span></header>
+<p class="role">Product Manager <span class="acq">acquired by InMarket</span></p>
 <ul>
-<li><strong>95% of clients retained</strong> through the Kiip acquisition on the migration playbook I ran.</li>
-<li><strong>$1.8M enterprise deal</strong> closed by shipping the buyer’s features early.</li>
+<li><strong class="lead">95% of clients retained</strong> <span class="rest">through the Kiip acquisition on the migration playbook I ran.</span></li>
+<li><strong class="lead">$1.8M enterprise deal</strong> <span class="rest">closed by shipping the buyer’s features early.</span></li>
 </ul>
-<h3 class="role"><span class="who"><strong>Kiip</strong> <span class="title-r">Customer Success Manager, then Product&nbsp;Manager</span><span class="acq">acquired by NinthDecimal</span></span><span class="dates">Aug 2015 – Sep 2019</span></h3>
+</section>
+<section class="job" id="kiip">
+<header><h2>Kiip</h2><span class="dates">Aug 2015 – Sep 2019</span></header>
+<p class="role">Customer Success Manager, then Product Manager <span class="acq">acquired by NinthDecimal</span></p>
 <ul>
-<li><strong>$5.2M+ revenue</strong> from the web integration and private marketplace I built.</li>
-<li><strong>50M+ users, 500+ brands</strong> on the SDK and brand tools I owned.</li>
+<li><strong class="lead">$5.2M+ revenue</strong> <span class="rest">from the web integration and private marketplace I built.</span></li>
+<li><strong class="lead">50M+ users, 500+ brands</strong> <span class="rest">on the SDK and brand tools I owned.</span></li>
 </ul>
-<p class="note"><strong>Earlier:</strong> Movoto, Customer Success Manager, 2014–2015; Holiday Inn Fresno Downtown (IHG), General Manager, 2011–2014.</p>
+</section>
+<section class="early" id="earlier">
+<details>
+<summary><h2>Earlier</h2><span class="dates">2008 – 2015</span><span class="n">3 jobs</span><i aria-hidden="true">+</i></summary>
+<ul>
+<li><span><strong>Movoto</strong>, Customer Success Manager</span><span class="dates">2014 – 2015</span><p>Beat revenue targets by 15% managing 400+ real estate agents, and rebuilt how new agents were onboarded.</p></li>
+<li><span><strong>Holiday Inn Fresno Downtown (IHG)</strong>, General Manager</span><span class="dates">2011 – 2014</span><p>Led 75 staff and a full P&amp;L at a 197-room, $3.5M hotel. Cut turnover 40% and finished a $1.2M renovation on budget without closing.</p></li>
+<li><span><strong>Dossier Group</strong>, Lead Consultant</span><span class="dates">2008 – 2010</span><p>Ran the fan-vote campaigns that got a client elected an NBA All-Star.</p></li>
+</ul>
+</details>
+</section>
+<section class="more" id="projects">
 <h2>Projects</h2>
-<h3 class="role"><span class="who"><strong>Built at&nbsp;work</strong> <span class="title-r">Scout, Monday Move, MoMoney,&nbsp;WiWo</span></span><span class="dates"><a href="https://siddharthshah.me/projects/">siddharthshah.me/projects/</a></span></h3>
-<h3 class="role"><span class="who"><strong>os</strong> <span class="title-r">Fourteen rules I use for product&nbsp;calls</span></span><span class="dates"><a href="https://siddharthshah.me/os">siddharthshah.me/os</a></span></h3>
+<ul>
+<li><a class="u" href="/projects/">Products and tools</a>: Scout, Monday Move, MoMoney, WiWo</li>
+<li><a class="u" href="/os/">os</a>: Fourteen rules I use for product calls</li>
+</ul>
+</section>
+<section class="more" id="skills">
 <h2>Skills</h2>
 <ul>
 <li><strong>Adtech:</strong> SSP, DSP, OMSDK, OpenRTB, measurement, identity, Google Ad Manager, SOC 2 and CAIQ</li>
 <li><strong>Build:</strong> JavaScript and mobile SDKs, REST APIs, webhooks, SSO, SQL (ClickHouse), Claude Code, Cursor</li>
 </ul>
-<h2>Education</h2>
-<p class="note">UC Berkeley, B.A. Mass Communications, 2008 · Product School FPMC and DAC, 2019 · 40 Under 40, 2013</p>
+</section>
+<section class="more" id="education-and-recognition">
+<h2>Education and recognition</h2>
+<ul>
+<li>UC Berkeley, B.A. Mass Communications, 2008</li>
+<li>Product School FPMC and DAC, 2019</li>
+<li>The Business Journal 40 Under 40, 2013</li>
+</ul>
+</section>
+</div>
 </main>
-<footer class="wrap"><div class="bar"><p>Take a copy:</p><div class="dl"><a href="Siddharth-Shah-Resume.pdf" download>PDF <span aria-hidden="true">&darr;</span></a><a href="Siddharth-Shah-Resume.docx" download>Word <span aria-hidden="true">&darr;</span></a></div></div></footer>
+</div>
+<script>
+(()=>{try{
+const root=document.documentElement,body=document.body;
+/* colour mode: the homepage's button and the same saved choice */
+const btn=document.getElementById('mode'),ic=btn.firstChild,tc=document.getElementById('tc');
+const ICON={auto:'<circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.4 1.6"/>',light:'<circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/>',dark:'<path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z"/>'};
+const cur=()=>ICON[root.dataset.mode]?root.dataset.mode:'auto';
+const byClock=()=>{const h=new Date().getHours();return h<7||h>=19};
+const apply=()=>{const m=cur(),d=m==='dark'||(m==='auto'&&byClock());root.dataset.theme=d?'dark':'light';tc.content=d?'#111214':'#FFFFFF';ic.innerHTML=ICON[m];
+  const l=m==='auto'?`Colour mode: auto, ${d?'dark':'light'} because of your local time. Switch to light.`:m==='light'?'Colour mode: light. Switch to dark.':'Colour mode: dark. Switch back to auto.';btn.setAttribute('aria-label',l);btn.title=l};
+btn.addEventListener('click',()=>{const n={auto:'light',light:'dark',dark:'auto'}[cur()];body.classList.add('fade');root.dataset.mode=n;try{n==='auto'?localStorage.removeItem('mode'):localStorage.setItem('mode',n)}catch(e){}apply();setTimeout(()=>body.classList.remove('fade'),500)});
+apply();setInterval(()=>{if(cur()==='auto')apply()},60000);
+addEventListener('pageshow',e=>{if(!e.persisted)return;try{root.dataset.mode=localStorage.getItem('mode')||'auto'}catch(e){}apply()});
+/* job list: the marker follows the job being read. A part is read once it reaches the top; the parts at the end that never can share the last stretch of scrolling; a clicked job stays marked until the reader scrolls. */
+const nav=document.getElementById('jobs'),mark=nav.querySelector('b'),links=[...nav.querySelectorAll('a')],parts=links.map(a=>document.getElementById(a.hash.slice(1)));
+const named=()=>parts.findIndex(s=>'#'+s.id===location.hash);
+let at=null,picked=named(),landed=false;
+/* the first jobs are folded away: the menu's own link opens them, and so does printing */
+const fold=document.querySelector('#earlier details');let shut=false;
+if(fold){fold.addEventListener('toggle',()=>{at=null;follow()});addEventListener('beforeprint',()=>{shut=!fold.open;fold.open=true});addEventListener('afterprint',()=>{if(shut)fold.open=false})}
+const pick=k=>{if(fold&&parts[k]&&parts[k].id==='earlier')fold.open=true;picked=k;landed=false;follow()};
+nav.addEventListener('click',e=>{const a=e.target.closest('a');if(a)pick(links.indexOf(a))});
+addEventListener('hashchange',()=>pick(named()));addEventListener('scrollend',()=>{landed=true});
+['wheel','touchmove','keydown'].forEach(t=>addEventListener(t,e=>{if(e.key!=='Enter'&&picked>-1){picked=-1;follow()}},{passive:true}));
+const follow=()=>{const end=root.scrollHeight-innerHeight,tops=parts.map(s=>s.getBoundingClientRect().top+scrollY-130);let k=-1,f=tops.findIndex(t=>t>=end);
+  if(f<0)f=tops.length;const from=f?Math.max(0,tops[f-1]):0,n=tops.length-f;
+  tops.forEach((t,i)=>{if(scrollY>(i<f?t:from+(end-from)*(i-f+1)/(n+1)))k=i});
+  if(picked>-1)k=picked;
+  if(k===at)return;at=k;
+  links.forEach((a,i)=>{a.classList.toggle('on',i===k);i===k?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')});
+  const a=links[k];mark.style.height=a?a.offsetHeight+'px':'0';if(a)mark.style.transform=`translateY(${a.offsetTop}px)`;
+  if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:a?a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+addEventListener('scroll',()=>{if(landed)picked=-1;follow()},{passive:true});addEventListener('resize',()=>{at=null;follow()});follow();if(fold&&location.hash==='#earlier')fold.open=true;
+if(document.fonts)document.fonts.ready.then(()=>{at=null;follow()});
+}catch(e){}})();
+</script>
 </body>
 </html>

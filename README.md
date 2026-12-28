@@ -2,9 +2,16 @@
 
 Personal card. The home page is `public/index.html`, with the photo, icons and share image in `public/brand/`. No build step for the site itself.
 
-Projects: edit `projects.json`, then run `python3 scripts/build-projects.py` to rewrite `public/projects/index.html`.
+Projects: edit `projects.json`, `covers/` or `case-studies/`, then run:
 
-/os: run `python3 scripts/build-os.py path/to/os` (default `../os`) to rewrite `public/os/index.html` from the os repo's rules, test cases and `tests/results.json`. Edit `scripts/os.template.html`, not the page.
+    python3 scripts/build-projects.py
+    python3 scripts/build-case-studies.py
+
+/os: run `python3 scripts/build-os.py path/to/os` (default `../os`). It reads the rules and test cases from the os repo; the seven requests are in `scripts/os-calls.json`.
+
+Shared styles are `public/brand/site.css` and `public/brand/cards.css`. After changing either, run all three.
+
+/resume: run `python3 scripts/build-resume.py path/to/resume.md` (default `../resume/resume.md`) to rewrite `public/resume/index.html`. Edit `scripts/resume.template.html`, not the page. The PDF and Word files come from the resume repo.
 
 Run locally: `python3 -m http.server 8000 --directory public`
 

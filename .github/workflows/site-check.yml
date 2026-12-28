@@ -16,17 +16,13 @@ jobs:
       - run: python3 .github/scripts/check_site.py
       - name: brand guard (employer name, Upward Ventures tokens)
         run: python3 .github/scripts/check_brand.py
-      - name: projects page matches projects.json
+      - name: resume builder keeps the phone number off the page
+        run: python3 .github/scripts/test_build_resume.py
+      - name: generated pages match their sources
         run: |
           python3 scripts/build-projects.py
-          git diff --exit-code -- public/projects/ || {
-            echo "::error::public/projects/index.html doesn't match projects.json. Run python3 scripts/build-projects.py and commit the result."
-            exit 1
-          }
-      - name: case studies match their page.json
-        run: |
           python3 scripts/build-case-studies.py
-          git diff --exit-code -- public/projects/ public/sitemap.xml || {
-            echo "::error::A case-study page or the sitemap doesn't match case-studies/. Run python3 scripts/build-case-studies.py and commit the result."
+          git diff --exit-code -- public/ || {
+            echo "::error::A page doesn't match its source. Run build-projects.py and build-case-studies.py in scripts/ and commit the result."
             exit 1
           }

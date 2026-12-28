@@ -1,0 +1,15 @@
+/* home to projects or resume and back: the whole page slides, and each card keeps still inside it */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  html[data-slide] * { view-transition-name: none !important; }
+  html[data-slide='left'] { --sx: -100vw; --sy: 0vh; }
+  html[data-slide='right'] { --sx: 100vw; --sy: 0vh; }
+  html[data-slide='up'] { --sx: 0vw; --sy: -100vh; }
+  html[data-slide='down'] { --sx: 0vw; --sy: 100vh; }
+  html[data-slide]::view-transition { background: var(--bg); }
+  html[data-slide]::view-transition-old(root),
+  html[data-slide]::view-transition-new(root) { animation: slide-out 0.65s cubic-bezier(0.65, 0, 0.2, 1) both; mix-blend-mode: normal; }
+  html[data-slide]::view-transition-new(root) { animation-name: slide-in; }
+  @keyframes slide-out { to { transform: translate(var(--sx), var(--sy)); } }
+  @keyframes slide-in { from { transform: translate(calc(var(--sx) * -1), calc(var(--sy) * -1)); } }
+}
