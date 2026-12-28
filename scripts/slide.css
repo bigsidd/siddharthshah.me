@@ -1,4 +1,4 @@
-/* home to projects and back: the whole page slides, and each card keeps still inside it */
+/* home to projects or resume and back: the whole page slides, and each card keeps still inside it */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   html[data-slide] * { view-transition-name: none !important; }
