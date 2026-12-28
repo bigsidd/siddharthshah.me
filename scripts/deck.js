@@ -319,9 +319,8 @@
     shuf.focus();
   };
   /* picking a card that is already up opens it: the card itself grows into the page */
-  const leave = (i, e) => {
-    const c = C[i] || null,
-      b = B[i],
+  const leave = (i) => {
+    const b = B[i],
       d = b.dataset.u;
     if (/^http/.test(d)) {
       open(d, '_blank', 'noopener');

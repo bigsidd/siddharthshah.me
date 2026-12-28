@@ -2,7 +2,8 @@
 :root{--bg:#FFFFFF;--ink:#121316;--muted:#5A5D62;--accent:#8A5A00;--hair:rgba(18,19,22,.16);color-scheme:light;--body:"Schibsted Grotesk","Segoe UI",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
 :root[data-theme="dark"]{--bg:#111214;--ink:#EDEDEB;--muted:#A3A5A8;--accent:#E5A24B;--hair:rgba(237,237,235,.18);color-scheme:dark}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg)}
+html{background:var(--bg)}
+body{margin:0}
 html{overflow-x:clip}
 body{font:17px/1.6 var(--body);color:var(--ink);-webkit-font-smoothing:antialiased}
 h1,h2,p,dl,dd,figure{margin:0}
@@ -11,6 +12,7 @@ p{text-wrap:pretty}
 a{color:inherit}
 img{display:block;width:100%;height:auto}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.ct a:focus-visible,.pl a:focus-visible,.pl button:focus-visible{outline-color:currentColor}
 main,.bar{max-width:800px;margin:0 auto}
 body{padding:0 24px}
 main{padding:0 0 72px}
@@ -24,8 +26,9 @@ a.m:hover span,a.m:focus-visible span,button.m:hover span{background-size:100% 2
 a.m:hover i,button.m:hover i{transform:translateX(3px)}
 a.back:hover i{transform:translateX(-3px)}
 button.m{background:none;border:0;padding:0;color:inherit;cursor:pointer}
-.mode{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 -8px 0 -10px;padding:0;background:none;border:0;color:var(--muted);cursor:pointer}
+.mode{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin:0 -8px 0 -10px;padding:0;background:none;border:0;color:var(--muted);cursor:pointer}
 .mode svg{width:28px;height:28px;padding:5.5px;border:1px solid var(--hair);border-radius:99px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.js .mode{display:inline-flex}
 .mode:hover{color:var(--ink)}
 .label{font:500 13px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 h1{font-size:clamp(40px,6vw,64px);line-height:1}
@@ -136,8 +139,6 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .led li{grid-template-columns:1fr;padding:18px 0}
   .led .call{text-align:left;grid-row:2;font-size:18.5px}
 }
-@media (max-width:640px){
-}
 .ct{background:var(--gr);color:var(--on);margin:18px calc(50% - 50vw/var(--z,1)) 46px;padding:54px max(24px,calc(50vw/var(--z,1) - 400px)) 0;overflow:hidden}
 .ct .label,.ct dt{color:inherit!important;opacity:.82}
 .ct .top{padding-top:0}
@@ -206,7 +207,8 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .open:hover .m span,.nx:hover .m span{background-size:100% 2px}
 .open .m span,.nx .m span,.pl .m span{background-image:linear-gradient(currentColor,currentColor)}
 .open:hover .m i,.nx:hover .m i{transform:translateX(3px)}
-.open:focus-visible,.nx:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.nx:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.open:focus-visible{outline:3px solid currentColor;outline-offset:-8px}
 .open .pic{container-type:inline-size;overflow:hidden}
 .open .o{height:100%}
 .open .can{width:56%;height:100%}
@@ -310,6 +312,6 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   ::view-transition-old(card){animation-duration:.2s}
   ::view-transition-group(card){z-index:5;overflow:clip}
   ::view-transition-image-pair(card){overflow:clip}
-  .see{opacity:0;transform:translateY(12px)}
+  @media screen{.see{opacity:0;transform:translateY(12px)}}
   .see.in2{opacity:1;transform:none;transition:opacity .38s ease,transform .38s ease}
 }

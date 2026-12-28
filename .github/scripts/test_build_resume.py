@@ -42,6 +42,9 @@ class BuildResume(unittest.TestCase):
         with self.assertRaises(SystemExit):
             build.earlier(jobs + [("Old Co", "Clerk", "2011 – 2014")])
 
+    def test_the_page_carries_the_current_slide(self):
+        self.assertIn(build.slide(), build.OUT.read_text(encoding="utf-8"))
+
     def test_unreadable_input_stops_the_build(self):
         for bad in ("**Earlier:** Old Co, 2011\n", "Text before any job\n"):
             with self.assertRaises(SystemExit):

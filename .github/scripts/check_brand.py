@@ -20,7 +20,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 BLOCKED = {"ea8ea77a6f9c68c0", "0fc6bba4e33b1e63", "380c54e310696c14"}
-ALLOWED_HREFS = {"4bc05155b1b340ec"}  # MoMoney case study's Play link (kept, Sidd 2026-11-29)
+ALLOWED_HREFS = set()
 
 UV_TOKENS = [
     re.compile(r"bricolage", re.I),
