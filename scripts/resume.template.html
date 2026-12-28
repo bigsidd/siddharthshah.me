@@ -194,6 +194,7 @@ const apply=()=>{const m=cur(),d=m==='dark'||(m==='auto'&&byClock());root.datase
   const l=m==='auto'?`Colour mode: auto, ${d?'dark':'light'} because of your local time. Switch to light.`:m==='light'?'Colour mode: light. Switch to dark.':'Colour mode: dark. Switch back to auto.';btn.setAttribute('aria-label',l);btn.title=l};
 btn.addEventListener('click',()=>{const n={auto:'light',light:'dark',dark:'auto'}[cur()];body.classList.add('fade');root.dataset.mode=n;try{n==='auto'?localStorage.removeItem('mode'):localStorage.setItem('mode',n)}catch(e){}apply();setTimeout(()=>body.classList.remove('fade'),500)});
 apply();setInterval(()=>{if(cur()==='auto')apply()},60000);
+addEventListener('pageshow',e=>{if(!e.persisted)return;try{root.dataset.mode=localStorage.getItem('mode')||'auto'}catch(e){}apply()});
 /* job list: the marker follows the job being read. A part is read once it reaches the top; the parts at the end that never can share the last stretch of scrolling; a clicked job stays marked until the reader scrolls. */
 const nav=document.getElementById('jobs'),mark=nav.querySelector('b'),links=[...nav.querySelectorAll('a')],parts=links.map(a=>document.getElementById(a.hash.slice(1)));
 const named=()=>parts.findIndex(s=>'#'+s.id===location.hash);

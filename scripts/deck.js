@@ -505,6 +505,9 @@
     const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!d || busy) return;
     e.preventDefault();
+    /* a card reached with Tab becomes the picked one, so the keys always act on the card in focus */
+    const f = B.indexOf(D.activeElement);
+    if (!pile && f >= 0 && f !== sel) pick(f, O.indexOf(f) > O.indexOf(sel) ? 1 : -1);
     if (e.shiftKey && !pile) {
       const j = O.indexOf(sel),
         k = j + d;

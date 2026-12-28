@@ -28,6 +28,14 @@
     paint();
   };
   paint();
+  /* a page kept by the browser may have missed a change made on another page */
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    try {
+      R.dataset.mode = localStorage.getItem('mode') || 'auto';
+    } catch (e) {}
+    paint();
+  });
   setInterval(() => {
     if ((R.dataset.mode || 'auto') === 'auto') paint();
   }, 60000);
