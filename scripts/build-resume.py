@@ -3,7 +3,7 @@
 
 Usage: python3 scripts/build-resume.py [path/to/resume.md]   (default ../resume/resume.md)
 
-The words come from resume.md; the layout comes only from the template. The PDF and Word
+The words come from resume.md, except EARLIER below; the layout comes only from the template. The PDF and Word
 files are still made by the resume repo. In the contact line, anything with a digit in it that isn't the
 email or LinkedIn address is left off, so a phone number never reaches the page.
 """
@@ -17,6 +17,12 @@ from kit import slide
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "resume" / "index.html"
+# One line for each of the first jobs. Only the page has them; the PDF and Word files list title and years.
+EARLIER = {
+    "Movoto": "Beat revenue targets by 15% while managing 400+ real estate agents.",
+    "Holiday Inn": "Ran a 197-room hotel with 75 staff and $3.5M in annual revenue.",
+    "Dossier Group": "Ran NBA All-Star voting campaigns for a client.",
+}
 NOTES = re.compile(r"\s*\[(?:CONFIRM|ADD)[^\]]*\]")
 
 
@@ -111,9 +117,14 @@ def job(j, i):
 
 
 def earlier(jobs):
-    """The first jobs sit behind one line that opens: the years they span, then each company, title and dates."""
+    """The first jobs sit behind one line that opens: the years they span, then each company, title, dates and one line."""
+    def line(company):
+        found = [v for k, v in EARLIER.items() if company.startswith(k)]
+        if len(found) != 1:
+            sys.exit(f"build-resume.py: EARLIER needs one line for {company!r}, which resume.md lists as an earlier job")
+        return text(found[0])
     years = [y for _, _, dates in jobs for y in re.findall(r"\d{4}", dates)]
-    rows = "\n".join(f'<li><span><strong>{text(company)}</strong>, {text(title)}</span><span class="dates">{dates}</span></li>'
+    rows = "\n".join(f'<li><span><strong>{text(company)}</strong>, {text(title)}</span><span class="dates">{dates}</span><p>{line(company)}</p></li>'
                      for company, title, dates in jobs)
     count = f"{len(jobs)} job" + ("" if len(jobs) == 1 else "s")
     return (f'<section class="early" id="earlier">\n<details>\n<summary><h2>Earlier</h2><span class="dates">{min(years)} – {max(years)}</span>'
