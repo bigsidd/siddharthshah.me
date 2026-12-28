@@ -1,0 +1,46 @@
+/* A project's card: its own colour, its name and one picture. The same card is on the homepage, in the deck and at the foot of each project page. Sizes use cqw, so a card reads the same at any width. */
+.cd{container-type:inline-size;display:block;width:100%;aspect-ratio:3/4.2;overflow:hidden;position:relative;border:1px solid #111214;text-align:left;text-decoration:none;color:#111214}
+:root[data-theme="dark"] .cd{border-color:#4a4c50}
+.cd .in{position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;background:var(--gr);color:var(--on);font-family:"Schibsted Grotesk","Segoe UI",Arial,sans-serif}
+.cd .in::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(circle 70cqw at var(--lx,50%) var(--ly,0%),rgba(255,214,150,.62),rgba(255,214,150,.16) 45%,transparent 72%)}
+.cd.lit .in::after{opacity:1}
+.cd b{display:block;font-size:12.2cqw;font-weight:900;line-height:1.02;letter-spacing:-.045em;padding:8cqw 7cqw 6cqw}
+.o{display:block;position:relative;flex:1;min-height:0;overflow:hidden}
+.o .fill{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* covers */
+.o .can{height:74%;object-position:50% 40%}
+.o .deal{position:absolute;left:0;right:0;bottom:0;height:26.5%;display:grid;align-content:center;padding:0 7cqw;background:#fff;color:#111214;font-size:19cqw;font-weight:900;letter-spacing:-.05em;line-height:1}
+.o .ask1{position:absolute;left:7cqw;top:1cqw;font-size:8cqw;font-weight:600;line-height:1.15;letter-spacing:-.02em}
+.o .s{position:absolute;left:7cqw;right:-3cqw;top:0;bottom:-2cqw;padding:6cqw;background:#fff;color:#111214}
+.o .ask1+.s{top:14cqw}
+.o .s img{display:block;width:15cqw;height:auto;border-radius:2.6cqw;margin-bottom:4cqw}
+.o .s strong{display:block;width:76cqw;font-size:12.8cqw;font-weight:800;line-height:1.02;letter-spacing:-.035em}
+.o .s em{display:block;margin-top:5cqw;font-style:normal;font-size:8cqw;font-weight:600;line-height:1.2;color:#1E6B43}
+.o .news s{display:block;width:80cqw;font-size:8.2cqw;font-weight:500;line-height:1.15;letter-spacing:-.02em;color:#6B6B66;margin-bottom:5cqw}
+.o .news strong{margin:0 0 6cqw}
+.say{display:block}
+.say i{display:block;font-style:normal;font-weight:900;letter-spacing:-.05em;line-height:1.02;color:#5B7554}
+.say i.on{color:#111214}
+.o .say{position:absolute;left:7cqw;bottom:7cqw}
+.o .say i{font-size:19cqw;margin-top:3cqw;max-width:80cqw}
+/* the hand at the foot of the homepage */
+.peek{position:fixed;left:0;right:0;bottom:0;height:0;z-index:2}
+.peek .cd{position:absolute;left:50%;top:0;width:150px;margin-left:-75px;transform:translate(calc(var(--p)*118px),calc(var(--h) - 46px)) rotate(calc(var(--p)*3.4deg));--h:calc(var(--p)*var(--p)*2.6px);transition:transform .55s cubic-bezier(.2,1.25,.35,1);transition-delay:calc(var(--n)*22ms)}
+.peek.up .cd{transform:translate(calc(var(--p)*124px),calc(var(--h) - 104px)) rotate(calc(var(--p)*3.4deg))}
+.peek .cd:hover{transform:translate(calc(var(--p)*124px),calc(var(--h) - 128px)) rotate(calc(var(--p)*2.4deg));transition-delay:0s}
+@media (max-width:640px){
+  .peek .cd{width:96px;margin-left:-48px;transform:translate(calc(var(--p)*47px),calc(var(--h) - 34px)) rotate(calc(var(--p)*3deg))}
+  .peek.up .cd,.peek .cd:hover{transform:translate(calc(var(--p)*49px),calc(var(--h) - 60px)) rotate(calc(var(--p)*3deg))}
+}
+@media (max-height:690px){.peek{display:none}}
+@media (max-width:640px) and (max-height:760px){.peek{display:none}}
+@media (prefers-reduced-motion:reduce){.peek .cd,.cd .in::after{transition:none}}
+@media (prefers-reduced-motion:no-preference){
+  .enter .peek .cd{animation:peek .7s calc(.75s + var(--n)*45ms) cubic-bezier(.2,1.1,.35,1) backwards}
+  @keyframes peek{from{transform:translate(calc(var(--p)*60px),40px) rotate(0deg)}}
+  /* moving between pages: each card keeps its name, so the hand flies from the homepage into the deck */
+  @view-transition{navigation:auto}
+  .peek .cd{view-transition-name:var(--vn)}
+  ::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.8,.2,1)}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+}

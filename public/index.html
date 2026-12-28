@@ -25,8 +25,11 @@
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&amp;family=Geist+Mono:wght@500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;family=Geist+Mono:wght@500&amp;display=swap">
 <script>(function(){var r=document.documentElement,m='auto';try{m=localStorage.getItem('mode')||'auto'}catch(e){}var h=new Date().getHours();r.dataset.mode=m;r.dataset.theme=(m==='dark'||(m!=='light'&&(h<7||h>=19)))?'dark':'light'})()</script>
+<!-- hand css -->
+<link rel="stylesheet" href="/brand/cards.css?v=c9781f002f">
+<!-- /hand css -->
 <style>
 /* Colours: light and dark sets. Auto mode picks by the visitor's local time (light 7 AM–7 PM); the toggle overrides and is remembered. */
 :root{--bg:#FFFFFF;--ink:#121316;--muted:#5A5D62;--accent:#8A5A00;--hair:rgba(18,19,22,.16);color-scheme:light;
@@ -224,5 +227,34 @@ mail.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||!navigato
 if(window.fetch&&window.AbortController){const c=new AbortController();setTimeout(()=>c.abort(),3000);fetch('https://where.bigsidd-75f.workers.dev/now.json',{signal:c.signal}).then(r=>r.ok?r.json():{}).then(d=>{if(d.tz&&d.city&&!d.home){try{zone(d.tz);town='In '+d.city;near=d.city;home=false}catch(e){return}}if(typeof d.f==='number'&&d.at&&Date.now()-Date.parse(d.at)<72e5)w={t:d.f,c:typeof d.c==='string'?d.c:''};draw()}).catch(()=>{})}
 }catch(e){}})();
 </script>
+<!-- hand cards -->
+<div class="peek" aria-hidden="true"><a class="cd k-momoney" href="/projects/" tabindex="-1" data-k="momoney" style="--gr:#CFE2F6;--on:#111214;--vn:c-momoney;--p:-3;--n:0"><span class="in"><b>MoMoney</b><span class="o"><img class="fill" src="/projects/covers/momoney.jpg" alt=""></span></span></a><a class="cd k-wiwo" href="/projects/" tabindex="-1" data-k="wiwo" style="--gr:#F6DDD0;--on:#111214;--vn:c-wiwo;--p:-2;--n:1"><span class="in"><b>WiWo</b><span class="o"><img class="fill can" src="/projects/covers/wiwo.jpg" alt=""><span class="deal">2 for $2</span></span></span></a><a class="cd k-hlr" href="/projects/" tabindex="-1" data-k="hlr" style="--gr:#F4F1EA;--on:#111214;--vn:c-hlr;--p:-1;--n:2"><span class="in"><b>High Leverage Research</b><span class="o"><img class="fill" src="/projects/covers/hlr.jpg" alt=""></span></span></a><a class="cd k-midwatch" href="/projects/" tabindex="-1" data-k="midwatch" style="--gr:#0B1A1F;--on:#FFFFFF;--vn:c-midwatch;--p:0;--n:3"><span class="in"><b>Midwatch</b><span class="o"><img class="fill" src="/projects/covers/midwatch.jpg" alt=""></span></span></a><a class="cd k-scout" href="/projects/" tabindex="-1" data-k="scout" style="--gr:#17345C;--on:#FFFFFF;--vn:c-scout;--p:1;--n:4"><span class="in"><b>Scout</b><span class="o"><span class="ask1">Why is revenue down?</span><span class="s"><img src="/projects/covers/scout.jpg" alt=""><strong>14% below a usual Tuesday</strong><em>Confidence: high</em></span></span></span></a><a class="cd k-monday-move" href="/projects/" tabindex="-1" data-k="monday-move" style="--gr:#F2B632;--on:#111214;--vn:c-monday-move;--p:2;--n:5"><span class="in"><b>Monday Move</b><span class="o"><span class="s news"><s>Funding news, again</s><s>Undated deal</s><strong>Rival launches auto-placement</strong><s>Opinion piece</s><s>Results preview</s></span></span></span></a><a class="cd k-os" href="/projects/" tabindex="-1" data-k="os" style="--gr:#D9E6D4;--on:#111214;--vn:c-os;--p:3;--n:6"><span class="in"><b>os</b><span class="o"><span class="say"><i>Build</i><i>Don’t build</i><i class="on">Ask first</i></span></span></span></a></div>
+<script>
+/* the hand at the foot of the card: it lifts when Projects is hovered, and flies into place on the next page */
+(() => {
+  const D = document,
+    p = D.querySelector('.peek'),
+    a = D.querySelector('.links .first');
+  if (!p || !a) return;
+  const up = (v) => () => p.classList.toggle('up', v);
+  for (const e of [a, p]) {
+    e.addEventListener('pointerenter', up(1));
+    e.addEventListener('pointerleave', up(0));
+    e.addEventListener('focusin', up(1));
+    e.addEventListener('focusout', up(0));
+  }
+  const f = (k) => () => {
+    window._fromhome = '1';
+    if (k) window._card = k;
+    try {
+      sessionStorage.setItem('fromhome', '1');
+      if (k) sessionStorage.setItem('card', k);
+    } catch (e) {}
+  };
+  a.addEventListener('click', f());
+  p.querySelectorAll('.cd').forEach((c) => c.addEventListener('click', f(c.dataset.k)));
+})();
+</script>
+<!-- /hand cards -->
 </body>
 </html>
