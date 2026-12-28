@@ -77,13 +77,14 @@ strong{font-weight:600}
 .lead{display:block;font-size:19px;line-height:1.35}
 .rest{display:block}.rest::first-letter{text-transform:uppercase}
 .c{display:none}
-.early li{display:flex;justify-content:space-between;align-items:baseline;gap:2px 20px}
-.early b{font-weight:600}
+.early{padding:26px 0;border-top:1px solid var(--hair);color:var(--muted)}
+.early h2{margin-bottom:4px;font-weight:600;font-size:19px;line-height:1.4;color:var(--ink)}
+.early p{max-width:34em}
 .more{padding:26px 0;border-top:1px solid var(--hair)}
 .more h2{margin-bottom:6px;font-weight:600;font-size:19px;line-height:1.4}
 .more li+li{margin-top:8px}
 
-@media (max-width:760px){.job header,.early li{flex-direction:column}}
+@media (max-width:760px){.job header{flex-direction:column}}
 @media (max-width:640px){
   html{scroll-padding-top:64px}
   body{padding:0 18px 48px;font-size:16px}
@@ -135,9 +136,9 @@ strong{font-weight:600}
   h1{margin:2pt 0 3pt;font-size:22pt}
   .lede{margin-bottom:2pt;font-size:12pt}
   .contact{margin-top:2pt;font-size:9.5pt}.contact a{padding:0}
-  .job,.more{padding:4pt 0;break-inside:avoid}
+  .job,.more,.early{padding:4pt 0;break-inside:avoid}
   .intro{padding-bottom:4pt}
-  .job h2,.more h2{margin:0;font-size:11pt;letter-spacing:0}
+  .job h2,.more h2,.early h2{margin:0;font-size:11pt;letter-spacing:0}
   .dates{font-size:8.5pt}
   .role,.note{margin-top:0}
   .acq{display:inline}.acq::before{content:" · "}.acq::first-letter{text-transform:none}

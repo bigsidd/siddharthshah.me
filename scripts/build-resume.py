@@ -3,7 +3,7 @@
 
 Usage: python3 scripts/build-resume.py [path/to/resume.md]   (default ../resume/resume.md)
 
-The words come only from resume.md; the layout comes only from the template. The PDF and Word
+The words come from resume.md, except EARLIER below; the layout comes only from the template. The PDF and Word
 files are still made by the resume repo. In the contact line, anything with a digit in it that isn't the
 email or LinkedIn address is left off, so a phone number never reaches the page.
 """
@@ -17,6 +17,9 @@ from kit import slide
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "resume" / "index.html"
+# The page tells the first jobs as one sentence; the PDF and Word files keep each title and its years.
+EARLIER = ("Ran a 197-room Holiday Inn as general manager, looked after real estate agents at Movoto, "
+           "and started out as a consultant at Dossier Group.")
 NOTES = re.compile(r"\s*\[(?:CONFIRM|ADD)[^\]]*\]")
 
 
@@ -111,9 +114,13 @@ def job(j, i):
 
 
 def earlier(jobs):
-    """The first jobs share one section, a line each."""
-    rows = [f'<li><span><b>{text(c)}</b>, {text(t)}</span><span class="dates">{text(d)}</span></li>' for c, t, d in jobs]
-    return "\n".join(['<section class="job early" id="earlier">', "<header><h2>Earlier</h2></header>", "<ul>", *rows, "</ul>", "</section>"])
+    """The first jobs share one sentence, under the years they span."""
+    for company, _, _ in jobs:
+        if company.split()[0] not in EARLIER:
+            sys.exit(f"build-resume.py: EARLIER doesn't mention {company!r}, which resume.md lists as an earlier job")
+    years = [y for _, _, dates in jobs for y in re.findall(r"\d{4}", dates)]
+    return (f'<section class="early" id="earlier">\n<h2>Before that, {min(years)} to {max(years)}</h2>\n'
+            f"<p>{text(EARLIER)}</p>\n</section>")
 
 
 def more(title, lines):

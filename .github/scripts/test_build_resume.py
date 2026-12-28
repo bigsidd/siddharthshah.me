@@ -36,6 +36,12 @@ class BuildResume(unittest.TestCase):
         self.assertEqual(early, [("Old Co", "Clerk", "2011 – 2014")])
         self.assertIn('<strong class="lead">Did a thing<span class="c">,</span></strong> <span class="rest">twice.</span>', build.job(jobs[0], 0))
 
+    def test_earlier_jobs_become_one_sentence(self):
+        jobs = [("Movoto", "Clerk", "2014 – 2015"), ("Dossier Group", "Clerk", "2008 – 2010")]
+        self.assertIn("<h2>Before that, 2008 to 2015</h2>", build.earlier(jobs))
+        with self.assertRaises(SystemExit):
+            build.earlier(jobs + [("Old Co", "Clerk", "2011 – 2014")])
+
     def test_unreadable_input_stops_the_build(self):
         for bad in ("**Earlier:** Old Co, 2011\n", "Text before any job\n"):
             with self.assertRaises(SystemExit):
