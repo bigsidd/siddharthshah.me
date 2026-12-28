@@ -211,6 +211,7 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .open:focus-visible{outline:3px solid currentColor;outline-offset:-8px}
 .open .pic{container-type:inline-size;overflow:hidden}
 .open .o{height:100%}
+.open .low{object-position:50% 100%}
 .open .can{width:56%;height:100%}
 .open .deal{left:56%;top:0;height:auto;font-size:14cqw;padding:0 4cqw}
 .open .ask1{left:8cqw;top:7cqw;font-size:5.6cqw}
@@ -251,7 +252,7 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .pl h2{margin:8px 0 10px;font-size:42px;font-weight:900;line-height:.98;letter-spacing:-.045em}
   .pl .lede{font-size:17.5px}
   .pl .m,.pl .m i{color:inherit}
-  .ctl{display:flex;justify-content:space-between;align-items:center;border-top:1px solid color-mix(in srgb,currentColor 26%,transparent);padding-top:6px}
+  .ctl{display:flex;justify-content:space-between;align-items:center}
   .tell{font:500 14px var(--mono)}
   .ctl2{display:flex;justify-content:center;gap:26px}
   .open{grid-template-columns:1fr;grid-template-rows:auto 260px;height:auto}
