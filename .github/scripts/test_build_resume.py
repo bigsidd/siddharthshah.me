@@ -39,7 +39,7 @@ class BuildResume(unittest.TestCase):
     def test_earlier_jobs_fold_into_one_line(self):
         page = build.earlier([("Movoto", "Clerk", "2014 – 2015"), ("Dossier Group", "Lead", "2008 – 2010")])
         self.assertIn('<h2>Earlier</h2><span class="dates">2008 – 2015</span><span class="n">2 jobs</span>', page)
-        self.assertIn('<strong>Dossier Group</strong>, Lead</span><span class="dates">2008 – 2010</span><p>Ran NBA', page)
+        self.assertIn('<strong>Dossier Group</strong>, Lead</span><span class="dates">2008 – 2010</span><p>Ran the fan-vote', page)
         self.assertNotIn("<details open", page)
         with self.assertRaises(SystemExit):
             build.earlier([("Old Co", "Clerk", "2011 – 2014")])

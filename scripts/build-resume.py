@@ -19,9 +19,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "resume" / "index.html"
 # One line for each of the first jobs. Only the page has them; the PDF and Word files list title and years.
 EARLIER = {
-    "Movoto": "Beat revenue targets by 15% while managing 400+ real estate agents.",
-    "Holiday Inn": "Ran a 197-room hotel with 75 staff and $3.5M in annual revenue.",
-    "Dossier Group": "Ran NBA All-Star voting campaigns for a client.",
+    "Movoto": "Beat revenue targets by 15% managing 400+ real estate agents, and rebuilt how new agents were onboarded.",
+    "Holiday Inn": "Led 75 staff and a full P&L at a 197-room, $3.5M hotel. Cut turnover 40% and finished a $1.2M renovation on budget without closing.",
+    "Dossier Group": "Ran the fan-vote campaigns that got a client elected an NBA All-Star.",
 }
 NOTES = re.compile(r"\s*\[(?:CONFIRM|ADD)[^\]]*\]")
 
