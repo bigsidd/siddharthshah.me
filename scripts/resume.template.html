@@ -77,14 +77,22 @@ strong{font-weight:600}
 .lead{display:block;font-size:19px;line-height:1.35}
 .rest{display:block}.rest::first-letter{text-transform:uppercase}
 .c{display:none}
-.early{padding:26px 0;border-top:1px solid var(--hair);color:var(--muted)}
-.early h2{margin-bottom:4px;font-weight:600;font-size:19px;line-height:1.4;color:var(--ink)}
-.early p{max-width:34em}
+.early{padding:14px 0;border-top:1px solid var(--hair)}
+.early summary{display:flex;align-items:center;gap:0 16px;min-height:44px;cursor:pointer;list-style:none;color:var(--muted)}
+.early summary::-webkit-details-marker{display:none}
+.early summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.early h2{font-weight:600;font-size:19px;line-height:1.4;color:var(--ink)}
+.early .n{font-size:15.5px}
+.early i{width:24px;margin-left:auto;text-align:center;font:500 24px/1 var(--mono);color:var(--accent);transition:transform .25s ease}
+.early details[open] i{transform:rotate(45deg)}
+.early ul{padding:4px 0 14px}
+.early li{display:flex;justify-content:space-between;align-items:baseline;gap:0 20px}
+.early li+li{margin-top:8px}
 .more{padding:26px 0;border-top:1px solid var(--hair)}
 .more h2{margin-bottom:6px;font-weight:600;font-size:19px;line-height:1.4}
 .more li+li{margin-top:8px}
 
-@media (max-width:760px){.job header{flex-direction:column}}
+@media (max-width:760px){.job header,.early li{flex-direction:column}}
 @media (max-width:640px){
   html{scroll-padding-top:64px}
   body{padding:0 18px 48px;font-size:16px}
@@ -139,6 +147,9 @@ strong{font-weight:600}
   .contact{margin-top:2pt;font-size:9.5pt}.contact a{padding:0}
   .job,.more,.early{padding:4pt 0;break-inside:avoid}
   .intro{padding-bottom:4pt}
+  .early summary{min-height:0}.early summary .n,.early i{display:none}
+  .early ul{padding:0}.early li,.early li+li{flex-direction:row;margin-top:1pt}
+  .early details::details-content{display:block;height:auto;content-visibility:visible}
   .job h2,.more h2,.early h2{margin:0;font-size:11pt;letter-spacing:0}
   .dates{font-size:8.5pt}
   .role,.note{margin-top:0}
@@ -186,7 +197,10 @@ apply();setInterval(()=>{if(cur()==='auto')apply()},60000);
 const nav=document.getElementById('jobs'),mark=nav.querySelector('b'),links=[...nav.querySelectorAll('a')],parts=links.map(a=>document.getElementById(a.hash.slice(1)));
 const named=()=>parts.findIndex(s=>'#'+s.id===location.hash);
 let at=null,picked=named(),landed=false;
-const pick=k=>{picked=k;landed=false;follow()};
+/* the first jobs are folded away: the menu's own link opens them, and so does printing */
+const fold=document.querySelector('#earlier details');let shut=false;
+if(fold){fold.addEventListener('toggle',()=>{at=null;follow()});addEventListener('beforeprint',()=>{shut=!fold.open;fold.open=true});addEventListener('afterprint',()=>{if(shut)fold.open=false})}
+const pick=k=>{if(fold&&parts[k]&&parts[k].id==='earlier')fold.open=true;picked=k;landed=false;follow()};
 nav.addEventListener('click',e=>{const a=e.target.closest('a');if(a)pick(links.indexOf(a))});
 addEventListener('hashchange',()=>pick(named()));addEventListener('scrollend',()=>{landed=true});
 ['wheel','touchmove','keydown'].forEach(t=>addEventListener(t,e=>{if(e.key!=='Enter'&&picked>-1){picked=-1;follow()}},{passive:true}));
@@ -198,7 +212,7 @@ const follow=()=>{const end=root.scrollHeight-innerHeight,tops=parts.map(s=>s.ge
   links.forEach((a,i)=>{a.classList.toggle('on',i===k);i===k?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')});
   const a=links[k];mark.style.height=a?a.offsetHeight+'px':'0';if(a)mark.style.transform=`translateY(${a.offsetTop}px)`;
   if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:a?a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
-addEventListener('scroll',()=>{if(landed)picked=-1;follow()},{passive:true});addEventListener('resize',()=>{at=null;follow()});follow();
+addEventListener('scroll',()=>{if(landed)picked=-1;follow()},{passive:true});addEventListener('resize',()=>{at=null;follow()});follow();if(fold&&location.hash==='#earlier')fold.open=true;
 if(document.fonts)document.fonts.ready.then(()=>{at=null;follow()});
 }catch(e){}})();
 </script>

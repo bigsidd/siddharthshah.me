@@ -36,11 +36,11 @@ class BuildResume(unittest.TestCase):
         self.assertEqual(early, [("Old Co", "Clerk", "2011 – 2014")])
         self.assertIn('<strong class="lead">Did a thing<span class="c">,</span></strong> <span class="rest">twice.</span>', build.job(jobs[0], 0))
 
-    def test_earlier_jobs_become_one_sentence(self):
-        jobs = [("Movoto", "Clerk", "2014 – 2015"), ("Dossier Group", "Clerk", "2008 – 2010")]
-        self.assertIn("<h2>Before that, 2008 to 2015</h2>", build.earlier(jobs))
-        with self.assertRaises(SystemExit):
-            build.earlier(jobs + [("Old Co", "Clerk", "2011 – 2014")])
+    def test_earlier_jobs_fold_into_one_line(self):
+        page = build.earlier([("Movoto", "Clerk", "2014 – 2015"), ("Dossier Group", "Lead", "2008 – 2010")])
+        self.assertIn('<h2>Earlier</h2><span class="dates">2008 – 2015</span><span class="n">2 jobs</span>', page)
+        self.assertIn('<strong>Dossier Group</strong>, Lead</span><span class="dates">2008 – 2010</span>', page)
+        self.assertNotIn("<details open", page)
 
     def test_the_page_carries_the_current_slide(self):
         self.assertIn(build.slide(), build.OUT.read_text(encoding="utf-8"))
