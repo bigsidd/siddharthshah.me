@@ -40,6 +40,11 @@ def script(name):
     return "<script>\n" + (ROOT / "scripts" / name).read_text(encoding="utf-8").strip() + "\n</script>"
 
 
+def slide():
+    """The page-to-page slide, for the homepage and the shared shell."""
+    return "<style>\n" + (ROOT / "scripts" / "slide.css").read_text(encoding="utf-8").strip() + "\n</style>\n" + script("slide.js")
+
+
 def cover(p):
     return (ROOT / "covers" / f"{p['key']}.html").read_text(encoding="utf-8").strip()
 
@@ -95,7 +100,7 @@ def page(path, title, description, current, body, scripts="", robots="", og_titl
     fill = {
         "TITLE": esc(title), "OG_TITLE": esc(og_title or title), "DESCRIPTION": esc(description), "URL": SITE + path,
         "ROBOTS": f'\n<meta name="robots" content="{robots}">' if robots else "",
-        "CARDS_CSS": asset("cards.css"), "SITE_CSS": asset("site.css"),
+        "SLIDE": slide(), "CARDS_CSS": asset("cards.css"), "SITE_CSS": asset("site.css"),
         "NAV": nav("/", "Siddharth Shah") + nav("/projects/", "Projects") + nav("/resume/", "Resume"),
         "BODY": body, "SCRIPTS": script("page.js") + scripts,
     }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write public/projects/index.html from projects.json, and the hand of cards on the homepage.
+"""Write public/projects/index.html from projects.json, and the slide on the homepage.
 
     python3 scripts/build-projects.py
 
@@ -20,7 +20,7 @@ public/brand/cards.css, with any JPEG beside it.
 import json
 import re
 
-from kit import PUBLIC, ROOT, asset, colours, copy_covers, cover, esc, external, face, go, page, projects, script, write
+from kit import PUBLIC, ROOT, colours, copy_covers, cover, esc, external, face, go, page, projects, script, slide, write
 
 MAX_LINE_WORDS = 20
 
@@ -31,9 +31,8 @@ def luminance(colour):
     return .2126 * r + .7152 * g + .0722 * b
 
 
-hand, opened, peek = [], [], []
-middle = (len(projects) - 1) / 2
-for i, p in enumerate(projects):
+hand, opened = [], []
+for p in projects:
     assert len(p["line"].split()) <= MAX_LINE_WORDS, f"{p['name']}: line is over {MAX_LINE_WORDS} words"
     dark, light = sorted((luminance(p["ground"]), luminance(p["ink"])))
     assert (light + .05) / (dark + .05) >= 4.5, f"{p['name']}: ink on ground is under 4.5:1"
@@ -45,8 +44,6 @@ for i, p in enumerate(projects):
     opened.append(f'<a class="open k-{p["key"]}" href="{p["href"]}" style="{colours(p)}"{away}><div class="tx"><p class="label">{esc(p["label"])}</p>'
                   f'<h2>{esc(p["name"])}</h2><p>{esc(p["line"])}</p>{go(p)}</div>'
                   f'<div class="pic" role="img" aria-label="{esc(p["alt"])}"><div class="o">{cover(p)}</div></div></a>')
-    peek.append(f'<a class="cd k-{p["key"]}" href="/projects/" tabindex="-1" data-k="{p["key"]}" '
-                f'style="{colours(p, True)};--p:{i - middle:g};--n:{i}">{face(p)}</a>')
 
 copy_covers()
 body = (ROOT / "scripts" / "projects.template.html").read_text(encoding="utf-8").strip()
@@ -55,12 +52,8 @@ page("/projects/", "From the lab · Siddharth Shah",
      "Products Siddharth Shah works on with others, and tools made along the way: MoMoney, WiWo, High Leverage Research, Midwatch, Scout, Monday Move and os.",
      "Projects", body, script("lamp.js") + "\n" + script("deck.js"), og_title="From the lab")
 
-# the homepage is written by hand, apart from the hand of cards between these markers
+# the homepage is written by hand, apart from the slide between these markers
 home = PUBLIC / "index.html"
-text = home.read_text(encoding="utf-8")
-block = {"css": f'<link rel="stylesheet" href="{asset("cards.css")}">',
-         "cards": f'<div class="peek" aria-hidden="true">{"".join(peek)}</div>\n{script("peek.js")}'}
-for name, new in block.items():
-    text, n = re.subn(rf"(<!-- hand {name} -->).*?(<!-- /hand {name} -->)", lambda m: f"{m[1]}\n{new}\n{m[2]}", text, flags=re.S)
-    assert n == 1, f"index.html needs one <!-- hand {name} --> block"
+text, n = re.subn(r"(<!-- slide -->).*?(<!-- /slide -->)", lambda m: f"{m[1]}\n{slide()}\n{m[2]}", home.read_text(encoding="utf-8"), flags=re.S)
+assert n == 1, "index.html needs one <!-- slide --> block"
 write(home, text)

@@ -528,11 +528,12 @@
   if (!K[sel]) sel = O[0];
   show(0);
   lay();
-  const home = get('fromhome') === '1',
+  /* deal the hand out on the first visit, and each time the page slides in from the homepage */
+  const slid = !!window.SLIDE,
     first = !get('dealt');
+  window.SLIDE = null;
   put('dealt', '1');
-  put('fromhome', '0');
-  if (first && !home && !RM) {
+  if ((slid || first) && !RM) {
     O.forEach((i, j) => Object.assign(st[i], { x: 0, y: pile ? -30 : 24, a: (j % 2 ? 1 : -1) * 1.5 }));
     const T = st.map((q) => ({ ...q.t }));
     st.forEach((q) => {
@@ -547,7 +548,7 @@
           O.slice(j + 1).forEach((k) => (st[k].t = { x: 0, y: pile ? -30 : 24, a: 0, s: 1 }));
           run();
         },
-        220 + j * 55,
+        (slid ? 560 : 220) + j * 55,
       ),
     );
   } else snap();

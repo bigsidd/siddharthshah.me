@@ -9,9 +9,7 @@ Projects: edit `projects.json`, `covers/` or `case-studies/`, then run:
 
 /os: run `python3 scripts/build-os.py path/to/os` (default `../os`). It reads the rules and test cases from the os repo; the seven requests are in `scripts/os-calls.json`.
 
-/resume: after the resume repo's `build.sh`, run `python3 scripts/build-resume.py path/to/resume/out/index.html`.
-
-Shared styles are `public/brand/site.css` and `public/brand/cards.css`. After changing either, run all four.
+Shared styles are `public/brand/site.css` and `public/brand/cards.css`. After changing either, run all three.
 
 Run locally: `python3 -m http.server 8000 --directory public`
 

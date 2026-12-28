@@ -23,8 +23,87 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;family=Geist+Mono:wght@500&amp;display=swap">
 <script>(function(){var r=document.documentElement,m='auto';try{m=localStorage.getItem('mode')||'auto'}catch(e){}var h=new Date().getHours();r.classList.add('js');r.dataset.mode=m;r.dataset.theme=(m==='dark'||(m!=='light'&&(h<7||h>=19)))?'dark':'light'})()</script>
-<link rel="stylesheet" href="/brand/cards.css?v=c9781f002f">
-<link rel="stylesheet" href="/brand/site.css?v=218878be0c">
+<style>
+/* home to projects and back: the whole page slides, and each card keeps still inside it */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  html[data-slide] * { view-transition-name: none !important; }
+  html[data-slide='left'] { --sx: -100vw; --sy: 0vh; }
+  html[data-slide='right'] { --sx: 100vw; --sy: 0vh; }
+  html[data-slide='up'] { --sx: 0vw; --sy: -100vh; }
+  html[data-slide='down'] { --sx: 0vw; --sy: 100vh; }
+  html[data-slide]::view-transition { background: var(--bg); }
+  html[data-slide]::view-transition-old(root),
+  html[data-slide]::view-transition-new(root) { animation: slide-out 0.65s cubic-bezier(0.65, 0, 0.2, 1) both; mix-blend-mode: normal; }
+  html[data-slide]::view-transition-new(root) { animation-name: slide-in; }
+  @keyframes slide-out { to { transform: translate(var(--sx), var(--sy)); } }
+  @keyframes slide-in { from { transform: translate(calc(var(--sx) * -1), calc(var(--sy) * -1)); } }
+}
+</style>
+<script>
+/* picking Projects on the homepage slides the page left, right, up or down, at random; going back slides it the other way */
+(() => {
+  const root = document.documentElement,
+    still = matchMedia('(prefers-reduced-motion: reduce)').matches,
+    home = location.pathname === '/',
+    back = { left: 'right', right: 'left', up: 'down', down: 'up' },
+    get = (k) => {
+      try {
+        return sessionStorage.getItem(k);
+      } catch (e) {
+        return null;
+      }
+    },
+    put = (k, v) => {
+      try {
+        v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k);
+      } catch (e) {}
+    },
+    path = (entry) => (entry && entry.url ? new URL(entry.url).pathname : '');
+  if (still) return;
+  if (home)
+    document.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || !e.target.closest('a[href="/projects/"]')) return;
+      const ways = Object.keys(back).filter((d) => d !== get('slid'));
+      const way = ways[Math.floor(Math.random() * ways.length)];
+      put('slide', way);
+      put('slid', way);
+    });
+  let way = null;
+  if (location.pathname === '/projects/') {
+    way = window.SLIDE = get('slide');
+    put('slide');
+  }
+  addEventListener('pageswap', (e) => {
+    if (e.viewTransition && location.pathname === '/projects/' && e.activation && path(e.activation.entry) === '/') root.dataset.slide = '';
+  });
+  addEventListener('pageshow', (e) => {
+    if (e.persisted && root.dataset.slide === '') delete root.dataset.slide;
+  });
+  addEventListener('pagereveal', (e) => {
+    let to = way;
+    way = null;
+    if (home && window.navigation && navigation.activation && path(navigation.activation.from) === '/projects/') to = back[get('slid')];
+    if (!e.viewTransition || !to) return;
+    root.dataset.slide = to;
+    e.viewTransition.finished.finally(() => delete root.dataset.slide);
+  });
+  /* browsers that can't slide between pages: the new page eases in from the same side */
+  if (way && !('onpagereveal' in window))
+    addEventListener('DOMContentLoaded', () => {
+      const x = { left: 48, right: -48 }[way] || 0,
+        y = { up: 48, down: -48 }[way] || 0;
+      document
+        .querySelector('main')
+        .animate([{ transform: `translate(${x}px,${y}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], {
+          duration: 450,
+          easing: 'cubic-bezier(.2,.8,.2,1)',
+        });
+    });
+})();
+</script>
+<link rel="stylesheet" href="/brand/cards.css?v=8576afae53">
+<link rel="stylesheet" href="/brand/site.css?v=c8cfb40059">
 </head>
 <body>
 <nav class="bar" aria-label="Site"><a class="m" href="/"><span>Siddharth Shah</span></a><a class="m" href="/projects/" aria-current="page"><span>Projects</span></a><a class="m" href="/resume/"><span>Resume</span></a><button class="mode" id="mode" type="button" aria-label="Colour mode"></button></nav>
@@ -706,11 +785,12 @@
   if (!K[sel]) sel = O[0];
   show(0);
   lay();
-  const home = get('fromhome') === '1',
+  /* deal the hand out on the first visit, and each time the page slides in from the homepage */
+  const slid = !!window.SLIDE,
     first = !get('dealt');
+  window.SLIDE = null;
   put('dealt', '1');
-  put('fromhome', '0');
-  if (first && !home && !RM) {
+  if ((slid || first) && !RM) {
     O.forEach((i, j) => Object.assign(st[i], { x: 0, y: pile ? -30 : 24, a: (j % 2 ? 1 : -1) * 1.5 }));
     const T = st.map((q) => ({ ...q.t }));
     st.forEach((q) => {
@@ -725,7 +805,7 @@
           O.slice(j + 1).forEach((k) => (st[k].t = { x: 0, y: pile ? -30 : 24, a: 0, s: 1 }));
           run();
         },
-        220 + j * 55,
+        (slid ? 560 : 220) + j * 55,
       ),
     );
   } else snap();
