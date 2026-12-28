@@ -51,9 +51,9 @@ for i, p in enumerate(projects):
 copy_covers()
 body = (ROOT / "scripts" / "projects.template.html").read_text(encoding="utf-8").strip()
 body = body.replace("{{HAND}}", "".join(hand)).replace("{{OPEN}}", "\n".join(opened))
-page("/projects/", "Things I’ve built · Siddharth Shah",
+page("/projects/", "From the lab · Siddharth Shah",
      "Products Siddharth Shah works on with others, and tools made along the way: MoMoney, WiWo, High Leverage Research, Midwatch, Scout, Monday Move and os.",
-     "Projects", body, script("lamp.js") + "\n" + script("deck.js"), og_title="Things I’ve built")
+     "Projects", body, script("lamp.js") + "\n" + script("deck.js"), og_title="From the lab")
 
 # the homepage is written by hand, apart from the hand of cards between these markers
 home = PUBLIC / "index.html"
