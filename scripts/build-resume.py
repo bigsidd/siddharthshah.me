@@ -4,7 +4,8 @@
 Usage: python3 scripts/build-resume.py [path/to/resume.md]   (default ../resume/resume.md)
 
 The words come only from resume.md; the layout comes only from the template. The PDF and Word
-files are still made by the resume repo. A phone number in the contact line never reaches the page.
+files are still made by the resume repo. In the contact line, anything with a digit in it that isn't the
+email or LinkedIn address is left off, so a phone number never reaches the page.
 """
 import html
 import pathlib
@@ -15,7 +16,6 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "resume" / "index.html"
 SHORT = {"Holiday Inn Fresno Downtown (IHG)": "Holiday Inn"}  # names too long for the job list
 NOTES = re.compile(r"\s*\[(?:CONFIRM|ADD)[^\]]*\]")
-PHONE = re.compile(r"\+?[\d\-\s().]{10,}")
 
 
 def text(s):
@@ -81,12 +81,14 @@ def intro(head):
     name = re.sub(r"\s*\(.+?\)", "", head[0][2:])
     contact = []
     for item in head[2].split(" | "):
-        if item == "siddharthshah.me" or PHONE.fullmatch(item):
+        if item == "siddharthshah.me":
             continue
-        if "@" in item:
+        if re.fullmatch(r"[\w.+-]+@[\w.-]+", item):
             item = f'<a class="u" href="mailto:{item}">{item}</a>'
-        elif item.startswith("linkedin.com/"):
-            item = f'<a class="u" href="https://{item}">LinkedIn</a>'
+        elif re.fullmatch(r"linkedin\.com/in/[\w-]+", item):
+            item = f'<a class="u" href="https://{item}"><span class="s">LinkedIn</span><span class="c">{item}</span></a>'
+        elif re.search(r"\d", item):
+            continue
         else:
             item = text(item)
         contact.append(f"<span>{item}</span>")

@@ -61,8 +61,8 @@ main{display:grid;grid-template-columns:184px minmax(0,1fr);gap:0 44px;align-ite
 .label{font:500 13px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 h1{margin:12px 0 16px;font-size:clamp(34px,6vw,64px);line-height:1;letter-spacing:-.03em}
 .lede{margin-bottom:8px;font-weight:600;font-size:21px;line-height:1.4}
-.contact{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:14px;font-size:16px;color:var(--muted)}
-.contact span{padding:6px 0}.contact a{color:var(--ink)}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:6px;font-size:16px;color:var(--muted)}
+.contact a{display:inline-block;padding:10px 0;color:var(--ink)}
 .dl{display:flex;gap:0 24px;padding-bottom:44px}
 
 .job{padding:34px 0 38px;border-top:1px solid var(--hair)}
@@ -95,7 +95,7 @@ strong{font-weight:600}
   .intro .label{grid-column:2;grid-row:1;align-self:center;font-size:12px}
   h1{margin:0 0 10px}
   .lede{font-size:18.5px}
-  .contact span:first-child{flex-basis:100%;padding:0}
+  .contact{margin-top:12px}.contact>span:first-child{flex-basis:100%}
   .dl{padding-bottom:12px}
   .jobs{order:2;position:sticky;top:0;z-index:1;display:flex;gap:0 20px;margin:0 -18px;padding:0 18px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--hair)}
   .jobs::-webkit-scrollbar{display:none}
@@ -109,7 +109,7 @@ strong{font-weight:600}
   .job li{margin-top:14px}
   .lead{font-size:17.5px}
 }
-/* Short windows: the job list scrolls inside the column instead of running off the bottom. */
+/* Short windows: the portrait and job list scroll away with the page, since they'd run off the bottom if they stayed. */
 @media (min-width:641px) and (max-height:600px){.side{position:static}}
 @media (min-width:1600px){.page{zoom:1.15}}
 @media (min-width:1900px){.page{zoom:1.3}}
@@ -130,7 +130,7 @@ strong{font-weight:600}
   .label{font-size:8.5pt}
   h1{margin:2pt 0 3pt;font-size:22pt}
   .lede{margin-bottom:2pt;font-size:12pt}
-  .contact{margin-top:2pt;font-size:9.5pt}.contact span{padding:0}
+  .contact{margin-top:2pt;font-size:9.5pt}.contact a{padding:0}
   .job,.more{padding:4pt 0;break-inside:avoid}
   .intro{padding-bottom:4pt}
   .job h2,.more h2{margin:0;font-size:11pt;letter-spacing:0}
@@ -139,7 +139,7 @@ strong{font-weight:600}
   .acq{display:inline}.acq::before{content:" · "}.acq::first-letter{text-transform:none}
   .job li,.more li+li{margin-top:1pt}
   .lead{display:inline;font-size:inherit}
-  .c{display:inline}
+  .c{display:inline}.s{display:none}
 }
 </style>
 </head>
@@ -176,8 +176,11 @@ btn.addEventListener('click',()=>{const n={auto:'light',light:'dark',dark:'auto'
 apply();setInterval(()=>{if(cur()==='auto')apply()},60000);
 /* job list: the marker follows the job being read. The reading line sits near the top and slides down over the last screen, so the short jobs at the end get their turn; a clicked job stays marked until the reader scrolls. */
 const nav=document.getElementById('jobs'),mark=nav.querySelector('b'),links=[...nav.querySelectorAll('a')],parts=links.map(a=>document.getElementById(a.hash.slice(1)));
-let at=null,picked=location.hash?parts.findIndex(s=>'#'+s.id===location.hash):-1;
-nav.addEventListener('click',e=>{const a=e.target.closest('a');if(a){picked=links.indexOf(a);follow()}});
+const named=()=>parts.findIndex(s=>'#'+s.id===location.hash);
+let at=null,picked=named(),landed=false;
+const pick=k=>{picked=k;landed=false;follow()};
+nav.addEventListener('click',e=>{const a=e.target.closest('a');if(a)pick(links.indexOf(a))});
+addEventListener('hashchange',()=>pick(named()));addEventListener('scrollend',()=>{landed=true});
 ['wheel','touchmove','keydown'].forEach(t=>addEventListener(t,e=>{if(e.key!=='Enter'&&picked>-1){picked=-1;follow()}},{passive:true}));
 const follow=()=>{const left=root.scrollHeight-innerHeight-scrollY,line=130+(innerHeight-130)*Math.max(0,1-left/innerHeight);let k=-1;
   parts.forEach((s,i)=>{if(s.getBoundingClientRect().top<line)k=i});
@@ -186,7 +189,7 @@ const follow=()=>{const left=root.scrollHeight-innerHeight-scrollY,line=130+(inn
   links.forEach((a,i)=>{a.classList.toggle('on',i===k);i===k?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')});
   const a=links[k];mark.style.height=a?a.offsetHeight+'px':'0';if(a)mark.style.transform=`translateY(${a.offsetTop}px)`;
   if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:a?a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
-addEventListener('scroll',follow,{passive:true});addEventListener('resize',()=>{at=null;follow()});follow();
+addEventListener('scroll',()=>{if(landed)picked=-1;follow()},{passive:true});addEventListener('resize',()=>{at=null;follow()});follow();
 if(document.fonts)document.fonts.ready.then(()=>{at=null;follow()});
 }catch(e){}})();
 </script>

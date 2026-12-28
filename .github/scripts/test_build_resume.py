@@ -21,7 +21,8 @@ JOB = "**Acme** | Analyst | 2020 – 2024 (acquired by Beta)\n- **Did a thing**,
 
 class BuildResume(unittest.TestCase):
     def test_phone_and_private_notes_never_reach_the_page(self):
-        for phone in ("(555) 010-9999", "+1 555 010 9999", "555.010.9999", "5550109999"):
+        for phone in ("(555) 010-9999", "+1 555 010 9999", "555.010.9999", "5550109999", "555\u2013010\u20139999",
+                      "(555) 010-9999 (cell)", "Phone: 555-010-9999", "555/010/9999 x2"):
             head, _, _ = build.parse(HEAD.format(phone=phone) + JOB)
             page = build.intro(head)
             self.assertNotIn("9999", page, phone)
