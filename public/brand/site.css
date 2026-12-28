@@ -154,8 +154,9 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .ct.k-wiwo .ph>div:first-child img{height:100%;width:100%;object-fit:cover;object-position:50% 100%}
 .ct:has(+.cap){margin-bottom:0}
 .cap{font-size:14.5px;line-height:1.45;color:var(--muted);margin:14px 0 40px}
-.ct .say{padding:6px 0 34px}
+.ct .say{margin:0 calc(50% - 50vw/var(--z,1));padding:26px max(24px,calc(50vw/var(--z,1) - 400px)) 32px;background:#3B6242}
 .ct .say i{font-size:clamp(46px,9.6vw,92px)}
+@media (max-width:640px){.ct .say{padding-left:18px;padding-right:18px}}
 .ct .top{padding-bottom:34px}
 .ct .txt{color:inherit}
 .did{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;margin:0 0 52px}
@@ -211,15 +212,18 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .open:focus-visible{outline:3px solid currentColor;outline-offset:-8px}
 .open .pic{container-type:inline-size;overflow:hidden}
 .open .o{height:100%}
-.open .low{object-position:50% 100%}
 .open .can{width:56%;height:100%}
 .open .deal{left:56%;top:0;height:auto;font-size:14cqw;padding:0 4cqw}
-.open .ask1{left:8cqw;top:7cqw;font-size:5.6cqw}
 .open .s{left:0;right:0;top:0;bottom:0;padding:8cqw}
-.open .ask1+.s{top:21cqw;left:8cqw;padding:6cqw}
-.open .s img{width:11cqw}
 .open .s strong{width:auto;font-size:10cqw}
 .open .s em{font-size:5cqw;margin-top:3.5cqw}
+.open .chat{padding:7cqw 8cqw}
+.open .who{font-size:4.6cqw}
+.open .who i,.open .who img{width:8cqw;height:8cqw;border-radius:1.7cqw}
+.open .who small{font-size:3cqw}
+.open .q{margin:2cqw 0 6.5cqw;font-size:5.6cqw}
+.open .chat strong{margin-top:2.4cqw;font-size:9cqw}
+.open .chat em{margin-top:2.6cqw;font-size:5cqw}
 .open .news s{width:auto;font-size:5.4cqw;margin-bottom:4cqw}
 .open .news strong{margin-bottom:5cqw}
 .open .say i{font-size:15cqw;max-width:none;white-space:nowrap}
@@ -263,6 +267,9 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .nx{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:44px;height:300px;overflow:hidden;margin:44px calc(50% - 50vw/var(--z,1)) -72px;padding:46px max(24px,calc(50vw/var(--z,1) - 400px)) 0;background:var(--gr);color:var(--on);text-decoration:none}
 .nx .label{color:inherit;opacity:.82}
 .nx h2{margin:10px 0 14px;font-size:56px;font-weight:900;line-height:1;letter-spacing:-.045em}
+.nx .sub{margin:0 0 14px;line-height:1.4}
+.nx .cd .tag{display:none}
+.nx .cd b{padding-bottom:6cqw}
 .nx .m,.nx .m i{color:inherit}
 .nx .cd{width:240px;align-self:start;justify-self:end;transform:translateY(var(--up,0px)) rotate(4deg);transition:transform .5s cubic-bezier(.2,.9,.2,1)}
 .nx:hover .cd{transform:translateY(calc(var(--up,0px) - 18px)) rotate(2deg)}
@@ -297,7 +304,7 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 /* smallest phones */
 @media (max-width:359px){
   body{padding:0 14px}.bar{gap:0 11px}.m{font-size:12.5px;white-space:nowrap}h1{font-size:36px}
-  .ct{padding:30px 14px 0;margin-left:-14px;margin-right:-14px}.js .pl{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.nx{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
+  .ct{padding:30px 14px 0;margin-left:-14px;margin-right:-14px}.ct .say{padding-left:14px;padding-right:14px}.js .pl{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.nx{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
 }
 /* big monitors: pages scale up with the screen */
 @media (min-width:1600px) and (min-height:820px){:root{--z:1.15}main,.bar{zoom:1.15}}

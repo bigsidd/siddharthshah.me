@@ -1,28 +1,36 @@
-/* A project's card: its own colour, its name and one picture. The same card is in the deck and at the foot of each project page. Sizes use cqw, so a card reads the same at any width. */
+/* A project's card: its own colour, its name, a line on what it is and one picture. The same card is in the deck and at the foot of each project page. Sizes use cqw, so a card reads the same at any width. */
 .cd{container-type:inline-size;display:block;width:100%;aspect-ratio:3/4.2;overflow:hidden;position:relative;border:1px solid #111214;text-align:left;text-decoration:none;color:#111214}
 :root[data-theme="dark"] .cd{border-color:#4a4c50}
 .cd .in{position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;background:var(--gr);color:var(--on);font-family:"Schibsted Grotesk","Segoe UI",Arial,sans-serif}
 .cd .in::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(circle 70cqw at var(--lx,50%) var(--ly,0%),rgba(255,214,150,.62),rgba(255,214,150,.16) 45%,transparent 72%)}
 .cd.lit .in::after{opacity:1}
-.cd b{display:block;font-size:12.2cqw;font-weight:900;line-height:1.02;letter-spacing:-.045em;padding:8cqw 7cqw 6cqw}
+.cd b{display:block;font-size:12.2cqw;font-weight:900;line-height:1.02;letter-spacing:-.045em;padding:8cqw 7cqw 0}
+.cd .tag{display:block;max-width:69cqw;text-wrap:balance;padding:2.6cqw 0 5.5cqw;margin-left:7cqw;font-size:7.2cqw;font-weight:500;line-height:1.18}
 .o{display:block;position:relative;flex:1;min-height:0;overflow:hidden}
 .o .fill{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* covers */
+.o .low{object-position:50% 100%}
+.o .high{object-position:50% 0}
 .o .can{height:74%;object-position:50% 40%}
 .o .deal{position:absolute;left:0;right:0;bottom:0;height:26.5%;display:grid;align-content:center;padding:0 7cqw;background:#fff;color:#111214;font-size:19cqw;font-weight:900;letter-spacing:-.05em;line-height:1}
-.o .ask1{position:absolute;left:7cqw;top:1cqw;font-size:8cqw;font-weight:600;line-height:1.15;letter-spacing:-.02em}
 .o .s{position:absolute;left:7cqw;right:-3cqw;top:0;bottom:-2cqw;padding:6cqw;background:#fff;color:#111214}
-.o .ask1+.s{top:14cqw}
-.o .s img{display:block;width:15cqw;height:auto;border-radius:2.6cqw;margin-bottom:4cqw}
 .o .s strong{display:block;width:76cqw;font-size:12.8cqw;font-weight:800;line-height:1.02;letter-spacing:-.035em}
 .o .s em{display:block;margin-top:5cqw;font-style:normal;font-size:8cqw;font-weight:600;line-height:1.2;color:#1E6B43}
+.o .chat{padding:5.5cqw 5cqw}
+.o .who{display:flex;align-items:center;gap:2.4cqw;font-size:7cqw;font-weight:700;line-height:1}
+.o .who i,.o .who img{display:grid;place-items:center;width:10.5cqw;height:10.5cqw;border-radius:2.2cqw;object-fit:cover;background:#946200;color:#fff;font-style:normal}
+.o .who small{padding:1cqw 1.4cqw;border-radius:.9cqw;background:#e3e3e4;color:#555;font-size:5cqw;font-weight:600}
+.o .q{display:block;margin:2.4cqw 0 6cqw;font-size:8.4cqw;font-weight:500;line-height:1.18}
+.o .q u{color:#0b66a5;text-decoration:none}
+.o .chat strong{margin-top:2.6cqw;font-size:10.6cqw}
+.o .chat em{margin-top:3cqw;font-size:7.4cqw}
 .o .news s{display:block;width:80cqw;font-size:8.2cqw;font-weight:500;line-height:1.15;letter-spacing:-.02em;color:#6B6B66;margin-bottom:5cqw}
-.o .news strong{margin:0 0 6cqw}
+.o .news strong{margin:0 0 5cqw;font-size:10.6cqw}
 .say{display:block}
-.say i{display:block;font-style:normal;font-weight:900;letter-spacing:-.05em;line-height:1.02;color:#5B7554}
-.say i.on{color:#111214}
-.o .say{position:absolute;left:7cqw;bottom:7cqw}
-.o .say i{font-size:19cqw;margin-top:3cqw;max-width:80cqw}
+.say i{display:block;font-style:normal;font-weight:900;letter-spacing:-.05em;line-height:1.02;color:#A9C6A6}
+.say i.on{color:#fff}
+.o .say{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:7cqw;background:#3B6242}
+.o .say i{font-size:17.4cqw;margin-top:2.6cqw;max-width:80cqw}
 @media (prefers-reduced-motion:reduce){.cd .in::after{transition:none}}
 @media (prefers-reduced-motion:no-preference){
   /* moving between pages */

@@ -61,7 +61,7 @@ def colours(p, name=False):
 
 
 def face(p):
-    return f'<span class="in"><b>{esc(p["name"])}</b><span class="o">{cover(p)}</span></span>'
+    return f'<span class="in"><b>{esc(p["name"])}</b><span class="tag">{esc(p["tag"])}</span><span class="o">{cover(p)}</span></span>'
 
 
 def go(p):
@@ -75,7 +75,7 @@ def next_card(key):
     inside = [p for p in projects if not external(p)]
     p = inside[([q["key"] for q in inside].index(key) + 1) % len(inside)]
     return (f'<a class="nx k-{p["key"]}" href="{p["href"]}" style="{colours(p)}"><div><p class="label">Next</p>'
-            f'<h2>{esc(p["name"])}</h2>{go(p)}</div><span class="cd" aria-hidden="true">{face(p)}</span></a>')
+            f'<h2>{esc(p["name"])}</h2><p class="sub">{esc(p["tag"])}</p>{go(p)}</div><span class="cd" aria-hidden="true">{face(p)}</span></a>')
 
 
 def end_nav(name):

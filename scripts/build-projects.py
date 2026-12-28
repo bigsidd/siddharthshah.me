@@ -7,6 +7,7 @@ Adding a project is one entry in projects.json plus its cover, covers/<key>.html
 projects.json is the order in the deck: strongest first. Every field is required:
   key     short id; also names the cover
   name    shown on the card
+  tag     the subtitle under the name on the card: what it is, 7 words at most
   label   two or three words on what it is; says "sample data" when the pictures use it
   line    one sentence on what it does, 20 words at most
   href    its page here (/projects/<slug>/ or /os/), or a full URL when it has its own site
@@ -23,6 +24,7 @@ import re
 from kit import PUBLIC, ROOT, colours, copy_covers, cover, esc, external, face, go, page, projects, script, slide, write
 
 MAX_LINE_WORDS = 20
+MAX_TAG_WORDS = 7
 
 
 def luminance(colour):
@@ -34,12 +36,13 @@ def luminance(colour):
 hand, opened = [], []
 for p in projects:
     assert len(p["line"].split()) <= MAX_LINE_WORDS, f"{p['name']}: line is over {MAX_LINE_WORDS} words"
+    assert 0 < len(p["tag"].split()) <= MAX_TAG_WORDS, f"{p['name']}: tag must be 1 to {MAX_TAG_WORDS} words"
     dark, light = sorted((luminance(p["ground"]), luminance(p["ink"])))
     assert (light + .05) / (dark + .05) >= 4.5, f"{p['name']}: ink on ground is under 4.5:1"
     data = esc(json.dumps({"g": p["ground"], "o": p["ink"], "n": p["name"], "l": p["label"], "d": p["line"],
                            "u": p["href"], "x": external(p)}, ensure_ascii=False))
     hand.append(f'<button type="button" class="cd k-{p["key"]}" data-k="{p["key"]}" data-u="{p["href"]}" data-d="{data}" '
-                f'style="{colours(p, True)}" aria-label="{esc(p["name"])}">{face(p)}</button>')
+                f'style="{colours(p, True)}" aria-label="{esc(p["name"])}: {esc(p["tag"])}">{face(p)}</button>')
     away = ' target="_blank" rel="noopener"' if external(p) else ""
     opened.append(f'<a class="open k-{p["key"]}" href="{p["href"]}" style="{colours(p)}"{away}><div class="tx"><p class="label">{esc(p["label"])}</p>'
                   f'<h2>{esc(p["name"])}</h2><p>{esc(p["line"])}</p>{go(p)}</div>'

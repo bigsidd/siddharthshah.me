@@ -2,6 +2,7 @@
   {
     "key": "momoney",
     "name": "MoMoney",
+    "tag": "Brand offers inside mobile games",
     "label": "Mobile games",
     "line": "Brand offers that appear after you finish a level. Claim one, save it, or keep playing.",
     "href": "/projects/momoney/",
@@ -12,6 +13,7 @@
   {
     "key": "wiwo",
     "name": "WiWo",
+    "tag": "Offers when you walk into a store",
     "label": "Phone app",
     "line": "Walk into a store, and your phone tells you if there’s an offer.",
     "href": "/projects/wiwo/",
@@ -22,6 +24,7 @@
   {
     "key": "hlr",
     "name": "High Leverage Research",
+    "tag": "AI investing with paper money",
     "label": "In preview",
     "line": "AI investment research with paper money. Three models argue, and I sign what holds up.",
     "href": "https://research.siddharthshah.me/",
@@ -32,26 +35,29 @@
   {
     "key": "midwatch",
     "name": "Midwatch",
+    "tag": "AI agents that build overnight",
     "label": "Being built",
     "line": "Three AI agents plan, build and review overnight. I decide what ships.",
     "href": "https://midwatch.siddharthshah.me/",
-    "ground": "#0B1A1F",
-    "ink": "#FFFFFF",
+    "ground": "#83CABF",
+    "ink": "#111214",
     "alt": "An illustrated ship at night with a small crew at work"
   },
   {
     "key": "scout",
     "name": "Scout",
+    "tag": "An AI analyst that lived in Slack",
     "label": "Slack assistant, sample data",
     "line": "An AI analyst in Slack that answered a revenue team’s questions and said how sure it was.",
     "href": "/projects/scout/",
     "ground": "#17345C",
     "ink": "#FFFFFF",
-    "alt": "Scout answering why revenue is down, with high confidence"
+    "alt": "A Slack thread: Morgan asks why revenue is down, and Scout answers 14% below a usual Tuesday, with high confidence"
   },
   {
     "key": "monday-move",
     "name": "Monday Move",
+    "tag": "Competitor news, checked weekly",
     "label": "Weekly briefing, sample data",
     "line": "An agent that read a week of competitor news and kept only what it could prove.",
     "href": "/projects/monday-move/",
@@ -62,6 +68,7 @@
   {
     "key": "os",
     "name": "os",
+    "tag": "My rules for what to build",
     "label": "Written rules",
     "line": "How I decide what to build, as fourteen rules that people and AI agents can use.",
     "href": "/os/",
