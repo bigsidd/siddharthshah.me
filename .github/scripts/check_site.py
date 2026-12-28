@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail when a page in public/ links to a local file or anchor that doesn't exist, or to an old version of a stylesheet."""
+"""Fail when a page in public/ links to a local file or anchor that doesn't exist, or to an old version of a stylesheet, or carries an old script."""
 import hashlib
 import pathlib
 import sys
@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
 ROOT = pathlib.Path("public").resolve()
+SCRIPTS = {"os.js": ["os/index.html"], "page.js": ["os/index.html"], "slide.js": ["index.html", "os/index.html", "resume/index.html"]}
 LINK_ATTRS = {"href", "src", "poster"}
 
 
@@ -75,6 +76,12 @@ def main():
                 ids = parsed[found].ids if found in parsed else set()
                 if unquote(parts.fragment) not in ids and parts.fragment != "top":
                     problems.append(f"{where}: {link} has no matching anchor")
+    # /os/ and /resume/ are built from other repos, so CI can't rebuild them; check the scripts they carry instead
+    for name, where in SCRIPTS.items():
+        source = pathlib.Path("scripts", name).read_text(encoding="utf-8").strip()
+        for page in where:
+            if source not in (ROOT / page).read_text(encoding="utf-8"):
+                problems.append(f"{page}: carries an old scripts/{name}; rebuild the page")
     for problem in problems:
         print(problem)
     print(f"Checked {len(pages)} pages, {len(problems)} problems")
