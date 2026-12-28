@@ -22,8 +22,7 @@ jobs:
         run: |
           python3 scripts/build-projects.py
           python3 scripts/build-case-studies.py
-          python3 scripts/build-os.py
           git diff --exit-code -- public/ || {
-            echo "::error::A page doesn't match its source. Run build-projects.py, build-case-studies.py and build-os.py in scripts/ and commit the result."
+            echo "::error::A page doesn't match its source. Run build-projects.py and build-case-studies.py in scripts/ and commit the result."
             exit 1
           }

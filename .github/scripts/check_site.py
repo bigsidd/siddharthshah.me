@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Fail when a page in public/ links to a local file or anchor that doesn't exist."""
+"""Fail when a page in public/ links to a local file or anchor that doesn't exist, or to an old version of a stylesheet."""
+import hashlib
 import pathlib
 import sys
 from html.parser import HTMLParser
@@ -68,6 +69,8 @@ def main():
             found = resolve(target)
             if found is None:
                 problems.append(f"{where}: {link} does not exist")
+            elif parts.query.startswith("v=") and parts.query[2:] != hashlib.sha256(found.read_bytes()).hexdigest()[:10]:
+                problems.append(f"{where}: {link} is an old version; rebuild the page")
             elif parts.fragment and found.suffix == ".html":
                 ids = parsed[found].ids if found in parsed else set()
                 if unquote(parts.fragment) not in ids and parts.fragment != "top":
