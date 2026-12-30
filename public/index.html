@@ -151,7 +151,8 @@ h1{margin:0 0 16px;font-weight:var(--head);font-size:clamp(40px,6vw,64px);line-h
 .lamp::before{content:"";position:absolute;inset:0;background:radial-gradient(circle 280px at var(--x) var(--y),color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%)}
 .page{position:relative;z-index:1}
 .links .sep{flex:1}
-.links .soc a{min-width:40px;justify-content:center}
+.links .soc a{min-width:44px;justify-content:center}
+@media (max-width:374px){.links .soc a{min-width:40px}}
 .links .soc svg{width:20px;height:20px;fill:currentColor}
 .links .soc a:hover svg{color:var(--accent)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

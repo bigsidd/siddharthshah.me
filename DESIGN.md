@@ -39,7 +39,7 @@ They live once, in `public/brand/tokens.css`. Every page loads it, the home page
 | `--btn2` | #E3E9F2 | #262F3D | quiet buttons |
 | `--hair` | ink at 12% | white at 12% | hairlines |
 
-One true blue on cool greys. Contrast, on the page then on a panel: ink 16.3 and 18.4:1 light, 16.8 and 15.1:1 dark; muted 5.7 and 6.4:1, 8.4 and 7.5:1; accent 5.6 and 6.4:1, 8.6 and 7.7:1; the button's words 6.4:1 and 8.3:1 Project colours appear only on cards, the opened card, the coloured top and the next card; the build fails if a card's text is under 4.5:1 on its colour. Blue is for things that act or mark a place, never for decoration, and a screen has at most one blue button. The only warm colour of the site's own is golden hour's amber (#F2A31B): the sweep and the icon.
+One true blue on cool greys. Contrast, on the page then on a panel: ink 16.3 and 18.4:1 light, 16.8 and 15.1:1 dark; muted 5.7 and 6.4:1, 8.4 and 7.5:1; accent 5.6 and 6.4:1, 8.6 and 7.7:1; the button's words 6.4:1 and 8.3:1. Project colours appear only on cards, the opened card, the coloured top and the next card; the build fails if a card's text is under 4.5:1 on its colour. Blue is for things that act or mark a place, never for decoration, and a screen has at most one blue button. The only warm colour of the site's own is golden hour's amber (#F2A31B): the sweep and the icon.
 
 Corners are soft and grow with the thing: 12px buttons, 18px pictures and cards (`--r`), 20px panels (`--panel`), 22px opened cards, 28px the home card and the coloured top. Panels have no outline; the change of colour is the edge. Only the home card and the cards cast a shadow.
 
@@ -82,7 +82,7 @@ None: no frames, tilted pills, stamps, textures or gradients. The portrait and f
 
 - The favicon is a clock. On the home page it is redrawn each minute to Sidd's hour: cobalt by day, amber at golden hour, near-black at night. The files other pages and phones use show ten o'clock in cobalt.
 - `public/brand/og.png` is the home card at 1200×630: portrait, name, the lede and the address. Every page uses it. Both are drawn from the tokens by `node scripts/brand-images.js`, so a colour change reaches them too.
-- Titles say what the page is, then the name: "Projects · Siddharth Shah".
+- Titles say what the page is, then the name: "Projects · Siddharth Shah". The home page and the resume lead with the name.
 
 ## Line breaks and screen sizes
 
