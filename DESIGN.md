@@ -15,7 +15,7 @@ Judgment: "I build products and the partnerships that make them pay." Every choi
 - **Projects (`/projects/`)**, headed "From the lab", is a hand of cards from 901px wide with the picked one opened below, and a pile to swipe on tablets and phones (900px and under), where a hand would hide the names. On tablets the words sit beside the pile; on phones, under it. The order in `projects.json` is the first order; a visitor can drag cards around or shuffle, and Reset puts them back. Without JS every project shows as an open card in a plain list.
 - **Project pages** open on the project's colour (a rounded panel from 900px wide, edge to edge below that) with one figure, then white rows: the product or problem, what I built, the hard part, who did what. Figures are real screens or redrawn ones with invented data, and the caption says which. No results or metrics. A project with its own site links straight out (↗).
 - **os (`/os/`)** is a list and a reader: seven test requests with the call on each, then all the rules, with the picked rule open beside the list.
-- **Resume (`/resume/`)** carries the card on: the same grid, with the portrait and a list of jobs staying beside the text on computers. On phones the list becomes one row that sticks to the top. Every job since 2015 and every result is visible without a click; the ones before share one line with a +, which opens on a click, from the menu and in print, and each result's bold words get their own line. It ends on All projects, Email me and PDF, which print leaves out, and prints on one page. Words come from the resume repo's `resume.md`, layout from `scripts/resume.template.html`.
+- **Resume (`/resume/`)** carries the card on: the same grid, with the portrait and a list of jobs staying beside the text on computers. On phones the list becomes one row that sticks to the top. Every job since 2015 and every result is visible without a click; the ones before share one line with a +, which opens on a click, from the menu and in print, and bold marks the result in each line. It ends on All projects, Email me and PDF, which print leaves out. In print every job is on page one; projects, skills and education may run to a second. Words come from the resume repo's `resume.md`, layout from `scripts/resume.template.html`.
 - **Not found (`public/404.html`)** uses the same shell, says the page isn't here and links home, to the projects and to the resume. It is noindex and stays out of the sitemap.
 
 ## Brand boundary
@@ -95,6 +95,6 @@ None: no frames, tilted pills, stamps, textures or gradients. The portrait and f
 - One screen at the three sizes (home only), and nothing cut off or scrolling sideways from 320 to 2560 wide, in light and dark.
 - Looked at in Chrome and in Safari's engine, on a computer, a tablet and a phone.
 - `python3 .github/scripts/check_site.py`, `check_brand.py` and `test_build_resume.py` pass.
-- The resume prints on one page.
+- The resume prints with every job on page one, two pages at most.
 - Reads fully without JS.
 - No employer named outside `/resume/`.
