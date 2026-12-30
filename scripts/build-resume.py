@@ -13,7 +13,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from kit import slide
+from kit import asset, external, projects, slide
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "resume" / "index.html"
@@ -131,12 +131,18 @@ def earlier(jobs):
             f'<span class="n">{count}</span><i aria-hidden="true">+</i></summary>\n<ul>\n{rows}\n</ul>\n</details>\n</section>')
 
 
+def linked(s):
+    """Link each project named in the line to its page here."""
+    pages = {p["name"]: p["href"] for p in projects if not external(p)}
+    return re.sub(r"\b(" + "|".join(map(re.escape, pages)) + r")\b", lambda m: f'<a class="u" href="{pages[m[1]]}">{m[1]}</a>', s)
+
+
 def more(title, lines):
     items = []
     for l in lines:
         m = re.fullmatch(r"\*\*(.+?)\*\* \| (.+) \| siddharthshah\.me(/\S+)", l)
         if m:
-            items.append(f'<li><a class="u" href="{m[3].rstrip("/")}/">{text(m[1])}</a>: {text(m[2])}</li>')
+            items.append(f'<li><a class="u" href="{m[3].rstrip("/")}/">{text(m[1])}</a>: {linked(text(m[2]))}</li>')
         else:
             items += [f"<li>{text(p)}</li>" for p in l.removeprefix("- ").split(" | ")]
     return f'<section class="more" id="{slug(title)}">\n<h2>{text(title)}</h2>\n<ul>\n' + "\n".join(items) + "\n</ul>\n</section>"
@@ -150,7 +156,7 @@ def main():
         links.append(("earlier", "Earlier"))
     if sections:
         links.append((slug(sections[0][0]), "Projects and skills"))
-    fill = {"NAV": "\n".join(f'<a href="#{a}">{text(b)}</a>' for a, b in links), "INTRO": intro(head), "SLIDE": slide(),
+    fill = {"NAV": "\n".join(f'<a href="#{a}">{text(b)}</a>' for a, b in links), "INTRO": intro(head), "SLIDE": slide(), "TOKENS": asset("tokens.css"), "OGIMAGE": asset("og.png"),
             "BODY": "\n".join([job(j, i) for i, j in enumerate(jobs)] + ([earlier(early)] if early else []) + [more(*s) for s in sections])}
     page = (ROOT / "scripts" / "resume.template.html").read_text(encoding="utf-8")
     OUT.write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: fill[m[1]], page), encoding="utf-8")

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Siddharth Shah</title>
-<meta name="description" content="Siddharth Shah builds products and the partnerships that make them pay. Eighteen years across customer success, partnerships and product, the last decade in adtech. Also runs Upward Ventures.">
+<title>Siddharth Shah · Partner success and solutions engineering</title>
+<meta name="description" content="Partner success and solutions engineering leader with a background in product and partnerships. Eighteen years across customer success, partnerships and product, the last decade in adtech.">
 <link rel="canonical" href="https://siddharthshah.me/">
-<meta property="og:title" content="Siddharth Shah">
-<meta property="og:description" content="Products and the partnerships that make them pay. Eighteen years across customer success, partnerships and product, the last decade in adtech. Also runs Upward Ventures.">
+<meta property="og:title" content="Siddharth Shah · Partner success and solutions engineering">
+<meta property="og:description" content="Partner success and solutions engineering leader with a background in product and partnerships. Eighteen years across customer success, partnerships and product, the last decade in adtech.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://siddharthshah.me/">
-<meta property="og:image" content="https://siddharthshah.me/brand/og.png?v=6">
+<meta property="og:image" content="https://siddharthshah.me/brand/og.png?v=b9e40760b5">
 <meta property="og:image:alt" content="Siddharth Shah: I build products and the partnerships that make them pay.">
 <meta property="og:site_name" content="Siddharth Shah">
 <meta property="og:image:width" content="1200">
@@ -18,15 +18,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@bigsidd">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FFFFFF" id="tc">
+<meta name="theme-color" content="#EEF1F5" id="tc">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/brand/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&amp;family=Geist+Mono:wght@500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..800&amp;display=swap">
 <script>(function(){var r=document.documentElement,m='auto';try{m=localStorage.getItem('mode')||'auto'}catch(e){}var h=new Date().getHours();r.dataset.mode=m;r.dataset.theme=(m==='dark'||(m!=='light'&&(h<7||h>=19)))?'dark':'light'})()</script>
+<link rel="stylesheet" href="/brand/tokens.css?v=f68c4f67d5">
 <!-- slide -->
 <style>
 /* home to projects or resume and back: the whole page slides, and each card keeps still inside it */
@@ -110,10 +111,6 @@
 </script>
 <!-- /slide -->
 <style>
-/* Colours: light and dark sets. Auto mode picks by the visitor's local time (light 7 AM–7 PM); the toggle overrides and is remembered. */
-:root{--bg:#FFFFFF;--ink:#121316;--muted:#5A5D62;--accent:#8A5A00;--hair:rgba(18,19,22,.16);color-scheme:light;
-  --display:"Schibsted Grotesk",system-ui,sans-serif;--body:"Schibsted Grotesk","Segoe UI",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
-:root[data-theme="dark"]{--bg:#111214;--ink:#EDEDEB;--muted:#A3A5A8;--accent:#E5A24B;--hair:rgba(237,237,235,.18);color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg)}
 body{font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -122,41 +119,39 @@ a{color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .fade,.fade *{transition:background-color .45s ease,color .45s ease,border-color .45s ease,text-decoration-color .45s ease}
 
-.page{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:28px 24px}
-.card{position:relative;width:100%;max-width:800px;display:grid;grid-template-columns:184px minmax(0,1fr);gap:44px;align-items:start;padding:8px 0 32px;border-bottom:1px solid var(--hair)}
-.photo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;margin-top:46px;transition:filter .6s ease}
+.page{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:28px var(--pad)}
+.card{position:relative;width:100%;max-width:800px;display:grid;grid-template-columns:184px minmax(0,1fr);gap:44px;align-items:start;padding:8px 0}
+.photo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--r);margin-top:34px;transition:filter .6s ease}
 :root[data-theme="dark"] .photo{filter:brightness(.9) contrast(1.04) saturate(.9)}
 
-.label{margin:0 0 12px;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);display:flex;flex-wrap:wrap;gap:2px 0;line-height:1.3;min-height:calc(2.6em + 2px)}
+.label{margin:0 0 14px;font-weight:600;font-size:14px;line-height:1.4;color:var(--accent)}
 .when{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
-.label .wx,.label .night{display:block;flex-basis:100%;color:var(--muted)}
-.label .wx:empty,.label .night:empty{display:none}
+.label :is(.wx,.night):not(:empty)::before{content:" · "}
 .when .tm::before{content:"\00a0·\00a0"}
-h1{margin:0 0 16px;font-family:var(--display);font-weight:800;font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.03em}
+h1{margin:0 0 16px;font-weight:var(--head);font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.035em}
 .rest p{margin:0 0 10px;font-size:17px;line-height:1.6;max-width:56ch}
 .copy .lede{font-size:21px;line-height:1.4;font-weight:600}
 .copy p a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
 .ask{margin:0;font-size:17px}.ask a{display:inline-block;padding:8px 0}
 
-.links{list-style:none;margin:12px 0 0;padding:8px 0 0;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;font-family:var(--mono);font-weight:500;font-size:15px}
+.links{list-style:none;margin:14px 0 0;padding:8px 0 0;display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
 .links a{display:inline-flex;align-items:center;gap:7px;min-height:44px;text-decoration:none}
-.links .ar{color:var(--accent);transition:transform .2s ease}
-.links a .t{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;padding-bottom:3px;transition:background-size .25s ease}
-.links a:hover .t,.links a:focus-visible .t{background-size:100% 2px}
+.links .go{padding:0 20px;min-height:46px;border-radius:12px;background:var(--btn2);transition:background-color .2s ease}
+.links .first{background:var(--btn);color:var(--on-btn)}
+.links .go:hover{background:color-mix(in srgb,var(--btn2) 88%,var(--ink))}
+.links .first:hover{background:color-mix(in srgb,var(--btn) 88%,var(--ink))}
+.links .ar{transition:transform .2s ease}
 .links a:hover .ar,.links a:focus-visible .ar{transform:translateX(3px)}
-.ask .ok{margin-left:10px;font-family:var(--mono);font-weight:500;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);opacity:0;transition:opacity .2s ease}
+.ask .ok{margin-left:10px;font-weight:600;font-size:14px;color:var(--accent);opacity:0;transition:opacity .2s ease}
 .ask .ok.on{opacity:1}
 .when .tm i{display:inline-block;font-style:normal}
-/* lamp: on a mouse, the paper's dot grain shows in a soft amber pool around the pointer, like the lamps behind the portrait */
+/* lamp: on a mouse, a soft blue light follows the pointer behind the card */
 .lamp{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease;--x:50%;--y:40%}
 .lamp.on{opacity:1}
-.lamp::before,.lamp::after{content:"";position:absolute;inset:0}
-.lamp::before{background:radial-gradient(circle 280px at var(--x) var(--y),color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%)}
-.lamp::after{background-image:radial-gradient(circle,var(--accent) .9px,transparent 1.3px);background-size:16px 16px;opacity:.45;-webkit-mask-image:radial-gradient(circle 200px at var(--x) var(--y),#000,transparent 75%);mask-image:radial-gradient(circle 200px at var(--x) var(--y),#000,transparent 75%)}
+.lamp::before{content:"";position:absolute;inset:0;background:radial-gradient(circle 280px at var(--x) var(--y),color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%)}
 .page{position:relative;z-index:1}
-.links .first{font-weight:600}
 .links .sep{flex:1}
-.links .soc a{min-width:44px;justify-content:center}
+.links .soc a{min-width:40px;justify-content:center}
 .links .soc svg{width:20px;height:20px;fill:currentColor}
 .links .soc a:hover svg{color:var(--accent)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -167,13 +162,13 @@ h1{margin:0 0 16px;font-family:var(--display);font-weight:800;font-size:clamp(40
 .mode svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 
 @media (max-width:640px){
-  .page{padding:20px 18px;place-items:start stretch}
+  .page{padding:20px var(--pad);place-items:start stretch}
   .card{grid-template-columns:104px 1fr;gap:10px 16px;padding:8px 0 12px}
   .card>picture{grid-column:1;grid-row:1}
   .photo{margin-top:0}
   .copy{display:contents}
-  .label{grid-column:2;grid-row:1;align-self:center;margin:0;padding-right:36px;font-size:11.5px;flex-direction:column;min-height:0}
-  .photo{outline-offset:3px}
+  .label{grid-column:2;grid-row:1;align-self:center;margin:0;padding-right:36px;font-size:13px}
+  .label :is(.wx,.night){display:block}.label :is(.wx,.night):not(:empty)::before{content:none}
   .when .tm::before{content:none}
   .when{display:flex;flex-direction:column}
   .rest{grid-column:1/-1}
@@ -182,21 +177,37 @@ h1{margin:0 0 16px;font-family:var(--display);font-weight:800;font-size:clamp(40
   .rest p{font-size:15px;line-height:1.45;margin:0 0 6px}
   .rest .lede{font-size:17.5px;line-height:1.3}
   .ask{font-size:15.5px}.ask a{padding:4px 0}
-  .links{gap:0 8px;font-size:12.5px;margin-top:6px;padding-top:4px}
-  .links a{min-height:40px}
+  .links{gap:6px;font-size:15px}
+  .links .go{padding:0 15px;min-height:44px}
+  .links .ar{display:none}
 }
-@media (min-width:641px){.rest{grid-column:2}}
+@media (min-width:641px){
+  .rest{grid-column:2}
+  /* the card is a real one: a white panel on the grey page */
+  .card{max-width:900px;padding:48px 48px 38px;border-radius:28px;background:var(--surf);box-shadow:0 1px 2px rgba(14,20,32,.06),0 24px 60px rgba(14,20,32,.08)}
+  .mode{top:26px;right:26px}
+}
+@media (min-width:641px) and (max-width:899px){
+  .card{grid-template-columns:150px minmax(0,1fr);gap:32px;padding:38px 36px 30px}
+  .links{flex-wrap:wrap}.links .ar{display:none}
+}
+@media (min-width:900px) and (min-height:700px){
+  .card{max-width:1010px;grid-template-columns:232px minmax(0,1fr);gap:52px}
+  h1{font-size:72px}
+  .copy .lede{font-size:24px;line-height:1.3}
+  .rest p:not(.lede):not(.ask){font-size:18px}
+}
 /* The time line opens your own time on a tap: give it a 44px hit area without moving the layout. */
 .when{padding:12px 0;margin:-12px 0}
 /* Smallest phones (320 wide): keep the card to one screen and the links row on one line. */
 @media (max-width:359px){
-  .page{padding:14px 14px}
+  .page{padding:14px var(--pad)}
   .card{grid-template-columns:84px 1fr;gap:8px 12px}
   h1{font-size:30px}
   .rest .lede{font-size:16.5px}
   .rest p{font-size:14.5px;line-height:1.42}
-  .links{gap:0 6px;font-size:12px}
-  .links .soc a{min-width:36px}
+  .links .go{padding:0 12px}
+  .links .soc a{min-width:30px}
 }
 /* Big monitors: the card scales up with the screen instead of shrinking into it. */
 @media (min-width:1600px) and (min-height:820px){.card{zoom:1.15}}
@@ -213,12 +224,12 @@ h1{margin:0 0 16px;font-family:var(--display);font-weight:800;font-size:clamp(40
   .when .tm i.roll{animation:roll .45s cubic-bezier(.2,.7,.2,1) both}
   @keyframes roll{from{opacity:0;transform:translateY(.7em)}to{opacity:1;transform:none}}
   /* golden hour: once, a band of warm light passes across the name */
-  h1.sweep{width:fit-content;background:linear-gradient(100deg,var(--ink) 42%,var(--accent) 50%,var(--ink) 58%) 100% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 1.8s ease-in-out both}
+  h1.sweep{width:fit-content;background:linear-gradient(100deg,var(--ink) 42%,#F2A31B 50%,var(--ink) 58%) 100% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 1.8s ease-in-out both}
   @keyframes sweep{to{background-position:0 0}}
 }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Siddharth Shah","url":"https://siddharthshah.me/","email":"hello@siddharthshah.me","image":"https://siddharthshah.me/brand/siddharth.jpg","description":"Builds products and the partnerships that make them pay. Eighteen years across customer success, partnerships and product, the last decade in adtech.","address":{"@type":"PostalAddress","addressLocality":"Los Angeles","addressRegion":"CA","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/iamsiddharthshah","https://github.com/bigsidd","https://x.com/bigsidd"]}
+{"@context":"https://schema.org","@type":"Person","name":"Siddharth Shah","jobTitle":"Partner success and solutions engineering leader","url":"https://siddharthshah.me/","email":"hello@siddharthshah.me","image":"https://siddharthshah.me/brand/siddharth.jpg","description":"Builds products and the partnerships that make them pay. Eighteen years across customer success, partnerships and product, the last decade in adtech.","address":{"@type":"PostalAddress","addressLocality":"Los Angeles","addressRegion":"CA","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/iamsiddharthshah","https://github.com/bigsidd","https://x.com/bigsidd"]}
 </script>
 </head>
 <body>
@@ -236,8 +247,8 @@ h1{margin:0 0 16px;font-family:var(--display);font-weight:800;font-size:clamp(40
 <p>I make my own demos, tools and automations with AI agents. Through <a href="https://upwardvx.com">Upward Ventures</a> I also take on fractional work with small&nbsp;teams.</p>
 <p class="ask"><a id="mail" href="mailto:hello@siddharthshah.me" title="Click to copy the address">hello@siddharthshah.me</a><span class="ok" id="ok" aria-live="polite"></span></p>
 <ul class="links">
-<li><a class="first" href="/projects/"><span class="t">Projects</span><span class="ar" aria-hidden="true">→</span></a></li>
-<li><a href="/resume/"><span class="t">Resume</span><span class="ar" aria-hidden="true">→</span></a></li>
+<li><a class="go first" href="/projects/"><span class="t">Projects</span><span class="ar" aria-hidden="true">→</span></a></li>
+<li><a class="go" href="/resume/"><span class="t">Resume</span><span class="ar" aria-hidden="true">→</span></a></li>
 <li class="sep" aria-hidden="true"></li>
 <li class="soc"><a href="https://www.linkedin.com/in/iamsiddharthshah" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 2h15A2.5 2.5 0 0 1 22 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 19.5v-15A2.5 2.5 0 0 1 4.5 2Zm1.7 7.6V18h2.7V9.6H6.2Zm1.35-4.2a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1ZM10.6 9.6V18h2.7v-4.3c0-1.2.3-2.2 1.7-2.2 1.3 0 1.4 1.1 1.4 2.3V18h2.7v-4.9c0-2.4-.5-3.7-3.1-3.7-1.3 0-2.2.7-2.6 1.4V9.6h-2.8Z"/></svg><span class="sr">LinkedIn</span></a></li>
 <li class="soc"><a href="https://github.com/bigsidd" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="sr">GitHub</span></a></li>
@@ -282,11 +293,11 @@ const two=(a,b,roll)=>{if(key===a+b)return;key=a+b;when.innerHTML='';const x=doc
 /* golden hour: the first time the page sees golden hour, a band of warm light passes once across the name. It waits until the city is known, so it never plays while I'm away */
 const name=document.querySelector('h1');let swept=false;
 const sweep=()=>{if(swept||RM.matches||document.hidden)return;swept=true;setTimeout(()=>{name.classList.add('sweep');setTimeout(()=>name.classList.remove('sweep'),1900)},body.classList.contains('enter')?1000:0)};
-/* favicon: a clock set to my hour in the card's colours (day / golden / night), redrawn on the minute */
+/* favicon: a clock set to my hour in the site's colours (day / golden / night), redrawn on the minute */
 const fc=document.createElement('canvas');fc.width=fc.height=32;const fx=fc.getContext&&fc.getContext('2d');let sig='',icon=null;
-const fav=(h,st)=>{const s=st+Math.round(h*12);if(!fx||s===sig)return;sig=s;const c=fx,n=st==='night',ink=n?'#EDEDEB':'#121316',ground=n?'#111214':'#FFFFFF',fg=st==='gold'?'#8A5A00':ink,a=h%12/6*Math.PI-Math.PI/2;
-c.clearRect(0,0,32,32);c.beginPath();c.arc(16,16,15.5,0,7);c.fillStyle=ground;c.fill();c.strokeStyle=fg;c.lineWidth=2.4;c.beginPath();c.arc(16,16,14,0,7);c.stroke();
-c.lineCap='square';c.lineWidth=3;c.beginPath();c.moveTo(16,16);c.lineTo(16+Math.cos(a)*8.2,16+Math.sin(a)*8.2);c.stroke();c.beginPath();c.arc(16,16,2.1,0,7);c.fillStyle=fg;c.fill();
+const fav=(h,st)=>{const s=st+Math.round(h*12);if(!fx||s===sig)return;sig=s;const c=fx,[ground,fg]={day:['#0B57D0','#FFFFFF'],gold:['#F7B23B','#0E1420'],night:['#0D1118','#7FB0FF']}[st],a=h%12/6*Math.PI-Math.PI/2;
+c.clearRect(0,0,32,32);c.beginPath();c.arc(16,16,16,0,7);c.fillStyle=ground;c.fill();c.strokeStyle=fg;c.lineWidth=2.4;c.beginPath();c.arc(16,16,11.5,0,7);c.stroke();
+c.lineCap='round';c.lineWidth=3;c.beginPath();c.moveTo(16,16);c.lineTo(16+Math.cos(a)*6.5,16+Math.sin(a)*6.5);c.stroke();c.beginPath();c.arc(16,16,2.1,0,7);c.fillStyle=fg;c.fill();
 if(!icon){document.querySelectorAll('link[rel="icon"]').forEach(x=>x.remove());icon=document.createElement('link');icon.rel='icon';icon.type='image/png';icon.setAttribute('sizes','32x32');document.head.append(icon)}icon.href=fc.toDataURL('image/png')};
 const draw=re=>{const now=new Date(),h=+hr.format(now),g=home&&sun(+now)>=0,nt=h>=22||h<7;
 fav((((Math.floor(now/6e4)+off(LA,now))%1440+1440)%1440)/60,g?'gold':nt?'night':'day');

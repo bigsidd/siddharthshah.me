@@ -119,6 +119,6 @@ head = top("os", "Written rules", "os", f"How I decide what to build, as {word(l
            [("My part", "Wrote the rules and the test cases"),
             ("See it", f'<a class="txt" href="{GITHUB}" target="_blank" rel="noopener">Source on GitHub</a>')], cover(by_key["os"]))
 page("/os/", "How I decide what to build · Siddharth Shah",
-     f"{word(len(rules)).capitalize()} rules Siddharth Shah uses to decide what's worth building, with seven requests and the call on each.",
+     f"{word(len(rules)).capitalize()} rules Siddharth Shah uses to decide what's worth building, with seven test requests and the call on each.",
      "Projects", head + "\n" + body + "\n" + end_nav("os") + "\n" + next_card("os"), script("os.js"), og_title="How I decide what to build")
 print(f"{len(rules)} rules, {len(cases)} test cases checked")

@@ -100,9 +100,9 @@ def page(path, title, description, current, body, scripts="", robots="", og_titl
     fill = {
         "TITLE": esc(title), "OG_TITLE": esc(og_title or title), "DESCRIPTION": esc(description), "URL": SITE + path,
         "ROBOTS": f'\n<meta name="robots" content="{robots}">' if robots else "",
-        "SLIDE": slide(), "CARDS_CSS": asset("cards.css"), "SITE_CSS": asset("site.css"),
+        "SLIDE": slide(), "OG_IMAGE": asset("og.png"), "TOKENS_CSS": asset("tokens.css"), "CARDS_CSS": asset("cards.css"), "SITE_CSS": asset("site.css"),
         "NAV": nav("/", "Siddharth Shah") + nav("/projects/", "Projects") + nav("/resume/", "Resume"),
         "BODY": body, "SCRIPTS": script("page.js") + scripts,
     }
     out = re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: fill[m.group(1)], shell)
-    write(PUBLIC / path.strip("/") / "index.html", out + ("" if out.endswith("\n") else "\n"))
+    write(PUBLIC / path.strip("/") / ("" if path.endswith(".html") else "index.html"), out + ("" if out.endswith("\n") else "\n"))

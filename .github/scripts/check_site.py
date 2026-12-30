@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail when a page in public/ links to a local file or anchor that doesn't exist, or to an old version of a stylesheet, or carries an old script."""
+"""Fail when a page in public/ links to a local file or anchor that doesn't exist, or to an old version of a stylesheet or the preview image, or carries an old script."""
 import hashlib
 import pathlib
 import sys
@@ -8,15 +8,19 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = pathlib.Path("public").resolve()
 SCRIPTS = {"os.js": ["os/index.html"], "page.js": ["os/index.html"], "slide.js": ["index.html", "os/index.html", "resume/index.html"]}
+SITE = "https://siddharthshah.me"
 LINK_ATTRS = {"href", "src", "poster"}
 
 
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.links, self.ids = [], set()
+        self.links, self.ids, self.preview = [], set(), ""
 
     def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get("property") == "og:image":
+            self.preview = a.get("content") or ""
         for name, value in attrs:
             if value is None:
                 continue
@@ -52,7 +56,9 @@ def main():
     parsed = {page: parse(page) for page in pages}
     problems = []
     for page, data in parsed.items():
-        for link in data.links:
+        if not data.preview.startswith(SITE + "/"):
+            problems.append(f"{page.relative_to(ROOT)}: no link preview image on this site")
+        for link in [*data.links, data.preview.removeprefix(SITE)]:
             parts = urlsplit(link)
             if parts.scheme or parts.netloc or not (parts.path or parts.fragment):
                 continue

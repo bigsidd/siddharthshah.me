@@ -44,6 +44,10 @@ class BuildResume(unittest.TestCase):
         with self.assertRaises(SystemExit):
             build.earlier([("Old Co", "Clerk", "2011 – 2014")])
 
+    def test_project_names_link_to_their_pages(self):
+        page = build.more("Projects", ["**Products and tools** | Scout, MoMoney, Scouting | siddharthshah.me/projects"])
+        self.assertIn('<a class="u" href="/projects/scout/">Scout</a>, <a class="u" href="/projects/momoney/">MoMoney</a>, Scouting', page)
+
     def test_the_page_carries_the_current_slide(self):
         self.assertIn(build.slide(), build.OUT.read_text(encoding="utf-8"))
 

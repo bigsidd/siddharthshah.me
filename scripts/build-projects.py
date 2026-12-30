@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write public/projects/index.html from projects.json, and the slide on the homepage.
+"""Write public/projects/index.html from projects.json, public/404.html, and the shared parts of the homepage.
 
     python3 scripts/build-projects.py
 
@@ -21,7 +21,7 @@ public/brand/cards.css, with any JPEG beside it.
 import json
 import re
 
-from kit import PUBLIC, ROOT, colours, copy_covers, cover, esc, external, face, go, page, projects, script, slide, write
+from kit import PUBLIC, ROOT, asset, colours, copy_covers, cover, esc, external, face, go, page, projects, script, slide, write
 
 MAX_LINE_WORDS = 20
 MAX_TAG_WORDS = 7
@@ -51,12 +51,20 @@ for p in projects:
 copy_covers()
 body = (ROOT / "scripts" / "projects.template.html").read_text(encoding="utf-8").strip()
 body = body.replace("{{HAND}}", "".join(hand)).replace("{{OPEN}}", "\n".join(opened))
-page("/projects/", "From the lab · Siddharth Shah",
+page("/projects/", "Projects · Siddharth Shah",
      "Products Siddharth Shah works on with others, and tools made along the way: MoMoney, WiWo, High Leverage Research, Midwatch, Scout, Monday Move and os.",
      "Projects", body, script("lamp.js") + "\n" + script("deck.js"), og_title="From the lab")
 
-# the homepage is written by hand, apart from the slide between these markers
+page("/404.html", "Page not found · Siddharth Shah", "This page doesn’t exist.", "",
+     '<header class="top"><h1>This page doesn’t exist</h1><p class="lede">The link may be old, or the address may have a typo.</p></header>\n'
+     '<nav class="end left" aria-label="Pages"><a class="m" href="/"><span>Home</span></a><a class="m" href="/projects/"><span>Projects</span></a>'
+     '<a class="m" href="/resume/"><span>Resume</span></a><a class="m" href="mailto:hello@siddharthshah.me"><span>Email me</span></a></nav>', robots="noindex")
+
+# the homepage is written by hand, apart from the slide between these markers and the versions of its shared files
 home = PUBLIC / "index.html"
 text, n = re.subn(r"(<!-- slide -->).*?(<!-- /slide -->)", lambda m: f"{m[1]}\n{slide()}\n{m[2]}", home.read_text(encoding="utf-8"), flags=re.S)
 assert n == 1, "index.html needs one <!-- slide --> block"
+for name in ("tokens.css", "og.png"):
+    text, n = re.subn(rf"/brand/{re.escape(name)}(\?v=\w+)?(?=\")", asset(name), text)
+    assert n == 1, f"index.html needs one link to {name}"
 write(home, text)
