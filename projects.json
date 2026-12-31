@@ -59,7 +59,7 @@
     "name": "Monday Move",
     "tag": "Competitor news, checked weekly",
     "label": "Weekly briefing, sample data",
-    "line": "An agent that read a week of competitor news and kept only what it could prove.",
+    "line": "An agent that read a week of competitor news and dropped anything without a source and a date.",
     "href": "/projects/monday-move/",
     "ground": "#F2B632",
     "ink": "#111214",

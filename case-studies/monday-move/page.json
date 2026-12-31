@@ -1,6 +1,6 @@
 {
-  "lede": "An agent that read a week of competitor news and passed on only what it could prove.",
-  "description": "An agent that read a week of competitor news every Monday and passed on only what it could prove, with a source and a date behind each item.",
+  "lede": "An agent that read a week of competitor news and passed on only what it could trace to a source and a date.",
+  "description": "An agent that read a week of competitor news every Monday and passed on only what it could trace to a source and a date.",
   "updated": "2026-12-31",
   "facts": [
     [

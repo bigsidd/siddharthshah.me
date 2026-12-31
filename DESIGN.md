@@ -179,9 +179,16 @@ An overview, read in under a minute. The build fails past 220 words.
 1. **The coloured top:** name, one sentence, two or three facts (role, status, team) and one picture, the most interesting true thing about the project.
 2. **The story:** two to four short paragraphs without headings. What it is, what Sidd did, and one decision or lesson.
 3. **At most one more picture,** only if the story needs it.
-4. **Links,** then the next card.
+4. **Links or store badges,** then the next card.
 
 Leave out feature lists, process, code samples and "who did what" sections. Pages share the top and the end; the story in between follows the project, so no two should read the same.
+
+### Store badges
+For an app anyone can get, at the end of its story, under one line that says what the visitor will see. They come after the work because the page is about Sidd's part, not downloads.
+
+- Use the stores' own black artwork, in light and dark: `app-store.svg` and `google-play.png`. App Store first.
+- Both show 44px tall with 12px between them, in one row from 320px wide. Never recolour, crop, redraw or animate them, and never put them in the coloured top.
+- One pair a page, with the trademark line under it. They don't count as the blue button.
 
 ### os
 Three requests, one for each answer, then every rule in one line, with the picked one open beside the list. Reasons and examples stay on GitHub.
