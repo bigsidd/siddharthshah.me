@@ -10,7 +10,7 @@ slug is the project's key in projects.json. page.json fields:
   updated      YYYY-MM-DD, the page's sitemap lastmod
   facts        two or three [label, value] pairs
   figure       the caption of the first figure in body.html, which fills the coloured top
-  stores       optional, for an app anyone can get: app (its name), label, apple and google (links)
+  store        optional, for an app anyone can get: app (its name), label and apple (its App Store link)
 
 body.html is the page in order: the figure for the coloured top, then the words (class "story")
 with at most one more picture. "{{img:name.jpg}}" becomes the image's src, width and
@@ -23,7 +23,7 @@ import re
 import shutil
 import struct
 
-from kit import PUBLIC, ROOT, by_key, end_nav, esc, next_card, page, stores, top, write
+from kit import PUBLIC, ROOT, by_key, end_nav, esc, next_card, page, store, top, write
 
 SRC = ROOT / "case-studies"
 MAX_WORDS = 220
@@ -71,7 +71,7 @@ for folder in sorted(p for p in SRC.glob("*") if p.is_dir()):
     page(url, f"{project['name']} · Siddharth Shah", meta["description"], "Projects",
          top(slug, project["label"], project["name"], meta["lede"], meta["facts"], figure.strip())
          + f'\n<p class="cap">{esc(meta["figure"])}</p>\n' + rest.strip() + "\n"
-         + (stores(meta["stores"]) + "\n" if meta.get("stores") else "") + end_nav(project["name"]) + "\n" + next_card(slug),
+         + (store(meta["store"]) + "\n" if meta.get("store") else "") + end_nav(project["name"]) + "\n" + next_card(slug),
          og_title=project["name"])
     lastmods[url] = meta["updated"]
 

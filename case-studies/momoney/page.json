@@ -16,11 +16,10 @@
       "A cofounder, a games engineer and a designer"
     ]
   ],
-  "figure": "Our own puzzle game, from its Google Play listing.",
-  "stores": {
+  "figure": "Our own puzzle game, from its store listing.",
+  "store": {
     "app": "Target Shooting Quick",
     "label": "See the offers in our shooting game, Target Shooting Quick.",
-    "apple": "https://apps.apple.com/us/app/target-shooting-quick/id6780549295",
-    "google": "https://play.google.com/store/apps/details?id=com.targetshooting.android"
+    "apple": "https://apps.apple.com/us/app/target-shooting-quick/id6780549295"
   }
 }

@@ -78,15 +78,11 @@ def next_card(key):
             f'<h2>{esc(p["name"])}</h2><p class="sub">{esc(p["tag"])}</p>{go(p)}</div><span class="cd" aria-hidden="true">{face(p)}</span></a>')
 
 
-def stores(s):
-    """The official App Store and Google Play badges, Apple's first, for an app anyone can get."""
-    def badge(store, url, img, size, alt):
-        return (f'<a class="{store}" href="{esc(url)}" target="_blank" rel="noopener">'
-                f'<img src="{asset(img)}" {size} alt="{esc(alt)}"></a>')
-    return (f'<div class="stores"><p>{esc(s["label"])}</p><div>'
-            + badge("as", s["apple"], "app-store.svg", 'width="120" height="40"', f'Download {s["app"]} on the App Store')
-            + badge("gp", s["google"], "google-play.png", 'width="646" height="250"', f'Get {s["app"]} on Google Play')
-            + "</div><small>Apple, the Apple logo and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</small></div>")
+def store(s):
+    """The official App Store badge, for an app anyone can get."""
+    return (f'<div class="store"><p>{esc(s["label"])}</p>'
+            f'<a href="{esc(s["apple"])}" target="_blank" rel="noopener"><img src="{asset("app-store.svg")}" width="120" height="40" alt="Download {esc(s["app"])} on the App Store"></a>'
+            "<small>Apple, the Apple logo and App Store are trademarks of Apple Inc.</small></div>")
 
 
 def end_nav(name):

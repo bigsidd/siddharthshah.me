@@ -179,18 +179,18 @@ An overview, read in under a minute. The build fails past 220 words.
 1. **The coloured top:** name, one sentence, two or three facts (role, status, team) and one picture, the most interesting true thing about the project.
 2. **The story:** three to five short paragraphs without headings, told in the order it happened. What it is. What got in the way. What Sidd did about it, by hand where that's true. What came of it, or what isn't known yet.
 3. **At most one more picture,** only if the story needs it.
-4. **Links or store badges,** then the next card.
+4. **Links or the App Store badge,** then the next card.
 
 The story turns on one real problem: a rejection, a hard question, messy news. Sidd's work appears as the answer to it, never as a list of duties. Name the thing he made ("a crate that drops into the scene"), not the skill. A setback stays in when the next sentence says what it led to. Check before publishing: could a reader who stops after the top and one paragraph still say what Sidd did?
 
 Leave out feature lists, process, code samples and "who did what" sections. Pages share the top and the end; the story in between follows the project, so no two should read the same.
 
-### Store badges
-For an app anyone can get, at the end of its story, under one line that says what the visitor will see. They come after the work because the page is about Sidd's part, not downloads.
+### App Store badge
+For an app anyone can get, at the end of its story, under one line that says what the visitor will see. It comes after the work because the page is about Sidd's part, not downloads.
 
-- Use the stores' own black artwork, in light and dark: `app-store.svg` and `google-play.png`. App Store first.
-- Both show 44px tall with 12px between them, in one row from 320px wide. Never recolour, crop, redraw or animate them, and never put them in the coloured top.
-- One pair a page, with the trademark line under it. They don't count as the blue button.
+- Use Apple's own black artwork, `app-store.svg`, 44px tall in light and dark. Never recolour, crop, redraw or animate it, and never put it in the coloured top.
+- One a page, with the trademark line under it. It doesn't count as the blue button.
+- App Store only. Don't link the Google Play listings.
 
 ### os
 Three requests, one for each answer, then every rule in one line, with the picked one open beside the list. Reasons and examples stay on GitHub.

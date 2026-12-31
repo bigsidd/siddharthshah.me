@@ -17,10 +17,9 @@
     ]
   ],
   "figure": "An offer, then the same offer saved. From the product site and the App Store.",
-  "stores": {
+  "store": {
     "app": "WiWo",
     "label": "Try WiWo on your phone.",
-    "apple": "https://apps.apple.com/us/app/wiwo-walk-in-walk-out-moments/id6758921440",
-    "google": "https://play.google.com/store/apps/details?id=com.perkswallet.wiwo.android"
+    "apple": "https://apps.apple.com/us/app/wiwo-walk-in-walk-out-moments/id6758921440"
   }
 }
