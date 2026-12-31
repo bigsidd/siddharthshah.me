@@ -145,7 +145,7 @@ Something moves only when the visitor or Sidd's clock moves it. No loops, idle m
 - One idea a paragraph. Cut whatever the picture already shows.
 - Say plainly when something is unfinished: "still being tested", "in preview", "being built".
 - Credit other people in a sentence, by role.
-- At most one number or finding on a page, and only one Sidd can defend. No number is fine.
+- At most one result number on a page, and only one Sidd can defend. No number is fine.
 - One caption says where a picture is from, and says so when its data is invented.
 - No superlatives, slogans, rules of three, "not just X but Y", or tidy closing lines. If a sentence would fit any product, cut it.
 - Links name where they go.
@@ -177,9 +177,11 @@ Headed "From the lab". A hand of cards from 901px wide, with the picked one open
 An overview, read in under a minute. The build fails past 220 words.
 
 1. **The coloured top:** name, one sentence, two or three facts (role, status, team) and one picture, the most interesting true thing about the project.
-2. **The story:** two to four short paragraphs without headings. What it is, what Sidd did, and one decision or lesson.
+2. **The story:** three to five short paragraphs without headings, told in the order it happened. What it is. What got in the way. What Sidd did about it, by hand where that's true. What came of it, or what isn't known yet.
 3. **At most one more picture,** only if the story needs it.
 4. **Links or store badges,** then the next card.
+
+The story turns on one real problem: a rejection, a hard question, messy news. Sidd's work appears as the answer to it, never as a list of duties. Name the thing he made ("a crate that drops into the scene"), not the skill. A setback stays in when the next sentence says what it led to. Check before publishing: could a reader who stops after the top and one paragraph still say what Sidd did?
 
 Leave out feature lists, process, code samples and "who did what" sections. Pages share the top and the end; the story in between follows the project, so no two should read the same.
 
