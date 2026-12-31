@@ -145,7 +145,7 @@ def main():
     if early:
         links.append(("earlier", "Earlier"))
     if sections:
-        links.append((slug(sections[0][0]), "Projects and skills"))
+        links.append((slug(sections[0][0]), "Skills and projects"))
     fill = {"NAV": "\n".join(f'<a href="#{a}">{text(b)}</a>' for a, b in links), "INTRO": intro(head), "SLIDE": slide(), "TOKENS": asset("tokens.css"), "OGIMAGE": asset("og.png"),
             "BODY": "\n".join([job(j, i) for i, j in enumerate(jobs)] + ([earlier(early)] if early else []) + [more(*s) for s in sections])}
     page = (ROOT / "scripts" / "resume.template.html").read_text(encoding="utf-8")
