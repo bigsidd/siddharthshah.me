@@ -17,9 +17,10 @@
     ]
   ],
   "figure": "Our own puzzle game, from its store listing.",
-  "store": {
+  "stores": {
     "app": "Target Shooting Quick",
     "label": "See the offers in our shooting game, Target Shooting Quick.",
-    "apple": "https://apps.apple.com/us/app/target-shooting-quick/id6780549295"
+    "apple": "https://apps.apple.com/us/app/target-shooting-quick/id6780549295",
+    "google": "https://play.google.com/store/apps/details?id=com.targetshooting.android"
   }
 }
