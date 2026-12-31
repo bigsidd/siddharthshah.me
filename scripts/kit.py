@@ -78,6 +78,17 @@ def next_card(key):
             f'<h2>{esc(p["name"])}</h2><p class="sub">{esc(p["tag"])}</p>{go(p)}</div><span class="cd" aria-hidden="true">{face(p)}</span></a>')
 
 
+def stores(s):
+    """The official App Store and Google Play badges, Apple's first, for an app anyone can get."""
+    def badge(store, url, img, size, alt):
+        return (f'<a class="{store}" href="{esc(url)}" target="_blank" rel="noopener">'
+                f'<img src="{asset(img)}" {size} alt="{esc(alt)}"></a>')
+    return (f'<div class="stores"><p>{esc(s["label"])}</p><div>'
+            + badge("as", s["apple"], "app-store.svg", 'width="120" height="40"', f'Download {s["app"]} on the App Store')
+            + badge("gp", s["google"], "google-play.png", 'width="646" height="250"', f'Get {s["app"]} on Google Play')
+            + "</div><small>Apple, the Apple logo and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</small></div>")
+
+
 def end_nav(name):
     return ('<nav class="end" aria-label="More"><a class="m back" href="/projects/"><i aria-hidden="true">←</i><span>All projects</span></a>'
             f'<a class="m" href="mailto:hello@siddharthshah.me?subject={name.replace(" ", "%20")}"><span>Ask me about {esc(name)}</span></a></nav>')
@@ -100,9 +111,9 @@ def page(path, title, description, current, body, scripts="", robots="", og_titl
     fill = {
         "TITLE": esc(title), "OG_TITLE": esc(og_title or title), "DESCRIPTION": esc(description), "URL": SITE + path,
         "ROBOTS": f'\n<meta name="robots" content="{robots}">' if robots else "",
-        "SLIDE": slide(), "CARDS_CSS": asset("cards.css"), "SITE_CSS": asset("site.css"),
+        "SLIDE": slide(), "OG_IMAGE": asset("og.png"), "TOKENS_CSS": asset("tokens.css"), "CARDS_CSS": asset("cards.css"), "SITE_CSS": asset("site.css"),
         "NAV": nav("/", "Siddharth Shah") + nav("/projects/", "Projects") + nav("/resume/", "Resume"),
         "BODY": body, "SCRIPTS": script("page.js") + scripts,
     }
     out = re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: fill[m.group(1)], shell)
-    write(PUBLIC / path.strip("/") / "index.html", out + ("" if out.endswith("\n") else "\n"))
+    write(PUBLIC / path.strip("/") / ("" if path.endswith(".html") else "index.html"), out + ("" if out.endswith("\n") else "\n"))

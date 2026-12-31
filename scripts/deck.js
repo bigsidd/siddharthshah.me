@@ -15,8 +15,8 @@
         sessionStorage.setItem(k, v);
       } catch (e) {}
     };
-  /* one set of cards, two decks: a hand on wider screens, a pile to swipe on phones */
-  const MQ = matchMedia('(max-width:640px)'),
+  /* one set of cards, two decks: a hand on wider screens, a pile to swipe on phones and tablets */
+  const MQ = matchMedia('(max-width:900px)'),
     pile = MQ.matches,
     box = D.querySelector(pile ? '.pl' : '.handw'),
     F = box.querySelector('.hd,.stk');
@@ -105,7 +105,7 @@
       }
       return;
     }
-    const W = Math.min(innerWidth / Z() - 56, 1040) - 26,
+    const W = Math.min(innerWidth / Z() - 56, 1180) - 26,
       p0 = O.indexOf(sel),
       g = p0 < n - 1 ? cw * 0.92 : 0,
       k = n - (g ? 2 : 1),

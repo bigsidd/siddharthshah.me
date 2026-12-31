@@ -1,0 +1,6 @@
+/* Colours, font and corners for every page, the homepage and the resume included. Change them here only, then rebuild (README.md). The rules behind them are in DESIGN.md. */
+:root{--bg:#EEF1F5;--surf:#FFFFFF;--ink:#0E1420;--muted:#526073;--accent:#0B57D0;--hair:rgba(14,20,32,.12);--btn:#0B57D0;--on-btn:#FFFFFF;--btn2:#E3E9F2;color-scheme:light;
+  --body:"Google Sans Flex","Segoe UI",system-ui,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--head:650;--r:18px;--panel:20px;--pad:24px}
+:root[data-theme="dark"]{--bg:#0D1118;--surf:#171D27;--ink:#EEF2F8;--muted:#A2AEBF;--accent:#7FB0FF;--hair:rgba(255,255,255,.12);--btn:#7FB0FF;--on-btn:#07152B;--btn2:#262F3D;color-scheme:dark}
+@media (max-width:640px){:root{--pad:18px}}
+@media (max-width:359px){:root{--pad:14px}}

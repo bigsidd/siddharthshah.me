@@ -1,11 +1,26 @@
 {
   "lede": "Brand offers a player sees after finishing a level, and can claim, save or skip.",
-  "description": "MoMoney lets a game studio show a brand offer at a natural pause. I built the tag studios test it with, the offers in our own game, the demos and more.",
-  "updated": "2026-12-28",
+  "description": "MoMoney lets a mobile game show a brand offer after you finish a level. I lead product and partnerships.",
+  "updated": "2026-12-31",
   "facts": [
-    ["Role", "Head of Product and Partnerships"],
-    ["My part", "The test tag, the offers in our game, demos, dashboard and contracts"],
-    ["Team", "A cofounder and a games engineer"]
+    [
+      "Role",
+      "Head of Product and Partnerships"
+    ],
+    [
+      "Status",
+      "Live, with three publishers signed"
+    ],
+    [
+      "Team",
+      "A cofounder, a games engineer and a designer"
+    ]
   ],
-  "figure": "One offer in three shapes, from a sample demo I built."
+  "figure": "Our own puzzle game, from its store listing.",
+  "stores": {
+    "app": "Target Shooting Quick",
+    "label": "See the offers in our shooting game, Target Shooting Quick.",
+    "apple": "https://apps.apple.com/us/app/target-shooting-quick/id6780549295",
+    "google": "https://play.google.com/store/apps/details?id=com.targetshooting.android"
+  }
 }

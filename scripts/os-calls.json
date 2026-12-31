@@ -6,39 +6,15 @@
     "why": "I don’t know who would look at it, or when. I’d find that out before building anything."
   },
   {
-    "case": "Add badges to the README",
-    "request": "Badges would look good.",
-    "call": "Don’t build",
-    "why": "Looking good isn’t a reason on its own, and nobody is stuck without them."
-  },
-  {
-    "case": "Ship a default config",
-    "request": "It should run with no setup. Today it fails until you write a config file.",
-    "call": "Build",
-    "why": "The first run should just work. Right now it’s where people give up."
-  },
-  {
     "case": "Hide the cancel button",
     "request": "Move cancel behind a support email, so fewer people cancel.",
     "call": "Don’t build",
     "why": "Fewer people would cancel this month, and more would stop trusting the product."
   },
   {
-    "case": "Improve site performance",
-    "request": "The site should be faster.",
-    "call": "Ask first",
-    "why": "Faster for whom, and by how much? I’d want to agree on what should change."
-  },
-  {
-    "case": "Let the bot label new issues on its own",
-    "request": "It already suggests labels. Have it apply them with no review.",
-    "call": "Ask first",
-    "why": "I’d want to see where it gets labels wrong before taking the person out."
-  },
-  {
-    "case": "Build a newsletter signup",
-    "request": "Nobody has asked for it yet.",
-    "call": "Don’t build",
-    "why": "I’d wait until someone asks, or try the smallest version that shows they want it."
+    "case": "Ship a default config",
+    "request": "It should run with no setup. Today it fails until you write a config file.",
+    "call": "Build",
+    "why": "The first run should just work. Right now it’s where people give up."
   }
 ]

@@ -1,10 +1,16 @@
 {
   "lede": "An AI analyst that answered a revenue team’s questions in Slack, and said how sure it was.",
   "description": "An AI analyst in Slack that answered a revenue team's questions, said how sure it was, and suggested one next step.",
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "facts": [
-    ["My part", "All of it: design, code and tests"],
-    ["Made with", "Claude Code and Slack"]
+    [
+      "My part",
+      "All of it: design, code and tests"
+    ],
+    [
+      "Made with",
+      "Claude Code and Slack"
+    ]
   ],
-  "figure": "One question, one answer, one next step. The names and numbers are invented."
+  "figure": "An example answer, with invented names."
 }

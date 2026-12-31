@@ -1,38 +1,15 @@
-<div class="ph n3" role="group" tabindex="0" aria-label="WiWo in three screens">
-<div><img {{img:wiwo-1.jpg}} alt="A phone lock screen with a WiWo message welcoming you to a store"></div>
+<div class="ph n2" role="group" tabindex="0" aria-label="WiWo in two screens">
 <div><img {{img:wiwo-2.jpg}} alt="A Circle K offer, two cans for two dollars, with buttons to learn more or save it"></div>
 <div><img {{img:wiwo-3.jpg}} alt="The saved offers page with the same Circle K offer"></div>
 </div>
 <!-- top -->
-<section class="row"><h2>The product</h2><div>
-<p>An offer is most useful when you’re standing in the store. WiWo works out when you’ve walked in, checks for an offer, and sends it to your phone. If there isn’t one, it doesn’t invent a reason to message you.</p>
-<p>It’s an app on iPhone and Android, and the engineers have built a version that other apps can include.</p>
-</div></section>
-<h2 class="sec">What I built</h2>
-<p class="lead">A tool that follows one phone through every step. When someone didn’t get an offer, each part looked fine on its own. This showed where it stopped.</p>
-<figure class="shot"><div class="frame trace"><p>One phone, one visit <span>2:14 PM</span></p><ol>
-<li>Location received<span>Strong signal</span></li>
-<li>Walked into Corner Market<span>Confirmed twice</span></li>
-<li>Asked for an offer<span>Answered</span></li>
-<li class="stop">No offer for this store<span>Stopped here</span></li>
-<li class="skip">Message sent<span>Not reached</span></li>
-<li class="skip">Message opened<span>Not reached</span></li>
-</ol></div><figcaption>Redrawn and simplified, with an invented store.</figcaption></figure>
-<div class="did">
-<div><h3>Limits on messages</h3><p>I specified a wait between messages from the same store, and the days and hours a store can send. An engineer built both.</p></div>
-<div><h3>Stores added in bulk</h3><p>I built the first import that adds many stores at once, instead of drawing each one on a map by hand.</p></div>
-<div><h3>A demo for stores</h3><p>Six screens to click through, from walking in to walking out, so a store could try the idea for itself.</p></div>
-<div><h3>App Store review</h3><p>I worked through Apple’s review of how the app uses location in the background. It went live in May 2026.</p></div>
+<div class="story">
+<p>WiWo notices when you walk into a store, checks for an offer and sends it to your phone. A cofounder built the first prototype, and I started testing it in real stores in February 2026.</p>
+<p>In April I took on product, and the first job was getting it into the app stores. Apple turned the iPhone app down, because people got stuck if location was off. I wrote up the problem, an engineer built the fix, and it was approved in May.</p>
+<p>Then came the harder question: how often should it interrupt you? I had us measure for two weeks. iPhones and Android phones behaved very differently, and where stores sit close together, one walk-in could set off two messages.</p>
 </div>
-<section class="row"><h2>The hard part</h2><div>
-<p>Deciding how often it could interrupt you. I had us measure for two weeks before changing anything. Where stores sit close together, one walk-in could set off two messages.</p>
-</div></section>
-<figure class="shot"><img class="frame" {{img:wiwo-map.jpg}} alt="A map of two neighbouring stores whose circles overlap. One person stands in the overlap and gets a welcome message from each store." loading="lazy"><figcaption>One person, one spot, two messages. The stores are invented.</figcaption></figure>
-<section class="row"><h2>What I pushed for</h2><div>
-<p><strong>Know who it’s for, in order.</strong> First the developer who adds it to their app, then the store, then the shopper. Each needs a different reason to say yes.</p>
-<p><strong>Say who it isn’t for.</strong> Some stores want to message everyone who walks past. I wrote down that they aren’t our customer.</p>
-</div></section>
-<section class="row"><h2>Who did what</h2><div>
-<p>A cofounder built the first prototype, another product lead planned the server work, and the engineers built the apps and the system behind them. I’ve led product since April 2026, now together with the cofounder.</p>
-</div></section>
-<div class="links"><a class="m" href="https://apps.apple.com/us/app/wiwo-walk-in-walk-out-moments/id6758921440" target="_blank" rel="noopener"><span>App Store</span><i aria-hidden="true">↗</i></a><a class="m" href="https://play.google.com/store/apps/details?id=com.perkswallet.wiwo.android" target="_blank" rel="noopener"><span>Google Play</span><i aria-hidden="true">↗</i></a></div>
+<figure class="shot"><img class="frame" {{img:wiwo-map.jpg}} alt="A map of two neighbouring stores whose circles overlap. One person stands in the overlap and gets a message from each store." loading="lazy"><figcaption>Two stores, one walk-in. The stores are invented.</figcaption></figure>
+<div class="story">
+<p>I set a wait between messages from the same store and the hours each store can send, and an engineer built both. I also built a tool that follows one phone from the walk-in to the message, so we can see where an offer got lost.</p>
+<p>A store that wants to message everyone who walks past isn’t our customer. I put that in our plan. I still lead product, now with that cofounder.</p>
+</div>

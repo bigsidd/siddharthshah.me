@@ -3,7 +3,7 @@
 
 Usage: python3 scripts/build-resume.py [path/to/resume.md]   (default ../resume/resume.md)
 
-The words come from resume.md, except EARLIER below; the layout comes only from the template. The PDF and Word
+The words come from resume.md, the same ones the PDF and Word files use; the layout comes only from the template. The PDF and Word
 files are still made by the resume repo. In the contact line, anything with a digit in it that isn't the
 email or LinkedIn address is left off, so a phone number never reaches the page.
 """
@@ -13,16 +13,11 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from kit import slide
+from kit import asset, external, projects, slide
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "resume" / "index.html"
-# One line for each of the first jobs. Only the page has them; the PDF and Word files list title and years.
-EARLIER = {
-    "Movoto": "Beat revenue targets by 15% managing 400+ real estate agents, and rebuilt how new agents were onboarded.",
-    "Holiday Inn": "Led 75 staff and a full P&L at a 197-room, $3.5M hotel. Cut turnover 40% and finished a $1.2M renovation on budget without closing.",
-    "Dossier Group": "Ran the fan-vote campaigns that got a client elected an NBA All-Star.",
-}
+JOBS = ("Experience", "Earlier experience")
 NOTES = re.compile(r"\s*\[(?:CONFIRM|ADD)[^\]]*\]")
 
 
@@ -31,16 +26,6 @@ def text(s):
     s = re.sub(r"(\w)'", "\\1\u2019", s)
     s = re.sub(r'"(\S)', "\u201c\\1", s).replace('"', "\u201d")
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html.escape(s, quote=False))
-
-
-def bullet(s):
-    """A result that opens in bold gets its bold words on their own line."""
-    out = text(s)
-    m = re.match(r"<strong>(.+?)(,?)</strong>(,?)", out)
-    if m and not m.group(1).endswith(":"):
-        comma = '<span class="c">,</span>' if m.group(2) or m.group(3) else ""
-        out = f'<strong class="lead">{m.group(1)}{comma}</strong> <span class="rest">{out[m.end():].strip()}</span>'
-    return f"<li>{out}</li>"
 
 
 def slug(s):
@@ -66,22 +51,21 @@ def parse(source):
     for l in lines[first:]:
         if l.startswith("## "):
             section = l[3:]
-            if section != "Experience":
+            if section not in JOBS:
                 sections.append((section, []))
-        elif section != "Experience":
+            continue
+        if section not in JOBS:
             sections[-1][1].append(l)
-        elif l.startswith("**Earlier:**"):
-            for item in l[len("**Earlier:**"):].rstrip(".").split(";"):
-                m = re.fullmatch(r"(.+?), (.+), (\d{4})\s*–\s*(\d{4})", item.strip())
-                if not m:
-                    sys.exit(f"resume.md: can't read the earlier job {item.strip()!r}; expected 'Company, Title, 2011–2014'")
-                early.append((m[1], m[2], f"{m[3]} – {m[4]}"))
-        elif l.startswith("**") and l.count(" | ") == 2:
-            jobs.append(split_role(l))
-        elif not jobs:
-            sys.exit(f"resume.md: text before the first job: {l!r}")
+            continue
+        if l.startswith("**Earlier:**"):
+            sys.exit("resume.md: the one-line '**Earlier:**' list is the old format; give those jobs their own '## Earlier experience' section")
+        group = jobs if section == "Experience" else early
+        if l.startswith("**") and l.count(" | ") == 2:
+            group.append(split_role(l))
+        elif not group:
+            sys.exit(f"resume.md: text before the first job in {section!r}: {l!r}")
         else:
-            jobs[-1]["bullets" if l.startswith("- ") else "notes"].append(l.removeprefix("- "))
+            group[-1]["bullets" if l.startswith("- ") else "notes"].append(l.removeprefix("- "))
     return head, jobs, early, sections
 
 
@@ -112,23 +96,32 @@ def job(j, i):
            f'<p class="role">{text(j["title"])}{acquired}</p>']
     out += [f'<p class="note">{text(n)}</p>' for n in j["notes"]]
     if j["bullets"]:
-        out += ["<ul>", *map(bullet, j["bullets"]), "</ul>"]
+        out += ["<ul>", *(f"<li>{text(b)}</li>" for b in j["bullets"]), "</ul>"]
     return "\n".join(out + ["</section>"])
 
 
+def years(dates):
+    """'Mar 2014 – Jul 2015' as '2014 – 2015'."""
+    return " – ".join(re.findall(r"\d{4}|Present", dates))
+
+
 def earlier(jobs):
-    """The first jobs sit behind one line that opens: the years they span, then each company, title, dates and one line."""
-    def line(company):
-        found = [v for k, v in EARLIER.items() if company.startswith(k)]
-        if len(found) != 1:
-            sys.exit(f"build-resume.py: EARLIER needs one line for {company!r}, which resume.md lists as an earlier job")
-        return text(found[0])
-    years = [y for _, _, dates in jobs for y in re.findall(r"\d{4}", dates)]
-    rows = "\n".join(f'<li><span><strong>{text(company)}</strong>, {text(title)}</span><span class="dates">{dates}</span><p>{line(company)}</p></li>'
-                     for company, title, dates in jobs)
+    """The first jobs sit behind one line that opens: the years they span, then each company, title, years and result."""
+    for j in jobs:
+        if len(j["bullets"]) != 1:
+            sys.exit(f"resume.md: {j['company']!r} is an earlier job and needs exactly one bullet, got {len(j['bullets'])}")
+    span = [y for j in jobs for y in re.findall(r"\d{4}", j["dates"])]
+    rows = "\n".join(f'<li><span><strong>{text(j["company"])}</strong>, {text(j["title"])}</span><span class="dates">{years(j["dates"])}</span><p>{text(j["bullets"][0])}</p></li>'
+                     for j in jobs)
     count = f"{len(jobs)} job" + ("" if len(jobs) == 1 else "s")
-    return (f'<section class="early" id="earlier">\n<details>\n<summary><h2>Earlier</h2><span class="dates">{min(years)} – {max(years)}</span>'
+    return (f'<section class="early" id="earlier">\n<details>\n<summary><h2>Earlier</h2><span class="dates">{min(span)} – {max(span)}</span>'
             f'<span class="n">{count}</span><i aria-hidden="true">+</i></summary>\n<ul>\n{rows}\n</ul>\n</details>\n</section>')
+
+
+def linked(s):
+    """Link each project named in the line to its page here."""
+    pages = {p["name"]: p["href"] for p in projects if not external(p)}
+    return re.sub(r"\b(" + "|".join(map(re.escape, pages)) + r")\b", lambda m: f'<a class="u" href="{pages[m[1]]}">{m[1]}</a>', s)
 
 
 def more(title, lines):
@@ -136,7 +129,10 @@ def more(title, lines):
     for l in lines:
         m = re.fullmatch(r"\*\*(.+?)\*\* \| (.+) \| siddharthshah\.me(/\S+)", l)
         if m:
-            items.append(f'<li><a class="u" href="{m[3].rstrip("/")}/">{text(m[1])}</a>: {text(m[2])}</li>')
+            name = linked(text(m[1]))
+            if "<a " not in name:
+                name = f'<a class="u" href="{m[3].rstrip("/")}/">{name}</a>'
+            items.append(f"<li>{name}: {linked(text(m[2]))}</li>")
         else:
             items += [f"<li>{text(p)}</li>" for p in l.removeprefix("- ").split(" | ")]
     return f'<section class="more" id="{slug(title)}">\n<h2>{text(title)}</h2>\n<ul>\n' + "\n".join(items) + "\n</ul>\n</section>"
@@ -149,8 +145,8 @@ def main():
     if early:
         links.append(("earlier", "Earlier"))
     if sections:
-        links.append((slug(sections[0][0]), "Projects and skills"))
-    fill = {"NAV": "\n".join(f'<a href="#{a}">{text(b)}</a>' for a, b in links), "INTRO": intro(head), "SLIDE": slide(),
+        links.append((slug(sections[0][0]), "Skills and projects"))
+    fill = {"NAV": "\n".join(f'<a href="#{a}">{text(b)}</a>' for a, b in links), "INTRO": intro(head), "SLIDE": slide(), "TOKENS": asset("tokens.css"), "OGIMAGE": asset("og.png"),
             "BODY": "\n".join([job(j, i) for i, j in enumerate(jobs)] + ([earlier(early)] if early else []) + [more(*s) for s in sections])}
     page = (ROOT / "scripts" / "resume.template.html").read_text(encoding="utf-8")
     OUT.write_text(re.sub(r"\{\{([A-Z]+)\}\}", lambda m: fill[m[1]], page), encoding="utf-8")

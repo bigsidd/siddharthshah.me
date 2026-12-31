@@ -3,7 +3,7 @@
 
 Fails when a page, template, data file, Worker or root doc:
   - names the employer outside /resume/ (checked by hash, so this public repo never spells the name), or
-  - uses Upward Ventures' fonts or colours outside /os/ (which is moving to its own site); /resume/ is checked too.
+  - uses Upward Ventures' fonts or greens; /resume/ is checked too.
 
 Words are lowercased and split on anything that isn't a letter or digit; each word and each
 pair of neighbouring words is hashed and compared with BLOCKED. A link Sidd chose to keep
@@ -23,18 +23,20 @@ BLOCKED = {"ea8ea77a6f9c68c0", "0fc6bba4e33b1e63", "380c54e310696c14"}
 ALLOWED_HREFS = set()
 
 UV_TOKENS = [
-    re.compile(r"bricolage", re.I),
-    re.compile(r"ibm[\s+]+plex", re.I),
-    re.compile(r"#f3eee4\b", re.I),
-    re.compile(r"#1e3a2f\b", re.I),
-    re.compile(r"#a8431f\b", re.I),
+    re.compile(r"hanken", re.I),
+    re.compile(r"#0a6b47\b", re.I),
+    re.compile(r"#4ac78f\b", re.I),
+    re.compile(r"#bdebd2\b", re.I),
+    # its earlier brand
+    re.compile(r"bricolage|ibm.?plex", re.I),
+    re.compile(r"#(?:f3eee4|1e3a2f|a8431f)\b", re.I),
 ]
 
 TEXT_SUFFIXES = {".html", ".json", ".xml", ".txt", ".svg", ".css", ".js", ".md", ".webmanifest",
                  ".vcf", ".py", ".yaml", ".yml"}
 ROOT_FILES = ("projects.json", "README.md", "CLAUDE.md", "DESIGN.md", "render.yaml")
 # Rule docs name UV's tokens on purpose (to ban them); they still get the employer check.
-UV_EXEMPT = {"CLAUDE.md", "DESIGN.md", "README.md", "scripts/os.template.html", "scripts/build-os.py"}
+UV_EXEMPT = {"CLAUDE.md", "DESIGN.md", "README.md"}
 
 
 def h(s):
@@ -42,7 +44,7 @@ def h(s):
 
 
 def files():
-    for base in ("public", "scripts", "case-studies", "worker"):
+    for base in ("public", "scripts", "case-studies", "covers", "worker"):
         for p in (ROOT / base).rglob("*"):
             if p.is_file():
                 yield p
@@ -80,7 +82,7 @@ def main():
         n = 0 if in_resume else employer_hits(text)
         if n:
             problems.append(f"{r}: names the employer {n} time(s) outside /resume/")
-        if r.startswith("public/os/") or r in UV_EXEMPT:
+        if r in UV_EXEMPT:
             continue
         for pat in UV_TOKENS:
             if pat.search(text):

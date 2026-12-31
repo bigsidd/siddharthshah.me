@@ -10,36 +10,40 @@
 <meta property="og:title" content="Siddharth Shah – Resume">
 <meta property="og:description" content="I build products and the partnerships that make them pay.">
 <meta property="og:url" content="https://siddharthshah.me/resume/">
-<meta property="og:image" content="https://siddharthshah.me/brand/og.png?v=6">
+<meta property="og:image" content="https://siddharthshah.me/brand/og.png?v=b9e40760b5">
+<meta property="og:image:alt" content="Siddharth Shah: I build products and the partnerships that make them pay.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FFFFFF" id="tc">
+<meta name="theme-color" content="#EEF1F5" id="tc">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&amp;family=Geist+Mono:wght@500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..800&amp;display=swap">
 <script>(function(){var r=document.documentElement,m='auto';try{m=localStorage.getItem('mode')||'auto'}catch(e){}var h=new Date().getHours();r.classList.add('js');r.dataset.mode=m;r.dataset.theme=(m==='dark'||(m!=='light'&&(h<7||h>=19)))?'dark':'light'})()</script>
+<link rel="stylesheet" href="/brand/tokens.css?v=f68c4f67d5">
 <style>
-/* The homepage card, carried on: same grid (184px portrait, 44px gap), type and colours. Rules are in DESIGN.md. */
-:root{--bg:#FFFFFF;--ink:#121316;--muted:#5A5D62;--accent:#8A5A00;--hair:rgba(18,19,22,.16);color-scheme:light;
-  --body:"Schibsted Grotesk","Segoe UI",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
-:root[data-theme="dark"]{--bg:#111214;--ink:#EDEDEB;--muted:#A3A5A8;--accent:#E5A24B;--hair:rgba(237,237,235,.18);color-scheme:dark}
+/* The resume's layout. Colours and font come from tokens.css, shared with every page; the rules are in DESIGN.md. */
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-padding-top:32px}
-body{margin:0;padding:0 24px 72px;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+body{margin:0;padding:0 var(--pad) 72px;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
 h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
-h1,h2{font-weight:800;text-wrap:balance}p,li{text-wrap:pretty}
+h1,h2{font-weight:var(--head);text-wrap:balance}p,li{text-wrap:pretty}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .fade,.fade *{transition:background-color .45s ease,color .45s ease,border-color .45s ease}
 .page{max-width:800px;margin:0 auto}
 .u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
-.m{display:inline-flex;align-items:center;gap:7px;min-height:44px;font:500 15px var(--mono);text-decoration:none}
+.m{display:inline-flex;align-items:center;gap:7px;min-height:44px;font:600 16px var(--body);text-decoration:none}
 .m i{font-style:normal;color:var(--accent);transition:transform .2s ease}
-.m span{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;padding-bottom:3px;transition:background-size .25s ease}
+.m span{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;padding-bottom:4px;transition:background-size .25s ease}
 .m:hover span,.m:focus-visible span,.m[aria-current] span{background-size:100% 2px}
+.m[aria-current] span{background-size:100% 3px}
 .m:hover i{transform:translateY(2px)}
+.m.back:hover i{transform:translateX(-3px)}
 
 .bar{display:flex;align-items:center;gap:0 24px;min-height:44px;padding-top:28px}
 .bar a:first-child{margin-right:auto}
@@ -50,7 +54,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 
 main{display:grid;grid-template-columns:184px minmax(0,1fr);gap:0 44px;align-items:start;padding-top:52px}
 .side{position:sticky;top:36px;padding-top:5px}
-.photo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;transition:filter .6s ease}
+.photo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--r);transition:filter .6s ease}
 :root[data-theme="dark"] .photo{filter:brightness(.9) contrast(1.04) saturate(.9)}
 .jobs{position:relative;margin-top:26px}
 .jobs a{display:block;padding:7px 0 7px 16px;border-left:1px solid var(--hair);font-size:15.5px;line-height:1.3;color:var(--muted);text-decoration:none;transition:color .25s ease}
@@ -58,70 +62,71 @@ main{display:grid;grid-template-columns:184px minmax(0,1fr);gap:0 44px;align-ite
 .jobs a.on{font-weight:600}
 .jobs b{position:absolute;left:0;top:0;width:3px;height:0;margin-left:-1px;background:var(--accent);transition:transform .35s cubic-bezier(.2,.7,.2,1),height .35s ease}
 
-.label{font:500 13px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
-h1{margin:12px 0 16px;font-size:clamp(34px,6vw,64px);line-height:1;letter-spacing:-.03em}
+.label{font:600 14px/1.4 var(--body);color:var(--accent)}
+h1{margin:12px 0 16px;font-size:clamp(34px,6vw,64px);line-height:1;letter-spacing:-.035em}
 .lede{margin-bottom:8px;font-weight:600;font-size:21px;line-height:1.4}
 .contact{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:6px;font-size:16px;color:var(--muted)}
 .contact a{display:inline-block;padding:10px 0;color:var(--ink)}
 .dl{display:flex;gap:0 24px;padding-bottom:44px}
 
-.job{padding:34px 0 38px;border-top:1px solid var(--hair)}
+.job{margin-bottom:14px;padding:28px 30px 30px;border-radius:var(--panel);background:var(--surf)}
 .job header{display:flex;justify-content:space-between;align-items:baseline;gap:4px 20px}
 .job h2{font-size:32px;line-height:1.1;letter-spacing:-.025em}
-.dates{font:500 13px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
+.dates{font:500 14px/1.4 var(--body);font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
 .role{margin-top:4px;font-weight:600}
 .acq{display:block;font-weight:400;color:var(--muted)}.acq::first-letter{text-transform:uppercase}
 .note{margin-top:10px;color:var(--muted)}
-.job li{margin-top:18px}
+.job ul{margin-top:18px}
+.job li+li{margin-top:12px}
 strong{font-weight:600}
 .lead{display:block;font-size:19px;line-height:1.35}
 .rest{display:block}.rest::first-letter{text-transform:uppercase}
 .c{display:none}
-.early{padding:14px 0;border-top:1px solid var(--hair)}
+.early{margin-bottom:14px;padding:14px 30px;border-radius:var(--panel);background:var(--surf)}
 .early summary{display:flex;align-items:center;gap:0 16px;min-height:44px;cursor:pointer;list-style:none;color:var(--muted)}
 .early summary::-webkit-details-marker{display:none}
 .early summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .early h2{font-weight:600;font-size:19px;line-height:1.4;color:var(--ink)}
 .early .n{font-size:15.5px}
-.early i{width:24px;margin-left:auto;text-align:center;font:500 24px/1 var(--mono);color:var(--accent);transition:transform .25s ease}
+.early i{width:24px;margin-left:auto;text-align:center;font:500 24px/1 var(--body);color:var(--accent);transition:transform .25s ease}
 .early details[open] i{transform:rotate(45deg)}
 .early ul{padding:4px 0 14px}
 .early li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 20px}
 .early li+li{margin-top:14px}
 .early p{grid-column:1/-1;color:var(--muted)}
 .more{padding:26px 0;border-top:1px solid var(--hair)}
+.early+.more{border-top:0}
 .more h2{margin-bottom:6px;font-weight:600;font-size:19px;line-height:1.4}
 .more li+li{margin-top:8px}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;padding-top:12px;border-top:1px solid var(--hair)}
 
 @media (max-width:760px){.job header{flex-direction:column}.early li{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
   html{scroll-padding-top:64px}
-  body{padding:0 18px 48px;font-size:16px}
+  body{padding-bottom:48px;font-size:16px}
   .bar{gap:0 16px;padding-top:12px}
-  .m{font-size:14px}
+  .m{font-size:15px}
   /* the wrappers step aside so the job list can sit under the intro and stay on screen */
   main{grid-template-columns:104px minmax(0,1fr);gap:0 20px;padding-top:18px}
   .side,.text,.intro{display:contents}
   .text>*,.intro>*,.jobs{grid-column:1/-1;order:3}
   .intro>*{order:1}
-  .photo{grid-column:1;grid-row:1;width:100px;margin:4px 0 18px 4px;outline-offset:3px}
-  .intro .label{grid-column:2;grid-row:1;align-self:center;font-size:12px}
+  .photo{grid-column:1;grid-row:1;width:104px;margin:4px 0 18px}
+  .intro .label{grid-column:2;grid-row:1;align-self:center;font-size:14px}
   h1{margin:0 0 10px}
   .lede{font-size:18.5px}
   .contact{margin-top:12px}.contact>span:first-child{flex-basis:100%}
   .dl{padding-bottom:12px}
-  .jobs{order:2;position:sticky;top:0;z-index:1;display:flex;gap:0 20px;margin:0 -18px;padding:0 18px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--hair)}
+  .jobs{order:2;position:sticky;top:0;z-index:1;display:flex;gap:0 20px;margin:0 calc(-1*var(--pad)) 14px;padding:0 var(--pad);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--hair)}
   .jobs::-webkit-scrollbar{display:none}
   .jobs a{flex:none;padding:13px 0 11px;border:0;border-bottom:2px solid transparent;font-weight:600;white-space:nowrap}
   .jobs a:focus-visible{outline-offset:-3px}
   .jobs a.on{border-color:var(--accent)}
   .jobs b{display:none}
-  .jobs::after{content:"";position:sticky;right:-18px;flex:none;width:44px;margin-left:-64px;background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;transition:opacity .2s ease}
+  .jobs::after{content:"";position:sticky;right:calc(-1*var(--pad));flex:none;width:44px;margin-left:-64px;background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;transition:opacity .2s ease}
   .jobs:has(a:last-of-type.on)::after{opacity:0}
-  .job{padding:26px 0 30px}
+  .job{padding:22px 18px 24px}.early{padding:8px 18px}
   .job h2{font-size:28px}
-  .first{border-top:0}
-  .job li{margin-top:14px}
   .lead{font-size:17.5px}
 }
 /* Short windows: the portrait and job list scroll away with the page, since they'd run off the bottom if they stayed. */
@@ -136,9 +141,9 @@ strong{font-weight:600}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
-  :root,:root[data-theme="dark"]{--bg:#fff;--ink:#121316;--muted:#5A5D62;--accent:#8A5A00;--hair:rgba(18,19,22,.3);color-scheme:light}
+  :root,:root[data-theme="dark"]{--bg:#fff;--ink:#121316;--muted:#5A5D62;--accent:#0B57D0;--hair:rgba(18,19,22,.3);--surf:#fff;color-scheme:light}
   @page{size:Letter;margin:.4in .55in}
-  .bar,.side,.dl{display:none}
+  .bar,.side,.dl,.end{display:none}
   body{padding:0;font-size:9.25pt;line-height:1.3}
   .page{max-width:none;zoom:1}
   main{display:block;padding:0}
@@ -146,7 +151,7 @@ strong{font-weight:600}
   h1{margin:2pt 0 3pt;font-size:22pt}
   .lede{margin-bottom:2pt;font-size:12pt}
   .contact{margin-top:2pt;font-size:9.5pt}.contact a{padding:0}
-  .job,.more,.early{padding:4pt 0;break-inside:avoid}
+  .job,.more,.early{margin:0;padding:4pt 0;border-top:1px solid var(--hair);border-radius:0;break-inside:avoid}
   .intro{padding-bottom:4pt}
   .early summary{min-height:0}.early summary .n,.early i{display:none}
   .early ul{padding:0}.early p{display:none}.early li,.early li+li{grid-template-columns:minmax(0,1fr) auto;margin-top:1pt}
@@ -155,7 +160,7 @@ strong{font-weight:600}
   .dates{font-size:8.5pt}
   .role,.note{margin-top:0}
   .acq{display:inline}.acq::before{content:" · "}.acq::first-letter{text-transform:none}
-  .job li,.more li+li{margin-top:1pt}
+  .job ul{margin-top:0}.job li,.job li+li,.more li+li{margin-top:1pt}
   .lead,.rest{display:inline;font-size:inherit}
   .rest::first-letter{text-transform:none}
   .c{display:inline}.s{display:none}
@@ -255,84 +260,93 @@ strong{font-weight:600}
 <a href="#ninthdecimal">NinthDecimal</a>
 <a href="#kiip">Kiip</a>
 <a href="#earlier">Earlier</a>
-<a href="#projects">Projects and skills</a>
+<a href="#skills">Skills and projects</a>
 </nav>
 </div>
 <div class="text">
 <div class="intro">
 <p class="label">Partner Success and Solutions Engineering Leader</p>
 <h1>Siddharth Shah</h1>
-<p class="lede">I win the technical sale, launch the partner, then grow it.</p>
-<p>18 years in customer relationships and P&amp;Ls; the last decade in adtech partner success, solutions engineering and product. I run a 13-account publisher book and build the demos myself.</p>
+<p class="lede">I build products and the partnerships that make them pay.</p>
+<p>I run a book of 15 publisher partners at MomentScience, with 10+ years in adtech and seven as a product manager. Ten companies signed after seeing a demo I built, and I launched a Fortune 100 wireless carrier. At InMarket I owned the SDK behind about 70% of revenue. At Kiip I kept 95% of publishers over two years, then launched products that earned $5.2M+.</p>
 <p class="contact"><span>Los Angeles area</span> <span><a class="u" href="mailto:hello@siddharthshah.me">hello@siddharthshah.me</a></span> <span><a class="u" href="https://linkedin.com/in/iamsiddharthshah"><span class="s">LinkedIn</span><span class="c">linkedin.com/in/iamsiddharthshah</span></a></span></p>
 <div class="dl"><a class="m" href="Siddharth-Shah-Resume.pdf" download><span>PDF</span><i aria-hidden="true">↓</i></a><a class="m" href="Siddharth-Shah-Resume.docx" download><span>Word</span><i aria-hidden="true">↓</i></a></div>
 </div>
 <section class="job first" id="momentscience">
 <header><h2>MomentScience</h2><span class="dates">May 2025 – Present</span></header>
 <p class="role">Head of Partner Success</p>
-<p class="note">Run partner success and solutions engineering, and lead product and partnerships for two new product lines, MoMoney and WiWo; one direct report.</p>
+<p class="note">Adtech platform that shows offers after checkout and shares the revenue with partners.</p>
 <ul>
-<li><strong class="lead">10× clicks, 4× revenue per visit</strong> <span class="rest">at a national convenience chain by moving the offer above the fold; then <strong>8× in three weeks</strong> on its second fuel brand.</span></li>
-<li><strong class="lead">6 of 21 demoed prospects signed<span class="c">,</span></strong> <span class="rest">now nearly half my book’s revenue. ~84 custom demos built with AI tools.</span></li>
-<li><strong class="lead">14 partner launches</strong> <span class="rest">across retail, convenience, ticketing and marketplaces, including security and SSO lead on two Fortune 100 wireless deals.</span></li>
-<li><strong class="lead">0 to 3 signed publishers in six months</strong> <span class="rest">for a new developer-monetization line.</span></li>
+<li><strong>Run partner success and solutions engineering for 15 publisher partners, with one direct report</strong>, a solutions engineer. Work directly with partner founders, VPs and directors.</li>
+<li><strong>Took two Fortune 100 companies’ wireless brands from demo to signed deal</strong>, leading the security, privacy and single sign-on (SSO) work. The first is live and growing.</li>
+<li><strong>Started our custom demo process, then automated the builds with templates and AI.</strong> 10 companies signed after seeing one of the ~84 demos I built, and six of them brought in nearly half my book’s revenue from August to November 2026.</li>
+<li><strong>Took MoMoney, a new mobile-games line, from 0 to 3 signed publishers in six months</strong> as Head of Product and Partnerships for MoMoney and WiWo. Built most of the offer units and negotiated the deals.</li>
+<li><strong>Raised click rate 10× on a national convenience chain’s fuel offer</strong>, on unchanged traffic, after making the case to move it above the fold.</li>
 </ul>
 </section>
 <section class="job" id="upward-ventures">
 <header><h2>Upward Ventures</h2><span class="dates">Oct 2024 – Present</span></header>
 <p class="role">Founder</p>
+<p class="note">Consulting practice: fractional and project work.</p>
 <ul>
-<li><strong class="lead">5 to 25 product managers at a time</strong> <span class="rest">coached through resumes, interview prep and interview loops, as customer success manager for my first client, a career program that helps PMs land big tech jobs.</span></li>
-<li>Consulting and agent-built tools for small teams.</li>
+<li><strong>Guided 5 to 25 product managers at a time</strong> as customer success manager for a career program.</li>
 </ul>
 </section>
 <section class="job" id="inmarket">
 <header><h2>InMarket</h2><span class="dates">Sep 2020 – Oct 2024</span></header>
 <p class="role">Senior Product Manager</p>
+<p class="note">Location-data advertising company with over $100M in revenue.</p>
 <ul>
-<li><strong class="lead">$15M more revenue a year, 24% more profit</strong> <span class="rest">on the SDK I owned (~70% of revenue).</span></li>
-<li><strong class="lead">$8M new revenue, 40% more enterprise clients</strong> <span class="rest">leading product on the NinthDecimal merger, six months early.</span></li>
-<li><strong class="lead">25% fewer incidents, 50% faster resolution</strong> <span class="rest">with new monitoring dashboards.</span></li>
+<li>Owned the mobile SDK behind <strong>about 70% of company revenue</strong>. Raised its location ping density 33%, which improved targeting and measurement and <strong>lifted revenue across products 20%</strong>.</li>
+<li>Led product on the NinthDecimal merger: <strong>$8M in new revenue</strong> and 40% more enterprise clients.</li>
+<li>Cut incidents 25% and resolution time 50% with new monitoring dashboards.</li>
 </ul>
 </section>
 <section class="job" id="ninthdecimal">
 <header><h2>NinthDecimal</h2><span class="dates">Sep 2019 – Aug 2020</span></header>
 <p class="role">Product Manager <span class="acq">acquired by InMarket</span></p>
+<p class="note">Location and ad-measurement platform.</p>
 <ul>
-<li><strong class="lead">95% of clients retained</strong> <span class="rest">through the Kiip acquisition on the migration playbook I ran.</span></li>
-<li><strong class="lead">$1.8M enterprise deal</strong> <span class="rest">closed by shipping the buyer’s features early.</span></li>
+<li>Led the integration of Kiip’s products after the acquisition and <strong>raised private marketplace margins to 60%</strong>.</li>
 </ul>
 </section>
 <section class="job" id="kiip">
 <header><h2>Kiip</h2><span class="dates">Aug 2015 – Sep 2019</span></header>
 <p class="role">Customer Success Manager, then Product Manager <span class="acq">acquired by NinthDecimal</span></p>
+<p class="note">Mobile rewards platform with 50M+ users.</p>
 <ul>
-<li><strong class="lead">$5.2M+ revenue</strong> <span class="rest">from the web integration and private marketplace I built.</span></li>
-<li><strong class="lead">50M+ users, 500+ brands</strong> <span class="rest">on the SDK and brand tools I owned.</span></li>
+<li><strong>Kept 95% of publishers over two years</strong> across 20+ accounts and $3.2M+ in publisher revenue, including Sony Mobile, CBS Interactive and SoundHound. Promoted to senior in year two.</li>
+<li>Managed 1,000+ app integrations and one customer success manager, and <strong>cut onboarding time 30%</strong>.</li>
+<li>Launched a private marketplace and a JavaScript tag as product manager, which together <strong>earned $5.2M+</strong>.</li>
 </ul>
 </section>
 <section class="early" id="earlier">
 <details>
 <summary><h2>Earlier</h2><span class="dates">2008 – 2015</span><span class="n">3 jobs</span><i aria-hidden="true">+</i></summary>
 <ul>
-<li><span><strong>Movoto</strong>, Customer Success Manager</span><span class="dates">2014 – 2015</span><p>Beat revenue targets by 15% managing 400+ real estate agents, and rebuilt how new agents were onboarded.</p></li>
+<li><span><strong>Movoto</strong>, Customer Success Manager</span><span class="dates">2014 – 2015</span><p>Managed 400+ real estate agents and beat revenue targets by 15%.</p></li>
 <li><span><strong>Holiday Inn Fresno Downtown (IHG)</strong>, General Manager</span><span class="dates">2011 – 2014</span><p>Led 75 staff and a full P&amp;L at a 197-room, $3.5M hotel. Cut turnover 40% and finished a $1.2M renovation on budget without closing.</p></li>
-<li><span><strong>Dossier Group</strong>, Lead Consultant</span><span class="dates">2008 – 2010</span><p>Ran the fan-vote campaigns that got a client elected an NBA All-Star.</p></li>
+<li><span><strong>Dossier Group</strong>, Lead Consultant</span><span class="dates">2008 – 2010</span><p>Ran fan-vote campaigns for a client who was elected an NBA All-Star.</p></li>
 </ul>
 </details>
-</section>
-<section class="more" id="projects">
-<h2>Projects</h2>
-<ul>
-<li><a class="u" href="/projects/">Products and tools</a>: Scout, Monday Move, MoMoney, WiWo</li>
-<li><a class="u" href="/os/">os</a>: Fourteen rules I use for product calls</li>
-</ul>
 </section>
 <section class="more" id="skills">
 <h2>Skills</h2>
 <ul>
-<li><strong>Adtech:</strong> SSP, DSP, OMSDK, OpenRTB, measurement, identity, Google Ad Manager, SOC 2 and CAIQ</li>
-<li><strong>Build:</strong> JavaScript and mobile SDKs, REST APIs, webhooks, SSO, SQL (ClickHouse), Claude Code, Cursor</li>
+<li><strong>Partner success:</strong> onboarding, adoption, retention, expansion, account planning, executive and stakeholder relationships</li>
+<li><strong>Solutions engineering:</strong> technical demos, SDK, API and JavaScript tag integrations, SSO, security and privacy reviews, user acceptance testing</li>
+<li><strong>Partnerships and product:</strong> deal negotiation, contracts, go-to-market, roadmaps, A/B testing</li>
+<li><strong>Leadership:</strong> team management, cross-functional leadership, P&amp;L ownership, process design</li>
+<li><strong>Adtech:</strong> publisher monetization, programmatic, private marketplaces, SSPs and DSPs, Google Ad Manager</li>
+<li><strong>AI and data tools:</strong> Claude Code, Cursor, SQL (ClickHouse), Looker</li>
+</ul>
+</section>
+<section class="more" id="projects">
+<h2>Projects</h2>
+<ul>
+<li><a class="u" href="/projects/momoney/">MoMoney</a> and <a class="u" href="/projects/wiwo/">WiWo</a>: Brand offers in mobile games and in stores</li>
+<li><a class="u" href="/projects/scout/">Scout</a> and <a class="u" href="/projects/monday-move/">Monday Move</a>: AI analyst in Slack; weekly competitor news digest</li>
+<li><a class="u" href="/os/">os</a>: Fourteen rules I use for product decisions</li>
 </ul>
 </section>
 <section class="more" id="education-and-recognition">
@@ -343,6 +357,7 @@ strong{font-weight:600}
 <li>The Business Journal 40 Under 40, 2013</li>
 </ul>
 </section>
+<nav class="end" aria-label="More"><a class="m back" href="/projects/"><i aria-hidden="true">←</i><span>All projects</span></a><a class="m" href="mailto:hello@siddharthshah.me"><span>Email me</span></a><a class="m" href="Siddharth-Shah-Resume.pdf" download><span>PDF</span><i aria-hidden="true">↓</i></a></nav>
 </div>
 </main>
 </div>
@@ -354,7 +369,7 @@ const btn=document.getElementById('mode'),ic=btn.firstChild,tc=document.getEleme
 const ICON={auto:'<circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.4 1.6"/>',light:'<circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/>',dark:'<path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z"/>'};
 const cur=()=>ICON[root.dataset.mode]?root.dataset.mode:'auto';
 const byClock=()=>{const h=new Date().getHours();return h<7||h>=19};
-const apply=()=>{const m=cur(),d=m==='dark'||(m==='auto'&&byClock());root.dataset.theme=d?'dark':'light';tc.content=d?'#111214':'#FFFFFF';ic.innerHTML=ICON[m];
+const apply=()=>{const m=cur(),d=m==='dark'||(m==='auto'&&byClock());root.dataset.theme=d?'dark':'light';tc.content=getComputedStyle(root).getPropertyValue('--bg').trim();ic.innerHTML=ICON[m];
   const l=m==='auto'?`Colour mode: auto, ${d?'dark':'light'} because of your local time. Switch to light.`:m==='light'?'Colour mode: light. Switch to dark.':'Colour mode: dark. Switch back to auto.';btn.setAttribute('aria-label',l);btn.title=l};
 btn.addEventListener('click',()=>{const n={auto:'light',light:'dark',dark:'auto'}[cur()];body.classList.add('fade');root.dataset.mode=n;try{n==='auto'?localStorage.removeItem('mode'):localStorage.setItem('mode',n)}catch(e){}apply();setTimeout(()=>body.classList.remove('fade'),500)});
 apply();setInterval(()=>{if(cur()==='auto')apply()},60000);

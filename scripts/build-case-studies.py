@@ -8,11 +8,12 @@ slug is the project's key in projects.json. page.json fields:
   lede         one sentence: what it is
   description  one sentence for search and link previews
   updated      YYYY-MM-DD, the page's sitemap lastmod
-  facts        two [label, value] pairs
+  facts        two or three [label, value] pairs
   figure       the caption of the first figure in body.html, which fills the coloured top
+  stores       optional, for an app anyone can get: app (its name), label, apple and google (links)
 
-body.html is the page in order: the figure for the coloured top, then rows and pictures built
-from the classes in public/brand/site.css. "{{img:name.jpg}}" becomes the image's src, width and
+body.html is the page in order: the figure for the coloured top, then the words (class "story")
+with at most one more picture. "{{img:name.jpg}}" becomes the image's src, width and
 height. The build fails when an image is missing or has no alt text, when the page runs past
 MAX_WORDS, or when projects.json doesn't link to it.
 """
@@ -22,10 +23,10 @@ import re
 import shutil
 import struct
 
-from kit import PUBLIC, ROOT, by_key, end_nav, esc, next_card, page, top, write
+from kit import PUBLIC, ROOT, by_key, end_nav, esc, next_card, page, stores, top, write
 
 SRC = ROOT / "case-studies"
-MAX_WORDS = 460
+MAX_WORDS = 220
 
 
 def jpeg_size(path):
@@ -69,7 +70,8 @@ for folder in sorted(p for p in SRC.glob("*") if p.is_dir()):
     assert words <= MAX_WORDS, f"{slug}: {words} words, at most {MAX_WORDS}"
     page(url, f"{project['name']} · Siddharth Shah", meta["description"], "Projects",
          top(slug, project["label"], project["name"], meta["lede"], meta["facts"], figure.strip())
-         + f'\n<p class="cap">{esc(meta["figure"])}</p>\n' + rest.strip() + "\n" + end_nav(project["name"]) + "\n" + next_card(slug),
+         + f'\n<p class="cap">{esc(meta["figure"])}</p>\n' + rest.strip() + "\n"
+         + (stores(meta["stores"]) + "\n" if meta.get("stores") else "") + end_nav(project["name"]) + "\n" + next_card(slug),
          og_title=project["name"])
     lastmods[url] = meta["updated"]
 

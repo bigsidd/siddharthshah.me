@@ -1,10 +1,9 @@
 /* A project's card: its own colour, its name, a line on what it is and one picture. The same card is in the deck and at the foot of each project page. Sizes use cqw, so a card reads the same at any width. */
-.cd{container-type:inline-size;display:block;width:100%;aspect-ratio:3/4.2;overflow:hidden;position:relative;border:1px solid #111214;text-align:left;text-decoration:none;color:#111214}
-:root[data-theme="dark"] .cd{border-color:#4a4c50}
-.cd .in{position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;background:var(--gr);color:var(--on);font-family:"Schibsted Grotesk","Segoe UI",Arial,sans-serif}
+.cd{container-type:inline-size;display:block;width:100%;aspect-ratio:3/4.2;overflow:hidden;position:relative;border:0;border-radius:var(--r);box-shadow:0 1px 2px rgba(10,12,20,.12),0 10px 26px rgba(10,12,20,.16);text-align:left;text-decoration:none;color:#111214}
+.cd .in{position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;background:var(--gr);color:var(--on);font-family:var(--body)}
 .cd .in::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(circle 70cqw at var(--lx,50%) var(--ly,0%),rgba(255,214,150,.62),rgba(255,214,150,.16) 45%,transparent 72%)}
 .cd.lit .in::after{opacity:1}
-.cd b{display:block;font-size:12.2cqw;font-weight:900;line-height:1.02;letter-spacing:-.045em;padding:8cqw 7cqw 0}
+.cd b{display:block;font-size:12.2cqw;font-weight:var(--head);line-height:1.02;letter-spacing:-.045em;padding:8cqw 7cqw 0}
 .cd .tag{display:block;max-width:69cqw;text-wrap:balance;padding:2.6cqw 0 5.5cqw;margin-left:7cqw;font-size:7.2cqw;font-weight:500;line-height:1.18}
 .o{display:block;position:relative;flex:1;min-height:0;overflow:hidden}
 .o .fill{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -27,7 +26,7 @@
 .o .news s{display:block;width:80cqw;font-size:8.2cqw;font-weight:500;line-height:1.15;letter-spacing:-.02em;color:#6B6B66;margin-bottom:5cqw}
 .o .news strong{margin:0 0 5cqw;font-size:10.6cqw}
 .say{display:block}
-.say i{display:block;font-style:normal;font-weight:900;letter-spacing:-.05em;line-height:1.02;color:#A9C6A6}
+.say i{display:block;font-style:normal;font-weight:var(--head);letter-spacing:-.05em;line-height:1.02;color:#A9C6A6}
 .say i.on{color:#fff}
 .o .say{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:7cqw;background:#3B6242}
 .o .say i{font-size:17.4cqw;margin-top:2.6cqw;max-width:80cqw}
