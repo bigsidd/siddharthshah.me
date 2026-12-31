@@ -4,8 +4,8 @@
     python3 scripts/build-os.py [path/to/os]
 
 The os checkout comes from the argument, else $OS_REPO, else ../os next to this repo.
-It reads rules/*.md (frontmatter plus the Why and Example paragraphs) and checks them against
-tests/*.yaml. The seven requests on the page are in scripts/os-calls.json; each must be a real
+It reads the rules in rules/*.md and checks them against tests/*.yaml. The page shows each rule's
+one line; its reasons and examples stay on GitHub. The requests on the page are in scripts/os-calls.json; each must be a real
 test case. The words around them are in scripts/os.template.html. Needs PyYAML.
 """
 import html
@@ -35,12 +35,6 @@ def e(s):
     return html.escape(s, quote=True)
 
 
-def paragraph(body, label, slug):
-    m = re.search(rf"^\*\*{label}\.\*\*\s*(.+?)(?:\n\s*\n|\Z)", body, re.S | re.M)
-    assert m, f"{slug}: no **{label}.** paragraph"
-    return " ".join(m.group(1).split())
-
-
 # ---------- rules ----------
 rules = []
 for path in sorted((OS / "rules").glob("*.md")):
@@ -60,7 +54,6 @@ for path in sorted((OS / "rules").glob("*.md")):
         "slug": slug, "order": int(fm["order"]), "title": title.group(1).strip(), "rule": fm["rule"].strip(),
         "weigh": weigh, "fires": fm["fires_when"].strip(), "notw": fm["not_when"].strip(),
         "credit": (fm.get("credit") or "").strip(),
-        "why": paragraph(body, "Why", slug), "ex": paragraph(body, "Example", slug),
     })
 rules.sort(key=lambda r: r["order"])
 assert [r["order"] for r in rules] == list(range(1, len(rules) + 1)), "rule order must run 1..n"
@@ -84,7 +77,7 @@ for path in sorted((OS / "tests").glob("*.yaml")):
 untested = sorted(set(by_slug) - {c["f"] for c in cases})
 assert not untested, f"rules with no test cases: {untested}"
 
-# ---------- the seven requests ----------
+# ---------- the requests on the page ----------
 CALLS = {"Build": "build", "Don’t build": "refuse", "Ask first": "ask"}
 calls = json.loads((ROOT / "scripts" / "os-calls.json").read_text(encoding="utf-8"))
 expected = {c["t"]: c["d"] for c in cases}
@@ -106,7 +99,7 @@ def curly(text):
 
 def rule(i, r):
     return (f'<li><details id="r-{r["slug"]}"><summary><i>{i + 1:02d}</i><b>{curly(r["title"])}</b></summary><div class="o">'
-            f'<p><b>{curly(r["rule"])}</b></p><p><b>Why.</b> {curly(r["why"])}</p><p><b>Example.</b> {curly(r["ex"])}</p></div></details></li>')
+            f'<p>{curly(r["rule"])}</p></div></details></li>')
 
 
 groups = "\n".join(f'<h3 class="label">{title}</h3><ol class="rules">' + "\n".join(rule(i, rules[i]) for i in range(a, b)) + "</ol>"
@@ -114,11 +107,11 @@ groups = "\n".join(f'<h3 class="label">{title}</h3><ol class="rules">' + "\n".jo
 ledger = "\n".join(f'<li><h3>{e(c["case"])}</h3><span class="call">{e(c["call"])}</span><p class="q">{e(c["request"])}</p><p>{e(c["why"])}</p></li>'
                    for c in calls)
 body = (ROOT / "scripts" / "os.template.html").read_text(encoding="utf-8").strip()
-body = body.replace("{{COUNT}}", word(len(calls)).capitalize()).replace("{{N}}", word(len(rules))).replace("{{LEDGER}}", ledger).replace("{{RULES}}", groups)
+body = body.replace("{{COUNT}}", word(len(calls)).capitalize()).replace("{{N}}", word(len(rules))).replace("{{LEDGER}}", ledger).replace("{{RULES}}", groups).replace("{{GITHUB}}", GITHUB)
 head = top("os", "Written rules", "os", f"How I decide what to build, as {word(len(rules))} rules that people and AI agents can use.",
            [("My part", "Wrote the rules and the test cases"),
             ("See it", f'<a class="txt" href="{GITHUB}" target="_blank" rel="noopener">Source on GitHub</a>')], cover(by_key["os"]))
 page("/os/", "How I decide what to build · Siddharth Shah",
-     f"{word(len(rules)).capitalize()} rules Siddharth Shah uses to decide what's worth building, with seven test requests and the call on each.",
+     f"{word(len(rules)).capitalize()} rules Siddharth Shah uses to decide what's worth building, with {word(len(calls))} test requests and the call on each.",
      "Projects", head + "\n" + body + "\n" + end_nav("os") + "\n" + next_card("os"), script("os.js"), og_title="How I decide what to build")
 print(f"{len(rules)} rules, {len(cases)} test cases checked")

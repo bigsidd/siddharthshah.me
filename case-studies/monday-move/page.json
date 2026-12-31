@@ -1,10 +1,16 @@
 {
   "lede": "An agent that read a week of competitor news and passed on only what it could prove.",
   "description": "An agent that read a week of competitor news every Monday and passed on only what it could prove, with a source and a date behind each item.",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "facts": [
-    ["My part", "Wrote it and ran it"],
-    ["Made with", "Claude Code, web search, Slack and Notion"]
+    [
+      "My part",
+      "Wrote it and ran it"
+    ],
+    [
+      "Made with",
+      "Claude Code, web search, Slack and Notion"
+    ]
   ],
-  "figure": "The Monday post, rebuilt with invented companies."
+  "figure": "What it dropped one week, and why. Rebuilt with invented news."
 }

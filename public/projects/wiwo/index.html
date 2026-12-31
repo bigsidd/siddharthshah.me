@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WiWo · Siddharth Shah</title>
-<meta name="description" content="WiWo notices when you walk into a store and tells you if there&#x27;s an offer. I lead product: who it&#x27;s for, how often it can interrupt you, and the tools behind it.">
+<meta name="description" content="WiWo notices when you walk into a store and tells you if there&#x27;s an offer. It&#x27;s live and still being tested. I lead product.">
 <link rel="canonical" href="https://siddharthshah.me/projects/wiwo/">
 <meta property="og:title" content="WiWo">
-<meta property="og:description" content="WiWo notices when you walk into a store and tells you if there&#x27;s an offer. I lead product: who it&#x27;s for, how often it can interrupt you, and the tools behind it.">
+<meta property="og:description" content="WiWo notices when you walk into a store and tells you if there&#x27;s an offer. It&#x27;s live and still being tested. I lead product.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://siddharthshah.me/projects/wiwo/">
 <meta property="og:image" content="https://siddharthshah.me/brand/og.png?v=b9e40760b5">
@@ -108,48 +108,25 @@
 </script>
 <link rel="stylesheet" href="/brand/tokens.css?v=f68c4f67d5">
 <link rel="stylesheet" href="/brand/cards.css?v=91934ebab7">
-<link rel="stylesheet" href="/brand/site.css?v=963ddb6362">
+<link rel="stylesheet" href="/brand/site.css?v=2d0efd349a">
 </head>
 <body>
 <nav class="bar" aria-label="Site"><a class="m" href="/"><span>Siddharth Shah</span></a><a class="m" href="/projects/" aria-current="page"><span>Projects</span></a><a class="m" href="/resume/"><span>Resume</span></a><button class="mode" id="mode" type="button" aria-label="Colour mode"></button></nav>
 <main>
-<div class="ct k-wiwo" style="--gr:#F6DDD0;--on:#111214"><header class="top split"><div><p class="label">Phone app</p><h1>WiWo</h1><p class="lede">Walk into a store, and your phone tells you if there’s an offer.</p></div><dl class="facts"><div><dt>Role</dt><dd>Head of Product and Partnerships</dd></div><div><dt>My part</dt><dd>Strategy, specs, internal tools and the store demo</dd></div><div><dt>Team</dt><dd>A cofounder, another product lead and two engineers</dd></div></dl></header><div class="ph n3" role="group" tabindex="0" aria-label="WiWo in three screens">
-<div><img src="/projects/wiwo/wiwo-1.jpg" width="720" height="1313" alt="A phone lock screen with a WiWo message welcoming you to a store"></div>
+<div class="ct k-wiwo" style="--gr:#F6DDD0;--on:#111214"><header class="top split"><div><p class="label">Phone app</p><h1>WiWo</h1><p class="lede">Walk into a store, and your phone tells you if there’s an offer.</p></div><dl class="facts"><div><dt>Role</dt><dd>Head of Product and Partnerships</dd></div><div><dt>Status</dt><dd>Live, and still being tested</dd></div><div><dt>Team</dt><dd>A cofounder, another product lead and two engineers</dd></div></dl></header><div class="ph n2" role="group" tabindex="0" aria-label="WiWo in two screens">
 <div><img src="/projects/wiwo/wiwo-2.jpg" width="720" height="1313" alt="A Circle K offer, two cans for two dollars, with buttons to learn more or save it"></div>
 <div><img src="/projects/wiwo/wiwo-3.jpg" width="720" height="1313" alt="The saved offers page with the same Circle K offer"></div>
 </div></div>
-<p class="cap">You walk in, you see the offer, you keep it for later. Screens from the product site and the App Store; the welcome and the offer are from different stores.</p>
-<section class="row"><h2>The product</h2><div>
-<p>An offer is most useful when you’re standing in the store. WiWo works out when you’ve walked in, checks for an offer, and sends it to your phone. If there isn’t one, it doesn’t invent a reason to message you.</p>
-<p>It’s an app on iPhone and Android, and the engineers have built a version that other apps can include.</p>
-</div></section>
-<h2 class="sec">What I built</h2>
-<p class="lead">A tool that follows one phone through every step. When someone didn’t get an offer, each part looked fine on its own. This showed where it stopped.</p>
-<figure class="shot"><div class="frame trace"><p>One phone, one visit <span>2:14 PM</span></p><ol>
-<li>Location received<span>Strong signal</span></li>
-<li>Walked into Corner Market<span>Confirmed twice</span></li>
-<li>Asked for an offer<span>Answered</span></li>
-<li class="stop">No offer for this store<span>Stopped here</span></li>
-<li class="skip">Message sent<span>Not reached</span></li>
-<li class="skip">Message opened<span>Not reached</span></li>
-</ol></div><figcaption>Redrawn and simplified, with an invented store.</figcaption></figure>
-<div class="did">
-<div><h3>Limits on messages</h3><p>I specified a wait between messages from the same store, and the days and hours a store can send. An engineer built both.</p></div>
-<div><h3>Stores added in bulk</h3><p>I built the first import that adds many stores at once, instead of drawing each one on a map by hand.</p></div>
-<div><h3>A demo for stores</h3><p>Six screens to click through, from walking in to walking out, so a store could try the idea for itself.</p></div>
-<div><h3>App Store review</h3><p>I worked through Apple’s review of how the app uses location in the background. It went live in May 2026.</p></div>
+<p class="cap">An offer, then the same offer saved. From the product site and the App Store.</p>
+<div class="story">
+<p>An offer is most useful when you’re standing in the store. WiWo notices you’ve walked in, checks for an offer and sends it to your phone.</p>
+<p>The hardest question has been how often it should interrupt you. Where stores sit close together, one walk-in could set off two messages. I had us measure for two weeks before changing anything.</p>
 </div>
-<section class="row"><h2>The hard part</h2><div>
-<p>Deciding how often it could interrupt you. I had us measure for two weeks before changing anything. Where stores sit close together, one walk-in could set off two messages.</p>
-</div></section>
-<figure class="shot"><img class="frame" src="/projects/wiwo/wiwo-map.jpg" width="1040" height="768" alt="A map of two neighbouring stores whose circles overlap. One person stands in the overlap and gets a welcome message from each store." loading="lazy"><figcaption>One person, one spot, two messages. The stores are invented.</figcaption></figure>
-<section class="row"><h2>What I pushed for</h2><div>
-<p><strong>Know who it’s for, in order.</strong> First the developer who adds it to their app, then the store, then the shopper. Each needs a different reason to say yes.</p>
-<p><strong>Say who it isn’t for.</strong> Some stores want to message everyone who walks past. I wrote down that they aren’t our customer.</p>
-</div></section>
-<section class="row"><h2>Who did what</h2><div>
-<p>A cofounder built the first prototype, another product lead planned the server work, and the engineers built the apps and the system behind them. I’ve led product since April 2026, now together with the cofounder.</p>
-</div></section>
+<figure class="shot"><img class="frame" src="/projects/wiwo/wiwo-map.jpg" width="1040" height="768" alt="A map of two neighbouring stores whose circles overlap. One person stands in the overlap and gets a message from each store." loading="lazy"><figcaption>Two stores, one walk-in. The stores are invented.</figcaption></figure>
+<div class="story">
+<p>Some stores want to message everyone who walks past. I wrote down that they aren’t our customer.</p>
+<p>I’ve led product since April 2026, now together with the cofounder who built the first prototype. Another product lead planned the server work, and the engineers built the apps.</p>
+</div>
 <div class="links"><a class="m" href="https://apps.apple.com/us/app/wiwo-walk-in-walk-out-moments/id6758921440" target="_blank" rel="noopener"><span>App Store</span><i aria-hidden="true">↗</i></a><a class="m" href="https://play.google.com/store/apps/details?id=com.perkswallet.wiwo.android" target="_blank" rel="noopener"><span>Google Play</span><i aria-hidden="true">↗</i></a></div>
 <nav class="end" aria-label="More"><a class="m back" href="/projects/"><i aria-hidden="true">←</i><span>All projects</span></a><a class="m" href="mailto:hello@siddharthshah.me?subject=WiWo"><span>Ask me about WiWo</span></a></nav>
 <a class="nx k-scout" href="/projects/scout/" style="--gr:#17345C;--on:#FFFFFF"><div><p class="label">Next</p><h2>Scout</h2><p class="sub">An AI analyst that lived in Slack</p><span class="m"><span>Read more</span><i aria-hidden="true">→</i></span></div><span class="cd" aria-hidden="true"><span class="in"><b>Scout</b><span class="tag">An AI analyst that lived in Slack</span><span class="o"><span class="s chat"><span class="who"><i>M</i>Morgan</span><span class="q"><u>@Scout</u> why is revenue down?</span><span class="who"><img src="/projects/covers/scout.jpg" alt="">Scout<small>APP</small></span><strong>14% below a usual Tuesday</strong><em>Confidence: high</em></span></span></span></span></a>

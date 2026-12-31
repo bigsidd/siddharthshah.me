@@ -1,11 +1,20 @@
 {
   "lede": "Walk into a store, and your phone tells you if there’s an offer.",
-  "description": "WiWo notices when you walk into a store and tells you if there's an offer. I lead product: who it's for, how often it can interrupt you, and the tools behind it.",
-  "updated": "2026-12-28",
+  "description": "WiWo notices when you walk into a store and tells you if there's an offer. It's live and still being tested. I lead product.",
+  "updated": "2026-12-31",
   "facts": [
-    ["Role", "Head of Product and Partnerships"],
-    ["My part", "Strategy, specs, internal tools and the store demo"],
-    ["Team", "A cofounder, another product lead and two engineers"]
+    [
+      "Role",
+      "Head of Product and Partnerships"
+    ],
+    [
+      "Status",
+      "Live, and still being tested"
+    ],
+    [
+      "Team",
+      "A cofounder, another product lead and two engineers"
+    ]
   ],
-  "figure": "You walk in, you see the offer, you keep it for later. Screens from the product site and the App Store; the welcome and the offer are from different stores."
+  "figure": "An offer, then the same offer saved. From the product site and the App Store."
 }
